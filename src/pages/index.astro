@@ -33,9 +33,11 @@ const working = papers.filter((p) => p.status === 'working');
     <div class="section-head">
       <h2>Research interests</h2>
     </div>
-    <ul class="fields">
-      {interests.map((t) => <li><h3>{t.title}</h3><p>{t.text}</p></li>)}
-    </ul>
+    <div class="bento">
+      {interests.map((t) => (
+        <div class="tile"><div class="icon-box"><Icon name={t.icon} /></div><h3>{t.title}</h3><p>{t.text}</p></div>
+      ))}
+    </div>
   </section>
 
   <section class="section" id="path">
