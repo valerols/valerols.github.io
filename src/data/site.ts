@@ -70,11 +70,11 @@ export const interests = [
   },
 ];
 
-// The academic path, newest first. Years only where the CV states them in full.
+// The academic path, newest first, with the year each degree was awarded.
 export const path = [
-  { when: '2025 – now', what: 'MSc in Computer Science', where: 'Faculty of Automation and Computer Science, Technical University of Cluj-Napoca' },
-  { when: '2023 – 2025', what: 'Postgraduate programme in Applied Computer Science', where: 'Technical University of Cluj-Napoca' },
-  { when: 'Oslo', what: 'MPhil in Economics (research)', where: 'University of Oslo, with an Erasmus exchange at Universitat Pompeu Fabra. Research assistant on two ERC projects, with Bård Harstad and Paolo Piacquadio' },
-  { when: '2011 – 2013', what: 'MBA', where: 'Plymouth State University, New Hampshire. Research assistant' },
-  { when: 'Cluj', what: 'BSc in Economics and International Business', where: 'Babeș-Bolyai University' },
+  { when: 'expected 2027', what: 'MSc in Computer Science', where: 'Faculty of Automation and Computer Science, Technical University of Cluj-Napoca' },
+  { when: '2025', what: 'Postgraduate programme in Applied Computer Science', where: 'Technical University of Cluj-Napoca' },
+  { when: '2020', what: 'MPhil in Economics (research)', where: 'University of Oslo, with an Erasmus exchange at Universitat Pompeu Fabra. Research assistant on two ERC projects, with Bård Harstad and Paolo Piacquadio' },
+  { when: '2013', what: 'MBA', where: 'Plymouth State University, New Hampshire. Research assistant' },
+  { when: '2011', what: 'BSc in Economics and International Business', where: 'Babeș-Bolyai University' },
 ];
