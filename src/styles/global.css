@@ -181,15 +181,36 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 
 /* Starry sky (dark theme): a fixed canvas behind everything. In the dark theme the hero's dot grid gives way to it,
    and the backgrounds of the header and of the page let it show through. */
-#starfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+#sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+#sky .layer { position: absolute; left: 0; top: 0; width: 100%; height: calc(100vh + var(--travel, 0px)); background-repeat: repeat; will-change: transform; }
+@supports (animation-timeline: scroll()) {
+  #sky .layer { animation: sky-move linear both; animation-timeline: scroll(root block); }
+  #sky .layer.twinkle { animation: sky-move linear both, twinkle 5s ease-in-out infinite alternate; animation-timeline: scroll(root block), auto; }
+  #sky .layer.twinkle.t1 { animation-duration: auto, 7s; animation-delay: 0s, -2s; }
+  #sky .layer.twinkle.t2 { animation-duration: auto, 4s; animation-delay: 0s, -1s; }
+}
+@keyframes sky-move { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-1 * var(--travel, 0px)), 0); } }
+#sky.scripted .layer.twinkle { animation: twinkle 5s ease-in-out infinite alternate; }
+@keyframes twinkle { from { opacity: 1; } to { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) { #sky .layer, #sky .layer.twinkle { animation: none !important; transform: none !important; } }
 html { background: var(--bg); }
 body { background: transparent; }
 .grid-bg { background-image: radial-gradient(ellipse 60% 70% at 72% 45%, rgba(67, 56, 202, 0.06), transparent 70%); background-size: 100% 100%; background-repeat: no-repeat; }
 :root[data-theme='dark'] .grid-bg { background-image: radial-gradient(ellipse 60% 70% at 72% 45%, rgba(139, 147, 255, 0.10), transparent 70%); background-size: 100% 100%; background-repeat: no-repeat; }
-:root[data-theme='dark'] .tile, :root[data-theme='dark'] .paper, :root[data-theme='dark'] .form-card, :root[data-theme='dark'] .address-card { background: rgba(18, 21, 28, 0.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 :root[data-theme='dark'] .hero-band { border-bottom-color: transparent; }
 .simplex .split-halo { fill: var(--mark); opacity: 0; animation: halo-in 0.6s ease-out 2.2s forwards; }
 @keyframes halo-in { to { opacity: 0.22; } }
 @media (prefers-reduced-motion: reduce) { .simplex .split-halo { animation: none; opacity: 0.22; } }
 
-:root[data-theme='light'] .tile, :root[data-theme='light'] .paper, :root[data-theme='light'] .form-card, :root[data-theme='light'] .address-card { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+
+/* Glass: every box is partly see-through and lightly frosted, with a thin highlight edge. */
+:root { --glass: rgba(255, 255, 255, 0.62); --glass-edge: rgba(255, 255, 255, 0.85); --glass-line: rgba(20, 20, 40, 0.09); }
+:root[data-theme='dark'] { --glass: rgba(22, 26, 36, 0.52); --glass-edge: rgba(255, 255, 255, 0.07); --glass-line: rgba(255, 255, 255, 0.09); }
+.tile, .paper, .form-card, .address-card, .badge, .btn:not(.primary), .theme-toggle {
+  background: var(--glass);
+  border-color: var(--glass-line);
+  backdrop-filter: blur(6px) saturate(140%);
+  -webkit-backdrop-filter: blur(6px) saturate(140%);
+  box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
+}
+.field input, .field textarea { background: color-mix(in srgb, var(--bg) 55%, transparent); }
