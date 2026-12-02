@@ -29,3 +29,12 @@ Setup:
    `RESEND_API_KEY`, `TO_EMAIL`.
 3. `npx wrangler kv namespace create RATE`, with the id in `worker/wrangler.toml`. Then `npx wrangler deploy` from
    `worker/`, and the Worker's address goes into `formEndpoint`.
+
+## To do
+
+- [ ] Contact form: deploy the Cloudflare Worker in `worker/` (Turnstile widget, Resend key, KV namespace, three
+      secrets), then set `formEndpoint` and `turnstileSiteKey` in `src/data/site.ts`. Until then the form shows
+      "The contact form opens soon." and sends nothing.
+- [ ] Portrait photo, in place of the initials.
+- [ ] 1A: abstract, PDF link and replication package DOI once the working paper is posted.
+- [ ] Optional: own domain.
