@@ -6,6 +6,17 @@ Pages through the workflow in `.github/workflows/deploy.yml` on every push to `m
 - Personal details: `src/data/site.ts`. Papers: `src/data/papers.ts`. Styles: `src/styles/global.css`.
 - Local preview: `npm install`, then `npm run dev`.
 
+## Editing by hand
+
+Most changes need only one file, `src/data/site.ts`: name, tagline, introduction, links, research interests, the
+education timeline and the postal address. Papers are in `src/data/papers.ts`. Colours and fonts are in
+`src/styles/global.css`.
+
+- In the browser: open the file on github.com, click the pencil icon, edit, and click "Commit changes". The site
+  rebuilds and is live in about a minute.
+- On a computer: `git clone https://github.com/valerols/valerols.github.io`, `npm install`, `npm run dev` (preview
+  at http://localhost:4321), edit, then commit and push.
+
 ## Contact form
 
 The form posts to `formEndpoint` in `src/data/site.ts`; while it is empty the form is shown but disabled.
