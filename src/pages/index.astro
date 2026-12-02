@@ -1,0 +1,40 @@
+---
+import Base from '../layouts/Base.astro';
+import Simplex from '../components/Simplex.astro';
+import PaperCard from '../components/PaperCard.astro';
+import { site } from '../data/site';
+import { papers } from '../data/papers';
+const working = papers.filter((p) => p.status === 'working');
+---
+<Base>
+  <section class="hero">
+    <div>
+      <div class="avatar" aria-hidden="true">{site.initials}</div>
+      <p class="eyebrow" style="margin-top:20px">{site.role}</p>
+      <h1>{site.name}</h1>
+      <p class="meta">{site.affiliation}</p>
+      <p class="tagline">{site.tagline}</p>
+      <div class="btns">
+        <a class="btn primary" href="/research">Research</a>
+        {site.links.map((l) => <a class="btn" href={l.href}>{l.label}</a>)}
+      </div>
+    </div>
+    <Simplex />
+  </section>
+
+  <section class="two-col">
+    <div>
+      <h2>About</h2>
+      {site.bio.map((p) => <p>{p}</p>)}
+    </div>
+    <div>
+      <h2>Interests</h2>
+      <ul class="chips">{site.interests.map((i) => <li class="chip">{i}</li>)}</ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Working papers</h2>
+    {working.map((p) => <PaperCard paper={p} />)}
+  </section>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PaperCard from '../components/PaperCard.astro';
+import { papers } from '../data/papers';
+const sections = [
+  { key: 'published', title: 'Publications' },
+  { key: 'working', title: 'Working papers' },
+  { key: 'progress', title: 'Work in progress' },
+] as const;
+---
+<Base title="Research">
+  <h1>Research</h1>
+  {sections.map((s) => {
+    const list = papers.filter((p) => p.status === s.key);
+    return list.length > 0 && (
+      <section>
+        <h2>{s.title}</h2>
+        {list.map((p) => <PaperCard paper={p} />)}
+      </section>
+    );
+  })}
+</Base>
