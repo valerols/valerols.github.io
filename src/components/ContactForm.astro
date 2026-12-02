@@ -1,0 +1,72 @@
+---
+// Contact form for a static site. The message goes to a form service (formEndpoint in site.ts); the site itself
+// stores nothing. Guards here are a first line only (they stop simple bots and accidental floods); the real
+// protection is server-side: the service's spam filter and rate limits, or the Worker with Turnstile (README.md).
+import { site } from '../data/site';
+const enabled = site.formEndpoint !== '';
+---
+<form class="form-card" id="contact-form" novalidate data-endpoint={site.formEndpoint} data-turnstile={site.turnstileSiteKey}>
+  <div class="row">
+    <div class="field"><label for="cf-name">Name</label><input id="cf-name" name="name" autocomplete="name" maxlength="80" required /></div>
+    <div class="field"><label for="cf-email">E-mail</label><input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required /></div>
+  </div>
+  <div class="field"><label for="cf-message">Message</label><textarea id="cf-message" name="message" maxlength="3000" required></textarea><div class="counter" id="cf-count">0 / 3000</div></div>
+  <div class="hp" aria-hidden="true"><label for="cf-gotcha">Leave this empty</label><input id="cf-gotcha" name="_gotcha" tabindex="-1" autocomplete="off" /></div>
+  {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} style="margin-bottom:14px"></div>}
+  <div class="form-foot">
+    <small>{enabled
+      ? 'Your message is delivered by e-mail through a form service and used only to reply to you. Nothing is stored on this site.'
+      : 'The contact form opens soon.'}</small>
+    <button class="btn primary" type="submit" disabled={!enabled}>Send message</button>
+  </div>
+  <div class="form-status" id="cf-status" role="status" aria-live="polite"></div>
+</form>
+{site.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement;
+  const status = document.getElementById('cf-status')!;
+  const msg = form.querySelector<HTMLTextAreaElement>('#cf-message')!;
+  const count = document.getElementById('cf-count')!;
+  const loadedAt = Date.now();
+  const KEY = 'contact-sent';
+  const say = (t: string, ok = false) => { status.textContent = t; status.className = 'form-status ' + (ok ? 'ok' : 'bad'); };
+  msg.addEventListener('input', () => { count.textContent = `${msg.value.length} / 3000`; });
+
+  const recent = (): number[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+  const remember = () => { try { localStorage.setItem(KEY, JSON.stringify([...recent(), Date.now()].slice(-5))); } catch {} };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const endpoint = form.dataset.endpoint;
+    if (!endpoint) return;
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const email = String(data.get('email') || '').trim();
+    const text = String(data.get('message') || '').trim();
+    if (String(data.get('_gotcha') || '')) return say('Message sent. Thank you.', true); // bot: pretend success
+    if (Date.now() - loadedAt < 4000) return say('Please take a moment before sending.');
+    const now = Date.now(), sent = recent();
+    if (sent.some((t) => now - t < 10 * 60 * 1000)) return say('You sent a message a few minutes ago. Please wait before sending another.');
+    if (sent.filter((t) => now - t < 24 * 3600 * 1000).length >= 3) return say('The daily limit of messages from this browser is reached.');
+    if (name.length < 2 || name.length > 80) return say('Please give your name.');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 120) return say('Please give a valid e-mail address.');
+    if (text.length < 20) return say('Please write a little more (at least 20 characters).');
+    if (text.length > 3000) return say('Please keep the message under 3000 characters.');
+    if ((text.match(/https?:\/\/|www\./gi) || []).length > 2) return say('Please include at most two links.');
+    if (/<\s*(script|iframe|a\s)/i.test(text)) return say('Please send plain text, without HTML.');
+    if (form.dataset.turnstile && !data.get('cf-turnstile-response')) return say('Please complete the check above.');
+
+    const btn = form.querySelector('button')!;
+    btn.disabled = true; say('Sending…', true);
+    try {
+      const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (!res.ok) throw new Error(String(res.status));
+      remember(); form.reset(); count.textContent = '0 / 3000';
+      say('Message sent. Thank you, I will reply as soon as I can.', true);
+    } catch {
+      say('The message could not be sent. Please try again later.');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+</script>
