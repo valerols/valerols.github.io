@@ -34,7 +34,12 @@ export const interests = [
   {
     icon: 'gear',
     title: 'Mechanism design and institutions',
-    text: 'Rules that people will keep: participation over time, obligations that outlast membership, and credible agreements.',
+    text: 'Rules that people will keep: participation over time, self-enforcing agreements, and cooperation over shared resources.',
+  },
+  {
+    icon: 'eye',
+    title: 'Information, verification and privacy',
+    text: 'Fair allocation when what people claim is private, checking it is costly, and watching them has a price.',
   },
   {
     icon: 'bolt',
@@ -53,8 +58,8 @@ export const interests = [
   },
   {
     icon: 'book',
-    title: 'Institutions in ancient texts',
-    text: 'Economic puzzles in old institutions, read with modern theory, as a source of new questions.',
+    title: 'Institutions, old and new',
+    text: 'Political economy and the design of institutions, including economic puzzles in ancient texts read with modern theory.',
   },
 ];
 
