@@ -4,7 +4,7 @@ import Simplex from '../components/Simplex.astro';
 import PaperCard from '../components/PaperCard.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
-import { site, interests, path } from '../data/site';
+import { site, interests, path, agenda } from '../data/site';
 import { papers } from '../data/papers';
 const working = papers.filter((p) => p.status === 'working');
 ---
@@ -30,6 +30,7 @@ const working = papers.filter((p) => p.status === 'working');
   <section class="section" id="interests">
     <div class="section-head">
       <h2>Research interests</h2>
+      <p class="agenda">{agenda}</p>
     </div>
     <div class="bento">
       {interests.map((t) => (

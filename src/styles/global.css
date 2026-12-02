@@ -175,3 +175,6 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 .hero-figure { background: none; border: 0; box-shadow: none; }
 .hero-figure .figure-body { padding: 0; }
 .hero-figure figcaption { text-align: center; }
+
+.section-head p.agenda { max-width: 72ch; color: var(--ink); font-size: 17px; line-height: 1.65; }
+#interests .section-head { max-width: none; }
