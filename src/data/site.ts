@@ -70,12 +70,43 @@ export const interests = [
   },
 ];
 
-// The academic path, newest first, with the year each degree was awarded (the exchange by its semester).
+// The academic path, newest first: degrees with the year awarded, the exchange by its semester, research positions with
+// their years. `kind` labels each entry; `detail` is a small line under it.
 export const path = [
-  { when: 'expected 2027', what: 'MSc in Computer Science', where: 'Faculty of Automation and Computer Science, Technical University of Cluj-Napoca' },
-  { when: '2025', what: 'Postgraduate programme in Applied Computer Science', where: 'Technical University of Cluj-Napoca' },
-  { when: '2020', what: 'MPhil in Economics (research)', where: 'University of Oslo. Research assistant on two ERC projects, with Bård Harstad and Paolo Piacquadio' },
-  { when: 'spring 2018', what: 'Erasmus exchange semester', where: 'Universitat Pompeu Fabra, Barcelona' },
-  { when: '2013', what: 'MBA', where: 'Plymouth State University, New Hampshire. Specializations in General Management, International Business, and Investment and Finance. Research assistant' },
-  { when: '2011', what: 'BSc in Economics and International Business', where: 'Babeș-Bolyai University' },
+  {
+    when: 'expected 2027', kind: 'degree', what: 'MSc in Computer Science',
+    where: 'Faculty of Automation and Computer Science, Technical University of Cluj-Napoca. Cluj-Napoca, Romania',
+  },
+  {
+    when: '2025', kind: 'degree', what: 'Postgraduate programme in Applied Computer Science',
+    where: 'Technical University of Cluj-Napoca. Cluj-Napoca, Romania',
+  },
+  {
+    when: '2019 – 2021', kind: 'research', what: 'Research assistant, Department of Economics',
+    where: 'University of Oslo. Oslo, Norway',
+    detail: 'Two ERC-funded projects: The Economics and Politics of Conservation (Bård Harstad) and VALURED (Paolo Piacquadio)',
+  },
+  {
+    when: '2020', kind: 'degree', what: 'MPhil in Economics (research)',
+    where: 'University of Oslo. Oslo, Norway',
+    detail: 'Scholarship for Advanced Methods and Research',
+  },
+  {
+    when: 'spring 2018', kind: 'exchange', what: 'Erasmus exchange semester',
+    where: 'Universitat Pompeu Fabra. Barcelona, Spain',
+  },
+  {
+    when: '2013', kind: 'degree', what: 'MBA',
+    where: 'Plymouth State University. Plymouth, New Hampshire, United States',
+    detail: 'Specializations in General Management, International Business, and Investment and Finance · Delta Mu Delta honor society, Theta Sigma chapter',
+  },
+  {
+    when: '2011 – 2013', kind: 'research', what: 'Research assistant',
+    where: 'Plymouth State University. Plymouth, New Hampshire, United States',
+    detail: 'For Robyn E. Parker, Redesigning Courses for Online Delivery (Emerald, 2013)',
+  },
+  {
+    when: '2011', kind: 'degree', what: 'BSc in Economics and International Business',
+    where: 'Faculty of Economics and Business Administration, Babeș-Bolyai University. Cluj-Napoca, Romania',
+  },
 ];
