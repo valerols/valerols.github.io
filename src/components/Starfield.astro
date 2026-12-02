@@ -1,5 +1,5 @@
 ---
-// A starry sky behind the page in the dark theme: three layers of stars at different depths, each moving at a
+// A starry sky behind the page (in the light theme, a faint ink version): three layers of stars at different depths, each moving at a
 // fraction of the scroll speed (parallax), with a slow twinkle. Static for reduced-motion settings.
 ---
 <canvas id="starfield" aria-hidden="true"></canvas>
@@ -36,17 +36,21 @@
 
   function draw(now: number) {
     ctx.clearRect(0, 0, w, h);
-    if (isDark()) {
+    const dark = isDark();
+    {
       const sy = window.scrollY;
       layers.forEach((L, li) => {
         const off = (sy * L.speed) % h;
         for (const s of stars[li]) {
           let y = s.y - off; if (y < 0) y += h;
           const twinkle = reduce ? 1 : 0.65 + 0.35 * Math.sin(now * s.tw + s.ph);
-          const color = s.tint < 0.15 ? '255,214,170' : s.tint < 0.35 ? '190,205,255' : '255,255,255';
-          ctx.fillStyle = `rgba(${color},${(s.a * twinkle).toFixed(3)})`;
+          const color = dark
+            ? (s.tint < 0.15 ? '255,214,170' : s.tint < 0.35 ? '190,205,255' : '255,255,255')
+            : (s.tint < 0.15 ? '217,119,6' : s.tint < 0.6 ? '67,56,202' : '93,98,112');
+          const alpha = dark ? s.a * twinkle : s.a * twinkle * 0.42;
+          ctx.fillStyle = `rgba(${color},${alpha.toFixed(3)})`;
           ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, 6.283); ctx.fill();
-          if (s.r > 1.5 && li === 2) {
+          if (dark && s.r > 1.5 && li === 2) {
             ctx.fillStyle = `rgba(${color},${(0.08 * twinkle).toFixed(3)})`;
             ctx.beginPath(); ctx.arc(s.x, y, s.r * 3.2, 0, 6.283); ctx.fill();
           }
