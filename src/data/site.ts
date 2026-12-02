@@ -71,7 +71,7 @@ export const path = [
   {
     when: '2013', kind: 'degree', what: 'MBA',
     where: 'Plymouth State University. Plymouth, New Hampshire, United States',
-    detail: 'Specializations in General Management, International Business, and Investment and Finance · Delta Mu Delta honor society, Theta Sigma chapter',
+    detail: 'General Management, International Business, Investment and Finance · Delta Mu Delta honor society, Theta Sigma chapter',
   },
   {
     when: '2011 – 2013', kind: 'research', what: 'Research assistant',
