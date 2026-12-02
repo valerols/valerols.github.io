@@ -5,7 +5,7 @@ export const site = {
   role: 'MSc student in Computer Science',
   affiliation: 'Technical University of Cluj-Napoca',
   previously: 'MPhil in Economics, University of Oslo',
-  tagline: 'Aspiring economist and computer science enthusiast.',
+  tagline: 'Aspiring economist. Computer science enthusiast.',
   intro:
     'I am an MSc student in Computer Science at the Technical University of Cluj-Napoca. I hold an MPhil in Economics from the University of Oslo, where I was a research assistant on two ERC-funded projects. My research is in economic theory, mainly cooperative game theory, normative economics and mechanism design.',
   links: [
@@ -28,19 +28,19 @@ export const site = {
 
 // Research agenda shown above the interests, at the most general level: fields and methods only.
 export const agenda =
-  'My research is in economic theory. I study how groups divide what they create together, how fairness can be evaluated, and which institutions can sustain good outcomes when people are free to leave, information is private and commitment is limited. My methods are proofs, asymptotic analysis and exact computation.';
+  'My research is evolving, yet is grounded in traditional economic theory. I study how coalitions divide what they generate together, how fairness can be evaluated, and which institutions can sustain good outcomes under frictions, private information or limited commitment. My methods are proofs, asymptotic analysis and exact computation.';
 
 // Research interests at the most general level: no concrete application, mechanism or result from unposted work.
 export const interests = [
   { icon: 'core', title: 'Cooperative games and coalitions', text: 'Stability, exit and the division of jointly created value.' },
   { icon: 'scale', title: 'Normative economics and social choice', text: 'Fairness, needs, rights and responsibility in the evaluation of allocations and institutions.' },
-  { icon: 'eye', title: 'Mechanism design and information', text: 'Implementation when information is private, verification is costly and outcomes are hard to describe.' },
+  { icon: 'eye', title: 'Mechanism design and information', text: 'Implementation when information is private, verification is costly or outcomes are hard to describe.' },
   { icon: 'gear', title: 'Political economy and institutions', text: 'Commitment, capture, rules and discretion, and agreements that enforce themselves.' },
   { icon: 'bank', title: 'Macroeconomics and finance', text: 'Property rights, money, credit and crises, and the institutions that govern them.' },
-  { icon: 'building', title: 'Public economics', text: 'Redistribution and optimal taxation when people differ in ability, needs and preferences.' },
+  { icon: 'building', title: 'Public economics', text: 'Redistribution and optimal taxation when people differ in ability, needs or preferences.' },
   { icon: 'curve', title: 'Probability, asymptotics and econometric theory', text: 'Limit theorems for large economies, and inference for quantities defined by optimisation.' },
-  { icon: 'chip', title: 'Computational economics', text: 'Exact computation and computer-assisted proof.' },
-  { icon: 'book', title: 'Economic institutions in ancient texts', text: 'Old institutions read with modern economic theory, as a source of new questions.' },
+  { icon: 'chip', title: 'Computational economics', text: 'Exact computation, numerical analysis, efficient algorythms, and computer-assisted proof.' },
+  { icon: 'book', title: 'Economic institutions in ancient texts', text: 'Old institutions seen through a modern economic theory lens.' },
 ];
 
 // The academic path, newest first: degrees with the year awarded, the exchange by its semester, research positions with
