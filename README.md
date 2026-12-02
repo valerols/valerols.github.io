@@ -8,12 +8,24 @@ Pages through the workflow in `.github/workflows/deploy.yml` on every push to `m
 
 ## Contact form
 
-The form posts to `formEndpoint` in `src/data/site.ts`; while it is empty the form is shown but disabled. The page
-checks for a hidden honeypot field, a minimum time on the page, length and link limits, no HTML, and at most one
-message per 10 minutes and three a day per browser. These checks stop simple bots only; the real protection is on the
-server side:
+The form posts to `formEndpoint` in `src/data/site.ts`; while it is empty the form is shown but disabled.
 
-- **Formspree** (free tier): set `formEndpoint` to `https://formspree.io/f/<form id>`. Formspree's spam filter, its
-  rate limits and the `_gotcha` honeypot apply.
-- **Stronger:** a Cloudflare Worker that verifies a Cloudflare Turnstile token (`turnstileSiteKey`), rate-limits by
-  address and forwards the message. Set `formEndpoint` to the Worker's address.
+The browser checks first: a hidden honeypot field, a minimum time on the page, length and link limits, no HTML, and
+at most one message per 10 minutes and three a day per browser. These stop simple bots only.
+
+The real protection is the Cloudflare Worker in `worker/`. It applies these layers in order:
+- requests only from this site's origin;
+- a 12 KB size limit;
+- rate limits of 3 per hour and 6 per day per address, and 40 a day in all (counters in Workers KV);
+- a Cloudflare Turnstile human check, verified on the server;
+- the honeypot;
+- the same validation as the browser.
+
+An accepted message is sent to Valer as plain text through Resend. Nothing else is stored.
+
+Setup:
+1. Turnstile widget for `valerols.github.io` (and `localhost`): its site key goes into `turnstileSiteKey`.
+2. Worker secrets, set in the Cloudflare dashboard, never in this repository: `TURNSTILE_SECRET`,
+   `RESEND_API_KEY`, `TO_EMAIL`.
+3. `npx wrangler kv namespace create RATE`, with the id in `worker/wrangler.toml`. Then `npx wrangler deploy` from
+   `worker/`, and the Worker's address goes into `formEndpoint`.

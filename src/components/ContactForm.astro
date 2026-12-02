@@ -15,7 +15,7 @@ const enabled = site.formEndpoint !== '';
   {site.turnstileSiteKey && <div class="cf-turnstile" data-sitekey={site.turnstileSiteKey} style="margin-bottom:14px"></div>}
   <div class="form-foot">
     <small>{enabled
-      ? 'Your message is delivered by e-mail through a form service and used only to reply to you. Nothing is stored on this site.'
+      ? 'Your message is delivered to me by e-mail and used only to reply to you. Nothing is stored on this site.'
       : 'The contact form opens soon.'}</small>
     <button class="btn primary" type="submit" disabled={!enabled}>Send message</button>
   </div>
@@ -60,11 +60,14 @@ const enabled = site.formEndpoint !== '';
     btn.disabled = true; say('Sending…', true);
     try {
       const res = await fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+      if (res.status === 429) { say('Too many messages right now. Please try again later.'); return; }
       if (!res.ok) throw new Error(String(res.status));
       remember(); form.reset(); count.textContent = '0 / 3000';
       say('Message sent. Thank you, I will reply as soon as I can.', true);
+      (window as any).turnstile?.reset();
     } catch {
       say('The message could not be sent. Please try again later.');
+      (window as any).turnstile?.reset();
     } finally {
       btn.disabled = false;
     }
