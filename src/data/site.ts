@@ -31,27 +31,27 @@ export const interests = [
   {
     icon: 'core',
     title: 'Cooperative game theory and fair division',
-    text: 'How much of a jointly produced surplus can be shared by need when any group of members is free to leave, and how this depends on the size of the group.',
+    text: "When people produce something together, any group of them can threaten to leave. I study how much of what they produce can still be shared according to need.",
   },
   {
     icon: 'scale',
     title: 'Welfare and public economics',
-    text: 'Fair social objectives when people differ in needs and preferences, including my earlier work on optimal income taxation under financial distress.',
+    text: "Economic policy should be judged by its fairness as well as its efficiency. My master's thesis asked how income should be taxed when some workers are in financial distress.",
   },
   {
     icon: 'gear',
     title: 'Mechanism design and political economy',
-    text: 'How institutions keep members participating over time, and when agreements over shared resources enforce themselves.',
+    text: "Good rules are rules that people choose to keep. I study agreements over shared resources that hold without anyone to enforce them.",
   },
   {
     icon: 'bolt',
     title: 'Energy economics',
-    text: 'Energy communities, in which households pool solar power and storage, as a setting where questions of sharing have measurable answers.',
+    text: "Neighbours who share rooftop solar panels and batteries form a small economy. I use these energy communities to see how sharing rules work in practice.",
   },
   {
     icon: 'chip',
     title: 'Computational economics',
-    text: 'Exact computation and computer-assisted proofs, using integer programming and interval arithmetic, to check theoretical results.',
+    text: "Some questions in economic theory have answers that can be computed exactly. I compute them with integer programming and interval arithmetic, and I use the same tools to check proofs.",
   },
 ];
 
