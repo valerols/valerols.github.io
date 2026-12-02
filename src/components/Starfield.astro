@@ -1,0 +1,62 @@
+---
+// A starry sky behind the page in the dark theme: three layers of stars at different depths, each moving at a
+// fraction of the scroll speed (parallax), with a slow twinkle. Static for reduced-motion settings.
+---
+<canvas id="starfield" aria-hidden="true"></canvas>
+<script>
+  const canvas = document.getElementById('starfield') as HTMLCanvasElement;
+  const ctx = canvas.getContext('2d')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const layers = [
+    { count: 170, speed: 0.08, size: [0.4, 0.9], alpha: [0.18, 0.5] },
+    { count: 90, speed: 0.18, size: [0.7, 1.3], alpha: [0.3, 0.75] },
+    { count: 35, speed: 0.32, size: [1.1, 1.9], alpha: [0.5, 0.95] },
+  ];
+  type Star = { x: number; y: number; r: number; a: number; tw: number; ph: number; tint: number };
+  let stars: Star[][] = [];
+  let w = 0, h = 0, dpr = 1;
+  let rnd = 20261202;
+  const rand = () => ((rnd = (rnd * 1664525 + 1013904223) % 4294967296) / 4294967296);
+  const lerp = (r: number[], u: number) => r[0] + (r[1] - r[0]) * u;
+
+  function build() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rnd = 20261202;
+    const area = (w * h) / (1440 * 900);
+    stars = layers.map((L) => Array.from({ length: Math.round(L.count * Math.max(area, 0.35)) }, () => ({
+      x: rand() * w, y: rand() * h, r: lerp(L.size, rand()), a: lerp(L.alpha, rand()),
+      tw: 0.0006 + rand() * 0.0016, ph: rand() * 6.283, tint: rand(),
+    })));
+  }
+  const isDark = () => document.documentElement.dataset.theme !== 'light';
+
+  function draw(now: number) {
+    ctx.clearRect(0, 0, w, h);
+    if (isDark()) {
+      const sy = window.scrollY;
+      layers.forEach((L, li) => {
+        const off = (sy * L.speed) % h;
+        for (const s of stars[li]) {
+          let y = s.y - off; if (y < 0) y += h;
+          const twinkle = reduce ? 1 : 0.65 + 0.35 * Math.sin(now * s.tw + s.ph);
+          const color = s.tint < 0.15 ? '255,214,170' : s.tint < 0.35 ? '190,205,255' : '255,255,255';
+          ctx.fillStyle = `rgba(${color},${(s.a * twinkle).toFixed(3)})`;
+          ctx.beginPath(); ctx.arc(s.x, y, s.r, 0, 6.283); ctx.fill();
+          if (s.r > 1.5 && li === 2) {
+            ctx.fillStyle = `rgba(${color},${(0.08 * twinkle).toFixed(3)})`;
+            ctx.beginPath(); ctx.arc(s.x, y, s.r * 3.2, 0, 6.283); ctx.fill();
+          }
+        }
+      });
+    }
+    if (!reduce) requestAnimationFrame(draw);
+  }
+  build();
+  addEventListener('resize', build);
+  if (reduce) { addEventListener('scroll', () => draw(0), { passive: true }); new MutationObserver(() => draw(0)).observe(document.documentElement, { attributes: true }); }
+  requestAnimationFrame(draw);
+</script>
