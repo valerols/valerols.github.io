@@ -63,6 +63,13 @@ const working = papers.filter((p) => p.status === 'working');
       <h2>Say hello.</h2>
       <p>Questions about my work, or ideas for collaboration.</p>
     </div>
-    <ContactForm />
+    <div class="contact-grid">
+      <ContactForm />
+      <address class="address-card">
+        <Icon name="pin" />
+        <div class="label">Postal address</div>
+        {site.address.map((l) => <div>{l}</div>)}
+      </address>
+    </div>
   </section>
 </Base>
