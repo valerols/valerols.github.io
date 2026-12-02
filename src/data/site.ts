@@ -7,7 +7,7 @@ export const site = {
   previously: 'MPhil in Economics, University of Oslo',
   tagline: 'Aspiring economist and computer science enthusiast.',
   intro:
-    'I am an MSc student in Computer Science at the Technical University of Cluj-Napoca. I hold an MPhil in Economics from the University of Oslo, where I was a research assistant on two ERC-funded projects. My research is in economic theory, mainly cooperative game theory and fair division, with applications to energy communities and cooperatives.',
+    'I am an MSc student in Computer Science at the Technical University of Cluj-Napoca. I hold an MPhil in Economics from the University of Oslo, where I was a research assistant on two ERC-funded projects. My research is in economic theory, mainly cooperative game theory, normative economics and mechanism design.',
   links: [
     { label: 'ORCID', href: 'https://orcid.org/0009-0006-7855-0397' },
     { label: 'GitHub', href: 'https://github.com/valerols' },
@@ -26,42 +26,21 @@ export const site = {
   turnstileSiteKey: '',
 };
 
-// Research agenda shown above the interests. Questions and methods only: no mechanism or result from an unposted paper.
+// Research agenda shown above the interests, at the most general level: fields and methods only.
 export const agenda =
-  'My research asks how far fairness can go when people are free to leave, and how institutions can be designed when outcomes are hard to describe, verify or enforce. I answer these questions with theorems: existence and duality results, sharp asymptotics for large economies, and computer-assisted proofs where analysis alone does not close the argument.';
+  'My research is in economic theory. I study how groups divide what they create together, how fairness can be evaluated, and which institutions can sustain good outcomes when people are free to leave, information is private and commitment is limited. My methods are proofs, asymptotic analysis and exact computation.';
 
-// Research interests, each with the question and the method. Nothing from unposted papers beyond their topic.
+// Research interests at the most general level: no concrete application, mechanism or result from unposted work.
 export const interests = [
-  {
-    icon: 'core',
-    title: 'Cooperative games and the limits of redistribution',
-    text: 'Which divisions of a joint surplus survive the threat of every coalition leaving, and how much room do they leave for sharing by need? I characterise this room through linear programming duality and the geometry of the core.',
-  },
-  {
-    icon: 'curve',
-    title: 'Random games and asymptotics',
-    text: 'In large economies the set of stable divisions can change abruptly as the number of members grows. I locate these thresholds and derive exact rates with concentration inequalities and second-moment methods.',
-  },
-  {
-    icon: 'scale',
-    title: 'Normative economics',
-    text: 'Fairness criteria for people who differ in needs and preferences, from the axiomatic foundations of social welfare functions to their use in the design of income taxation.',
-  },
-  {
-    icon: 'gear',
-    title: 'Contracts, information and institutions',
-    text: 'What can be agreed when outcomes are hard to describe, claims are costly to verify and any party can walk away? I study how these frictions shape the rules that are feasible and the rules that are chosen.',
-  },
-  {
-    icon: 'shield',
-    title: 'Political economy of shared resources',
-    text: 'Cooperation, conservation and emergency reserves when governments cannot commit, building on my research assistance on the economics and politics of conservation.',
-  },
-  {
-    icon: 'chip',
-    title: 'Computation as proof',
-    text: 'Exact integer programming and interval arithmetic certify the numerical steps of my proofs, and I use the Lean proof assistant to check arguments. Energy communities, where households pool solar power and storage, are my main application.',
-  },
+  { icon: 'core', title: 'Cooperative games and coalitions', text: 'Stability, exit and the division of jointly created value.' },
+  { icon: 'scale', title: 'Normative economics and social choice', text: 'Fairness, needs, rights and responsibility in the evaluation of allocations and institutions.' },
+  { icon: 'eye', title: 'Mechanism design and information', text: 'Implementation when information is private, verification is costly and outcomes are hard to describe.' },
+  { icon: 'gear', title: 'Political economy and institutions', text: 'Commitment, capture, rules and discretion, and agreements that enforce themselves.' },
+  { icon: 'bank', title: 'Macroeconomics and finance', text: 'Property rights, money, credit and crises, and the institutions that govern them.' },
+  { icon: 'building', title: 'Public economics', text: 'Redistribution and optimal taxation when people differ in ability, needs and preferences.' },
+  { icon: 'curve', title: 'Probability, asymptotics and econometric theory', text: 'Limit theorems for large economies, and inference for quantities defined by optimisation.' },
+  { icon: 'chip', title: 'Computational economics', text: 'Exact computation and computer-assisted proof.' },
+  { icon: 'book', title: 'Economic institutions in ancient texts', text: 'Old institutions read with modern economic theory, as a source of new questions.' },
 ];
 
 // The academic path, newest first: degrees with the year awarded, the exchange by its semester, research positions with
