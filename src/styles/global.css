@@ -191,3 +191,5 @@ body { background: transparent; }
 .simplex .split-halo { fill: var(--mark); opacity: 0; animation: halo-in 0.6s ease-out 2.2s forwards; }
 @keyframes halo-in { to { opacity: 0.22; } }
 @media (prefers-reduced-motion: reduce) { .simplex .split-halo { animation: none; opacity: 0.22; } }
+
+:root[data-theme='light'] .tile, :root[data-theme='light'] .paper, :root[data-theme='light'] .form-card, :root[data-theme='light'] .address-card { background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
