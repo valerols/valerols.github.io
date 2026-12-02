@@ -26,15 +26,28 @@ export const site = {
   turnstileSiteKey: '',
 };
 
-// Research fields, as a plain list.
+// Research fields, each with one sentence on the question studied. Nothing from unposted papers beyond their topic.
 export const interests = [
-  'Cooperative game theory',
-  'Fair division and welfare economics',
-  'Mechanism design',
-  'Public economics',
-  'Political economy',
-  'Energy economics',
-  'Computational economics',
+  {
+    title: 'Cooperative game theory and fair division',
+    text: 'How much of a jointly produced surplus can be shared by need when any group of members is free to leave, and how this depends on the size of the group.',
+  },
+  {
+    title: 'Welfare and public economics',
+    text: 'Fair social objectives when people differ in needs and preferences, including my earlier work on optimal income taxation under financial distress.',
+  },
+  {
+    title: 'Mechanism design and political economy',
+    text: 'How institutions keep members participating over time, and when agreements over shared resources enforce themselves.',
+  },
+  {
+    title: 'Energy economics',
+    text: 'Energy communities, in which households pool solar power and storage, as a setting where questions of sharing have measurable answers.',
+  },
+  {
+    title: 'Computational economics',
+    text: 'Exact computation and computer-assisted proofs, using integer programming and interval arithmetic, to check theoretical results.',
+  },
 ];
 
 // The academic path, newest first: degrees with the year awarded, the exchange by its semester, research positions with
