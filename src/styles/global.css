@@ -139,7 +139,7 @@ main.wrap { padding-top: 0; padding-bottom: 96px; }
 .page-title h1 { font-size: clamp(40px, 7vw, 64px); font-weight: 700; }
 
 /* Contact form */
-.form-card { max-width: 640px; margin: 0 auto; background: var(--surface); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); }
+.form-card { width: 100%; background: var(--surface); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); }
 .field { display: grid; gap: 6px; margin-bottom: 16px; }
 .field label { font-size: 13px; font-weight: 500; color: var(--muted); }
 .field input, .field textarea { font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; outline: none; transition: border-color 0.2s, box-shadow 0.2s; width: 100%; }
@@ -166,3 +166,9 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 .timeline .when { font-family: var(--mono); font-size: 12.5px; color: var(--accent); letter-spacing: 0; }
 .timeline .what { font-family: var(--display); font-size: 19px; font-weight: 650; margin: 2px 0; }
 .timeline .where { color: var(--muted); font-size: 15.5px; margin: 0; }
+
+.contact-grid { display: grid; gap: 16px; max-width: 880px; margin: 0 auto; align-items: start; }
+@media (min-width: 820px) { .contact-grid { grid-template-columns: 1.7fr 1fr; } }
+.address-card { font-style: normal; background: var(--surface); border-radius: 22px; padding: 26px; box-shadow: var(--shadow); font-size: 15.5px; line-height: 1.6; }
+.address-card .icon { width: 26px; height: 26px; color: var(--accent); margin-bottom: 10px; }
+.address-card .label { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 4px; }

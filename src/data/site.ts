@@ -13,6 +13,13 @@ export const site = {
     { label: 'GitHub', href: 'https://github.com/valerols' },
     { label: 'LinkedIn', href: 'https://www.linkedin.com/in/valerols/' },
   ],
+  // Postal address shown in the contact section (from ac.utcluj.ro, 2 December 2026).
+  address: [
+    'Faculty of Automation and Computer Science',
+    'Technical University of Cluj-Napoca',
+    'Str. George Barițiu 26–28',
+    '400027 Cluj-Napoca, Romania',
+  ],
   // Contact form backend. Empty: the form is shown but disabled. See README.md.
   formEndpoint: '',
   // Cloudflare Turnstile site key (public by design). Empty: no challenge widget.
