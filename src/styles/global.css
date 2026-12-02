@@ -184,6 +184,7 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 #starfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 html { background: var(--bg); }
 body { background: transparent; }
+.grid-bg { background-image: radial-gradient(ellipse 60% 70% at 72% 45%, rgba(67, 56, 202, 0.06), transparent 70%); background-size: 100% 100%; background-repeat: no-repeat; }
 :root[data-theme='dark'] .grid-bg { background-image: radial-gradient(ellipse 60% 70% at 72% 45%, rgba(139, 147, 255, 0.10), transparent 70%); background-size: 100% 100%; background-repeat: no-repeat; }
 :root[data-theme='dark'] .tile, :root[data-theme='dark'] .paper, :root[data-theme='dark'] .form-card, :root[data-theme='dark'] .address-card { background: rgba(18, 21, 28, 0.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 :root[data-theme='dark'] .hero-band { border-bottom-color: transparent; }
