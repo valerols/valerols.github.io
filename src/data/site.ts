@@ -49,6 +49,11 @@ export const interests = [
     text: "Neighbours who share rooftop solar panels and batteries form a small economy. I use these energy communities to see how sharing rules work in practice.",
   },
   {
+    icon: 'curve',
+    title: 'Probability theory and asymptotics',
+    text: "Many questions about large groups have sharp answers only in the limit. I use probability theory to find out what happens to sharing as the number of members grows.",
+  },
+  {
     icon: 'chip',
     title: 'Computational economics',
     text: "Some questions in economic theory have answers that can be computed exactly. I compute them with integer programming and interval arithmetic, and I use the same tools to check proofs.",
