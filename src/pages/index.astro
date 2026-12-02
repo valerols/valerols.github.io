@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import Simplex from '../components/Simplex.astro';
-import Terminal from '../components/Terminal.astro';
 import PaperCard from '../components/PaperCard.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
@@ -23,7 +22,6 @@ const working = papers.filter((p) => p.status === 'working');
         </div>
       </div>
       <div class="panels">
-        <Terminal />
         <Simplex />
       </div>
     </section>
