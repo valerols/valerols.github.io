@@ -9,7 +9,7 @@ const lines = [
   { out: `${site.role}, ${site.affiliation}` },
   { out: site.previously },
   { cmd: 'ls topics/' },
-  { out: interests.slice(0, 4).map((i) => slug(i)).join('  ') },
+  { out: interests.slice(0, 4).map((i) => slug(i.title)).join('  ') },
 ];
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const prompt = '<span class="p">valer</span><span class="d">:</span><span class="c">~/research</span><span class="d"> $</span> ';
