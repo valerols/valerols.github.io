@@ -28,7 +28,7 @@ export const site = {
 
 // Research agenda shown above the interests, at the most general level: fields and methods only.
 export const agenda =
-  'My research is evolving, yet is grounded in traditional economic theory. I study how coalitions divide what they generate together, how fairness can be evaluated, and which institutions can sustain good outcomes under frictions, private information or limited commitment. My methods are proofs, asymptotic analysis and exact computation.';
+  'My research is evolving, yet is grounded in traditional economic theory. For instance, I study how coalitions divide what they generate together, how fairness can be evaluated, and which institutions can sustain good outcomes under frictions, private information or limited commitment.';
 
 // Research interests at the most general level: no concrete application, mechanism or result from unposted work.
 export const interests = [
