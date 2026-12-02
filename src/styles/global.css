@@ -178,3 +178,15 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 
 .section-head p.agenda { max-width: 72ch; color: var(--ink); font-size: 17px; line-height: 1.65; }
 #interests .section-head { max-width: none; }
+
+/* Starry sky (dark theme): a fixed canvas behind everything. In the dark theme the hero's dot grid gives way to it,
+   and the backgrounds of the header and of the page let it show through. */
+#starfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+html { background: var(--bg); }
+body { background: transparent; }
+:root[data-theme='dark'] .grid-bg { background-image: radial-gradient(ellipse 60% 70% at 72% 45%, rgba(139, 147, 255, 0.10), transparent 70%); background-size: 100% 100%; background-repeat: no-repeat; }
+:root[data-theme='dark'] .tile, :root[data-theme='dark'] .paper, :root[data-theme='dark'] .form-card, :root[data-theme='dark'] .address-card { background: rgba(18, 21, 28, 0.72); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+:root[data-theme='dark'] .hero-band { border-bottom-color: transparent; }
+.simplex .split-halo { fill: var(--mark); opacity: 0; animation: halo-in 0.6s ease-out 2.2s forwards; }
+@keyframes halo-in { to { opacity: 0.22; } }
+@media (prefers-reduced-motion: reduce) { .simplex .split-halo { animation: none; opacity: 0.22; } }

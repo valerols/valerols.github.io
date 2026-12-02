@@ -14,16 +14,17 @@ for (let k = 1; k < 6; k++) {
   ];
   for (const [p, q] of pairs) grid.push(`M${p[0]},${p[1]} L${q[0]},${q[1]}`);
 }
-const core = [at(0.5, 0.3, 0.2), at(0.38, 0.22, 0.4), at(0.22, 0.33, 0.45), at(0.25, 0.48, 0.27), at(0.42, 0.42, 0.16)]
-  .map((p) => p.join(',')).join(' ');
+const coreBase = [at(0.5, 0.3, 0.2), at(0.38, 0.22, 0.4), at(0.22, 0.33, 0.45), at(0.25, 0.48, 0.27), at(0.42, 0.42, 0.16)];
+const core = coreBase.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
 const split = at(0.36, 0.34, 0.3);
 ---
-<div class="hero-figure">
+<div class="hero-figure" data-core={JSON.stringify(coreBase)}>
   <figure class="figure-body" style="margin:0">
   <svg class="simplex" viewBox="0 0 360 330" role="img" aria-label="A triangle of all splits among three members, with the core shaded inside it">
     <path class="grid" d={grid.join(' ')} />
     <polygon class="edge" points={[A, B, C].map((p) => p.join(',')).join(' ')} />
     <polygon class="core" points={core} />
+    <circle class="split-halo" cx={split[0]} cy={split[1]} r="11" />
     <circle class="split" cx={split[0]} cy={split[1]} r="5" />
     <text x={A[0]} y={A[1] - 6} text-anchor="middle">member 1</text>
     <text x={B[0]} y={B[1] + 22} text-anchor="start">member 2</text>
@@ -32,3 +33,36 @@ const split = at(0.36, 0.34, 0.3);
   <figcaption>Schematic of the core of a three-player game.</figcaption>
 </figure>
 </div>
+
+<script>
+  // Slow, continuous motion: the core breathes (each vertex moves along its own small circle) and the split
+  // drifts inside it (a moving convex combination of the vertices, so it never leaves the core).
+  const fig = document.querySelector<HTMLElement>('.hero-figure');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fig && !reduce) {
+    const base: [number, number][] = JSON.parse(fig.dataset.core || '[]');
+    const poly = fig.querySelector('.core') as SVGPolygonElement;
+    const dot = fig.querySelector('.split') as SVGCircleElement;
+    const halo = fig.querySelector('.split-halo') as SVGCircleElement;
+    const phase = base.map((_, i) => i * 1.7);
+    const speed = base.map((_, i) => 0.00035 + i * 0.00006);
+    let visible = true;
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(fig);
+    const start = performance.now();
+    const frame = (now: number) => {
+      const t = now - start;
+      if (visible && t > 2300) {
+        const pts = base.map(([x, y], i) => [x + 7 * Math.cos(speed[i] * t + phase[i]), y + 7 * Math.sin(speed[i] * 1.3 * t + phase[i])]);
+        poly.setAttribute('points', pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' '));
+        const w = pts.map((_, i) => 1 + 0.85 * Math.sin(0.0005 * t * (1 + i * 0.37) + phase[i] * 2));
+        const sum = w.reduce((a, b) => a + b, 0);
+        const cx = pts.reduce((a, p, i) => a + p[0] * w[i], 0) / sum;
+        const cy = pts.reduce((a, p, i) => a + p[1] * w[i], 0) / sum;
+        for (const c of [dot, halo]) { c.setAttribute('cx', cx.toFixed(1)); c.setAttribute('cy', cy.toFixed(1)); }
+        halo.setAttribute('r', (11 + 3 * Math.sin(t * 0.002)).toFixed(1));
+      }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+</script>
