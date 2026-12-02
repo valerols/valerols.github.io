@@ -120,7 +120,7 @@ main.wrap { padding-top: 0; padding-bottom: 96px; }
 /* Bento grid of interests */
 .bento { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .bento { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 960px) { .bento { grid-template-columns: repeat(3, 1fr); } .bento .tile:first-child, .bento .tile:last-child { grid-column: span 2; } }
+@media (min-width: 960px) { .bento { grid-template-columns: repeat(3, 1fr); } .bento .tile:first-child { grid-column: span 2; } }
 .tile { background: var(--surface); border-radius: 20px; padding: 26px 26px 24px; box-shadow: var(--shadow); transition: transform 0.25s ease; }
 .tile:hover { transform: translateY(-3px); }
 .tile .icon { width: 30px; height: 30px; color: var(--accent); margin-bottom: 14px; }
