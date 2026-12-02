@@ -7,7 +7,7 @@ export const site = {
   previously: 'MPhil in Economics, University of Oslo',
   tagline: 'Aspiring economist and computer science enthusiast.',
   intro:
-    'Trained as an economist, now studying computer science. I work in economic theory, on how groups share what they create when every member is free to leave, and I settle questions with exact computation as well as proof.',
+    'My research is in economic theory, on cooperative games and fair division: how a group can share what it creates when every member is free to leave. I combine proofs with exact computation.',
   links: [
     { label: 'ORCID', href: 'https://orcid.org/0009-0006-7855-0397' },
     { label: 'GitHub', href: 'https://github.com/valerols' },

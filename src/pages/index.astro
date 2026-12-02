@@ -32,9 +32,7 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="interests">
     <div class="section-head">
-      <span class="label">01 <b>/ interests</b></span>
-      <h2>What I work on</h2>
-      <p>Economic theory, with the tools of a computer scientist.</p>
+      <h2>Research interests</h2>
     </div>
     <div class="bento">
       {interests.map((t) => (
@@ -45,9 +43,7 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="path">
     <div class="section-head">
-      <span class="label">02 <b>/ path</b></span>
-      <h2>Economics first, computer science now</h2>
-      <p>Degrees, exchange and research positions.</p>
+      <h2>Education and research experience</h2>
     </div>
     <ol class="timeline">
       {path.map((p) => (<li class={p.kind}><div class="when">{p.when}<span class="kind">{p.kind}</span></div><div class="what">{p.what}</div><p class="where">{p.where}</p>{p.detail && <p class="detail">{p.detail}</p>}</li>))}
@@ -56,7 +52,6 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="papers">
     <div class="section-head">
-      <span class="label">03 <b>/ papers</b></span>
       <h2>Working papers</h2>
     </div>
     {working.map((p) => <PaperCard paper={p} />)}
@@ -64,9 +59,7 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="contact">
     <div class="section-head">
-      <span class="label">04 <b>/ contact</b></span>
-      <h2>Get in touch</h2>
-      <p>Questions about my work, or ideas for collaboration.</p>
+      <h2>Contact</h2>
     </div>
     <div class="contact-grid">
       <ContactForm />
