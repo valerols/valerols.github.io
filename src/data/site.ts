@@ -26,37 +26,41 @@ export const site = {
   turnstileSiteKey: '',
 };
 
-// Research fields, each with one sentence on the question studied. Nothing from unposted papers beyond their topic.
+// Research agenda shown above the interests. Questions and methods only: no mechanism or result from an unposted paper.
+export const agenda =
+  'My research asks how far fairness can go when people are free to leave, and how institutions can be designed when outcomes are hard to describe, verify or enforce. I answer these questions with theorems: existence and duality results, sharp asymptotics for large economies, and computer-assisted proofs where analysis alone does not close the argument.';
+
+// Research interests, each with the question and the method. Nothing from unposted papers beyond their topic.
 export const interests = [
   {
     icon: 'core',
-    title: 'Cooperative game theory and fair division',
-    text: "When people produce something together, any group of them can threaten to leave. I study how much of what they produce can still be shared according to need.",
-  },
-  {
-    icon: 'scale',
-    title: 'Welfare and public economics',
-    text: "Economic policy should be judged by its fairness as well as its efficiency. My master's thesis asked how income should be taxed when some workers are in financial distress.",
-  },
-  {
-    icon: 'gear',
-    title: 'Mechanism design and political economy',
-    text: "Good rules are rules that people choose to keep. I study agreements over shared resources that hold without anyone to enforce them.",
-  },
-  {
-    icon: 'bolt',
-    title: 'Energy economics',
-    text: "Neighbours who share rooftop solar panels and batteries form a small economy. I use these energy communities to see how sharing rules work in practice.",
+    title: 'Cooperative games and the limits of redistribution',
+    text: 'Which divisions of a joint surplus survive the threat of every coalition leaving, and how much room do they leave for sharing by need? I characterise this room through linear programming duality and the geometry of the core.',
   },
   {
     icon: 'curve',
-    title: 'Probability theory and asymptotics',
-    text: "Many questions about large groups have sharp answers only in the limit. I use probability theory to find out what happens to sharing as the number of members grows.",
+    title: 'Random games and asymptotics',
+    text: 'In large economies the set of stable divisions can change abruptly as the number of members grows. I locate these thresholds and derive exact rates with concentration inequalities and second-moment methods.',
+  },
+  {
+    icon: 'scale',
+    title: 'Normative economics',
+    text: 'Fairness criteria for people who differ in needs and preferences, from the axiomatic foundations of social welfare functions to their use in the design of income taxation.',
+  },
+  {
+    icon: 'gear',
+    title: 'Contracts, information and institutions',
+    text: 'What can be agreed when outcomes are hard to describe, claims are costly to verify and any party can walk away? I study how these frictions shape the rules that are feasible and the rules that are chosen.',
+  },
+  {
+    icon: 'shield',
+    title: 'Political economy of shared resources',
+    text: 'Cooperation, conservation and emergency reserves when governments cannot commit, building on my research assistance on the economics and politics of conservation.',
   },
   {
     icon: 'chip',
-    title: 'Computational economics',
-    text: "Some questions in economic theory have answers that can be computed exactly. I compute them with integer programming and interval arithmetic, and I use the same tools to check proofs.",
+    title: 'Computation as proof',
+    text: 'Exact integer programming and interval arithmetic certify the numerical steps of my proofs, and I use the Lean proof assistant to check arguments. Energy communities, where households pool solar power and storage, are my main application.',
   },
 ];
 
