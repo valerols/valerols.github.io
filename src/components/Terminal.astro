@@ -1,0 +1,29 @@
+---
+// A macOS-style terminal that types out a few honest facts, line by line.
+import { site, interests } from '../data/site';
+const slug = (s: string) => s.toLowerCase().replace(/ and /g, '-').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+const lines = [
+  { cmd: 'whoami' },
+  { out: site.tagline.replace(/\.$/, '').toLowerCase() },
+  { cmd: 'cat studies.txt' },
+  { out: `${site.role}, ${site.affiliation}` },
+  { out: site.previously },
+  { cmd: 'ls research/' },
+  { out: interests.slice(0, 4).map((i) => slug(i.title)).join('  ') },
+];
+const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const prompt = '<span class="p">valer@cluj</span> <span class="c">~</span> % ';
+const html = lines
+  .map((l, i) => {
+    const d = `animation-delay:${(0.25 + i * 0.45).toFixed(2)}s`;
+    return l.cmd
+      ? `<span class="line" style="${d}">${prompt}${esc(l.cmd)}\n</span>`
+      : `<span class="line d" style="${d}">${esc(l.out ?? '')}\n</span>`;
+  })
+  .join('') +
+  `<span class="line" style="animation-delay:${(0.25 + lines.length * 0.45).toFixed(2)}s">${prompt}<span class="cursor"></span></span>`;
+---
+<div class="window term">
+  <div class="titlebar"><span class="lights"><i></i><i></i><i></i></span><span class="name">valer — zsh</span></div>
+  <pre set:html={html}></pre>
+</div>

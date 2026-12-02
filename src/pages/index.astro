@@ -1,40 +1,68 @@
 ---
 import Base from '../layouts/Base.astro';
 import Simplex from '../components/Simplex.astro';
+import Terminal from '../components/Terminal.astro';
 import PaperCard from '../components/PaperCard.astro';
-import { site } from '../data/site';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import { site, interests, path } from '../data/site';
 import { papers } from '../data/papers';
 const working = papers.filter((p) => p.status === 'working');
 ---
 <Base>
   <section class="hero">
-    <div>
-      <div class="avatar" aria-hidden="true">{site.initials}</div>
-      <p class="eyebrow" style="margin-top:20px">{site.role}</p>
-      <h1>{site.name}</h1>
-      <p class="meta">{site.affiliation}</p>
-      <p class="tagline">{site.tagline}</p>
-      <div class="btns">
-        <a class="btn primary" href="/research">Research</a>
-        {site.links.map((l) => <a class="btn" href={l.href}>{l.label}</a>)}
-      </div>
+    <div class="avatar" aria-hidden="true">{site.initials}</div>
+    <h1>{site.name}</h1>
+    <p class="tagline">{site.tagline}</p>
+    <p class="meta">{site.role} · {site.affiliation}<br />{site.previously}</p>
+    <p class="intro">{site.intro}</p>
+    <div class="cta">
+      <a class="btn primary" href="/research">See my research</a>
+      <a class="btn ghost" href="#contact">Get in touch ›</a>
     </div>
-    <Simplex />
-  </section>
-
-  <section class="two-col">
-    <div>
-      <h2>About</h2>
-      {site.bio.map((p) => <p>{p}</p>)}
-    </div>
-    <div>
-      <h2>Interests</h2>
-      <ul class="chips">{site.interests.map((i) => <li class="chip">{i}</li>)}</ul>
+    <div class="windows">
+      <Terminal />
+      <Simplex />
     </div>
   </section>
 
-  <section>
-    <h2>Working papers</h2>
+  <section class="section" id="interests">
+    <div class="section-head">
+      <div class="kicker">~/interests</div>
+      <h2>What I work on.</h2>
+      <p>Economic theory, with the tools of a computer scientist.</p>
+    </div>
+    <div class="bento">
+      {interests.map((t) => (
+        <div class="tile"><Icon name={t.icon} /><h3>{t.title}</h3><p>{t.text}</p></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="path">
+    <div class="section-head">
+      <div class="kicker">~/path</div>
+      <h2>Economics first.<br />Computer science now.</h2>
+    </div>
+    <ol class="timeline">
+      {path.map((p) => (<li><div class="when">{p.when}</div><div class="what">{p.what}</div><p class="where">{p.where}</p></li>))}
+    </ol>
+  </section>
+
+  <section class="section" id="papers">
+    <div class="section-head">
+      <div class="kicker">~/papers</div>
+      <h2>Working papers.</h2>
+    </div>
     {working.map((p) => <PaperCard paper={p} />)}
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-head">
+      <div class="kicker">~/contact</div>
+      <h2>Say hello.</h2>
+      <p>Questions about my work, or ideas for collaboration.</p>
+    </div>
+    <ContactForm />
   </section>
 </Base>

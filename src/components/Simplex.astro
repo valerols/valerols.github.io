@@ -18,7 +18,9 @@ const core = [at(0.5, 0.3, 0.2), at(0.38, 0.22, 0.4), at(0.22, 0.33, 0.45), at(0
   .map((p) => p.join(',')).join(' ');
 const split = at(0.36, 0.34, 0.3);
 ---
-<figure class="figure-card">
+<div class="window">
+  <div class="titlebar"><span class="lights"><i></i><i></i><i></i></span><span class="name">core.svg</span></div>
+  <figure class="figure-body" style="margin:0">
   <svg class="simplex" viewBox="0 0 360 330" role="img" aria-label="A triangle of all splits among three members, with the core shaded inside it">
     <path class="grid" d={grid.join(' ')} />
     <polygon class="edge" points={[A, B, C].map((p) => p.join(',')).join(' ')} />
@@ -30,3 +32,4 @@ const split = at(0.36, 0.34, 0.3);
   </svg>
   <figcaption>Every split of a surplus among three members is a point of the triangle. The shaded core holds the splits that no group would leave. Schematic, not data.</figcaption>
 </figure>
+</div>

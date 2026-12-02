@@ -9,6 +9,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const nav = [
   { href: '/', label: 'Home' },
   { href: '/research', label: 'Research' },
+  { href: '/#contact', label: 'Contact' },
 ];
 ---
 <!doctype html>
@@ -29,12 +30,12 @@ const nav = [
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/"><span class="full">{site.name}</span><span class="short">{site.initials}</span></a>
+        <a class="brand" href="/"><span class="dot">{site.initials}</span><span class="full">{site.name}</span></a>
         <nav aria-label="Main">
           {nav.map((n) => (
             <a href={n.href} aria-current={path === n.href ? 'page' : undefined}>{n.label}</a>
           ))}
-          <button class="theme-toggle" type="button" aria-label="Switch light or dark theme" id="theme-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+          <button class="theme-toggle" type="button" aria-label="Switch light or dark theme" id="theme-toggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/></svg></button>
         </nav>
       </div>
     </header>
@@ -43,8 +44,8 @@ const nav = [
     </main>
     <footer>
       <div class="wrap">
-        <span>© {new Date().getFullYear()} {site.name}</span>
-        <span>{site.links.map((l, i) => (<>{i > 0 && ' · '}<a href={l.href}>{l.label}</a></>))}</span>
+        <span>© {new Date().getFullYear()} {site.name}. Built with Astro, hosted on GitHub Pages.</span>
+        <span>{site.links.map((l, i) => (<>{i > 0 && '  ·  '}<a href={l.href}>{l.label}</a></>))}</span>
       </div>
     </footer>
     <script is:inline>

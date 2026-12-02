@@ -2,19 +2,67 @@
 export const site = {
   name: 'Valer Olimpiu Șuteu',
   initials: 'VȘ',
-  role: 'PhD student in economics',
+  role: 'MSc student in Computer Science',
   affiliation: 'Technical University of Cluj-Napoca',
-  // DRAFT one-liner: Valer to edit.
-  tagline:
-    'I study how ventures share what they create when every member is free to leave, and how much room that leaves for fairness.',
-  // DRAFT bio: Valer to edit.
-  bio: [
-    'My research is in economic theory: cooperative games, the core, and fair division. I ask how much of a joint surplus can be shared by need, or by any other social goal, before some group of members is better off leaving.',
-    'Applications include energy communities, cooperatives and other ventures that pool resources among members with exit rights.',
-  ],
-  interests: ['Cooperative game theory', 'Fair division', 'Mechanism design', 'Energy communities'],
+  previously: 'MPhil in Economics, University of Oslo',
+  tagline: 'Aspiring economist and computer science enthusiast.',
+  intro:
+    'Trained as an economist, now studying computer science. I work in economic theory, on how groups share what they create when every member is free to leave, and I settle questions with exact computation as well as proof.',
   links: [
     { label: 'ORCID', href: 'https://orcid.org/0009-0006-7855-0397' },
     { label: 'GitHub', href: 'https://github.com/valerols' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/valerols/' },
   ],
+  // Contact form backend. Empty: the form is shown but disabled. See README.md.
+  formEndpoint: '',
+  // Cloudflare Turnstile site key (public by design). Empty: no challenge widget.
+  turnstileSiteKey: '',
 };
+
+// Research interests, at topic level. Icons are names in src/components/Icon.astro.
+export const interests = [
+  {
+    icon: 'core',
+    title: 'Cooperative games and the core',
+    text: 'Stable ways to share a joint surplus, when any group of members can walk away and act on its own.',
+  },
+  {
+    icon: 'scale',
+    title: 'Fairness and welfare economics',
+    text: 'How much room exit rights leave for sharing by need, and how fair social objectives meet individual incentives, from income taxation to cooperatives.',
+  },
+  {
+    icon: 'gear',
+    title: 'Mechanism design and institutions',
+    text: 'Rules that people will keep: participation over time, obligations that outlast membership, and credible agreements.',
+  },
+  {
+    icon: 'bolt',
+    title: 'Energy communities',
+    text: 'Households that pool solar power and storage, and what the theory says about how they can share.',
+  },
+  {
+    icon: 'shield',
+    title: 'Risk sharing in groups',
+    text: 'Informal insurance, cooperatives and other ventures where members pool risk as well as output.',
+  },
+  {
+    icon: 'chip',
+    title: 'Computation and verified proofs',
+    text: 'Integer programming, interval arithmetic and proof assistants such as Lean, to compute exactly and check what is proved.',
+  },
+  {
+    icon: 'book',
+    title: 'Institutions in ancient texts',
+    text: 'Economic puzzles in old institutions, read with modern theory, as a source of new questions.',
+  },
+];
+
+// The academic path, newest first. Years only where the CV states them in full.
+export const path = [
+  { when: '2025 – now', what: 'MSc in Computer Science', where: 'Faculty of Automation and Computer Science, Technical University of Cluj-Napoca' },
+  { when: '2023 – 2025', what: 'Postgraduate programme in Applied Computer Science', where: 'Technical University of Cluj-Napoca' },
+  { when: 'Oslo', what: 'MPhil in Economics (research)', where: 'University of Oslo, with an Erasmus exchange at Universitat Pompeu Fabra. Research assistant on two ERC projects, with Bård Harstad and Paolo Piacquadio' },
+  { when: '2011 – 2013', what: 'MBA', where: 'Plymouth State University, New Hampshire. Research assistant' },
+  { when: 'Cluj', what: 'BSc in Economics and International Business', where: 'Babeș-Bolyai University' },
+];

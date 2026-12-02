@@ -2,21 +2,14 @@
 import type { Paper } from '../data/papers';
 interface Props { paper: Paper; }
 const { paper } = Astro.props;
-const label = { working: 'Working paper', progress: 'Work in progress', published: 'Published' }[paper.status];
+const label = { working: 'working paper', progress: 'work in progress', published: 'published' }[paper.status];
 ---
 <article class="paper">
-  <div class="status">{label}</div>
+  <div class="status">// {label}</div>
   <h3>{paper.title}</h3>
   {paper.note && <p class="note">{paper.note}</p>}
-  {paper.abstract && (
-    <details>
-      <summary>Abstract</summary>
-      <p>{paper.abstract}</p>
-    </details>
-  )}
+  {paper.abstract && (<details><summary>Abstract</summary><p>{paper.abstract}</p></details>)}
   {paper.links && paper.links.length > 0 && (
-    <div class="btns links">
-      {paper.links.map((l) => <a class="btn" href={l.href}>{l.label}</a>)}
-    </div>
+    <div class="cta">{paper.links.map((l) => <a class="btn ghost" href={l.href}>{l.label} ›</a>)}</div>
   )}
 </article>
