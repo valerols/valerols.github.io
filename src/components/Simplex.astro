@@ -1,0 +1,32 @@
+---
+// A schematic of the core of a three-member game: the triangle holds every split of the surplus,
+// the shaded region the splits that no group would leave. Decorative illustration, not data.
+const A = [180, 20], B = [20, 297], C = [340, 297];
+const at = (a: number, b: number, c: number) =>
+  [a * A[0] + b * B[0] + c * C[0], a * A[1] + b * B[1] + c * C[1]] as const;
+const grid: string[] = [];
+for (let k = 1; k < 6; k++) {
+  const t = k / 6;
+  const pairs = [
+    [at(t, 1 - t, 0), at(t, 0, 1 - t)],
+    [at(0, t, 1 - t), at(1 - t, t, 0)],
+    [at(1 - t, 0, t), at(0, 1 - t, t)],
+  ];
+  for (const [p, q] of pairs) grid.push(`M${p[0]},${p[1]} L${q[0]},${q[1]}`);
+}
+const core = [at(0.5, 0.3, 0.2), at(0.38, 0.22, 0.4), at(0.22, 0.33, 0.45), at(0.25, 0.48, 0.27), at(0.42, 0.42, 0.16)]
+  .map((p) => p.join(',')).join(' ');
+const split = at(0.36, 0.34, 0.3);
+---
+<figure class="figure-card">
+  <svg class="simplex" viewBox="0 0 360 330" role="img" aria-label="A triangle of all splits among three members, with the core shaded inside it">
+    <path class="grid" d={grid.join(' ')} />
+    <polygon class="edge" points={[A, B, C].map((p) => p.join(',')).join(' ')} />
+    <polygon class="core" points={core} />
+    <circle class="split" cx={split[0]} cy={split[1]} r="5" />
+    <text x={A[0]} y={A[1] - 6} text-anchor="middle">member 1</text>
+    <text x={B[0]} y={B[1] + 22} text-anchor="start">member 2</text>
+    <text x={C[0]} y={C[1] + 22} text-anchor="end">member 3</text>
+  </svg>
+  <figcaption>Every split of a surplus among three members is a point of the triangle. The shaded core holds the splits that no group would leave. Schematic, not data.</figcaption>
+</figure>
