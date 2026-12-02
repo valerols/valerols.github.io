@@ -174,3 +174,7 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 .timeline li.research .kind { color: var(--mark); border-color: color-mix(in srgb, var(--mark) 40%, var(--line)); }
 .timeline li.research::before { border-color: var(--mark); }
 .timeline .detail { margin: 4px 0 0; font-size: 13.5px; color: var(--muted); font-style: italic; }
+
+.fields { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; grid-template-columns: 1fr; border-top: 1px solid var(--line); }
+@media (min-width: 640px) { .fields { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
+.fields li { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 17px; }

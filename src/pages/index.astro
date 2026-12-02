@@ -16,7 +16,6 @@ const working = papers.filter((p) => p.status === 'working');
         <span class="badge"><i></i>{site.role}</span>
         <h1>{site.name}</h1>
         <p class="tagline">{site.tagline}</p>
-        <p class="meta">{site.affiliation}<br />{site.previously}</p>
         <p class="intro">{site.intro}</p>
         <div class="cta">
           <a class="btn primary" href="/research">Research <span class="arrow">→</span></a>
@@ -34,11 +33,9 @@ const working = papers.filter((p) => p.status === 'working');
     <div class="section-head">
       <h2>Research interests</h2>
     </div>
-    <div class="bento">
-      {interests.map((t) => (
-        <div class="tile"><div class="icon-box"><Icon name={t.icon} /></div><h3>{t.title}</h3><p>{t.text}</p></div>
-      ))}
-    </div>
+    <ul class="fields">
+      {interests.map((t) => <li>{t}</li>)}
+    </ul>
   </section>
 
   <section class="section" id="path">

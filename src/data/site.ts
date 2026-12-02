@@ -7,7 +7,7 @@ export const site = {
   previously: 'MPhil in Economics, University of Oslo',
   tagline: 'Aspiring economist and computer science enthusiast.',
   intro:
-    'My research is in economic theory, on cooperative games and fair division: how a group can share what it creates when every member is free to leave. I combine proofs with exact computation.',
+    'I am an MSc student in Computer Science at the Technical University of Cluj-Napoca. I hold an MPhil in Economics from the University of Oslo, where I was a research assistant on two ERC-funded projects. My research is in economic theory, mainly cooperative game theory and fair division, with applications to energy communities and cooperatives.',
   links: [
     { label: 'ORCID', href: 'https://orcid.org/0009-0006-7855-0397' },
     { label: 'GitHub', href: 'https://github.com/valerols' },
@@ -26,48 +26,15 @@ export const site = {
   turnstileSiteKey: '',
 };
 
-// Research interests, at topic level. Icons are names in src/components/Icon.astro.
+// Research fields, as a plain list.
 export const interests = [
-  {
-    icon: 'core',
-    title: 'Cooperative games and the core',
-    text: 'Stable ways to share a joint surplus, when any group of members can walk away and act on its own.',
-  },
-  {
-    icon: 'scale',
-    title: 'Fairness and welfare economics',
-    text: 'How much room exit rights leave for sharing by need, and how fair social objectives meet individual incentives, from income taxation to cooperatives.',
-  },
-  {
-    icon: 'gear',
-    title: 'Mechanism design and institutions',
-    text: 'Rules that people will keep: participation over time, self-enforcing agreements, and cooperation over shared resources.',
-  },
-  {
-    icon: 'eye',
-    title: 'Information, verification and privacy',
-    text: 'Fair allocation when what people claim is private, checking it is costly, and watching them has a price.',
-  },
-  {
-    icon: 'bolt',
-    title: 'Energy communities',
-    text: 'Households that pool solar power and storage, and what the theory says about how they can share.',
-  },
-  {
-    icon: 'shield',
-    title: 'Risk sharing in groups',
-    text: 'Informal insurance, cooperatives and other ventures where members pool risk as well as output.',
-  },
-  {
-    icon: 'chip',
-    title: 'Computation and verified proofs',
-    text: 'Integer programming, interval arithmetic and proof assistants such as Lean, to compute exactly and check what is proved.',
-  },
-  {
-    icon: 'book',
-    title: 'Institutions, old and new',
-    text: 'Political economy and the design of institutions, including economic puzzles in ancient texts read with modern theory.',
-  },
+  'Cooperative game theory',
+  'Fair division and welfare economics',
+  'Mechanism design',
+  'Public economics',
+  'Political economy',
+  'Energy economics',
+  'Computational economics',
 ];
 
 // The academic path, newest first: degrees with the year awarded, the exchange by its semester, research positions with
