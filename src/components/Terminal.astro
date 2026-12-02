@@ -8,11 +8,11 @@ const lines = [
   { cmd: 'cat studies.txt' },
   { out: `${site.role}, ${site.affiliation}` },
   { out: site.previously },
-  { cmd: 'ls research/' },
+  { cmd: 'ls topics/' },
   { out: interests.slice(0, 4).map((i) => slug(i.title)).join('  ') },
 ];
 const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const prompt = '<span class="p">valer@cluj</span> <span class="c">~</span> % ';
+const prompt = '<span class="p">valer</span><span class="d">:</span><span class="c">~/research</span><span class="d"> $</span> ';
 const html = lines
   .map((l, i) => {
     const d = `animation-delay:${(0.25 + i * 0.45).toFixed(2)}s`;
@@ -23,7 +23,7 @@ const html = lines
   .join('') +
   `<span class="line" style="animation-delay:${(0.25 + lines.length * 0.45).toFixed(2)}s">${prompt}<span class="cursor"></span></span>`;
 ---
-<div class="window term">
-  <div class="titlebar"><span class="lights"><i></i><i></i><i></i></span><span class="name">valer — zsh</span></div>
+<div class="panel term">
+  <div class="panel-head"><span class="file">session.sh</span><span>bash</span></div>
   <pre set:html={html}></pre>
 </div>

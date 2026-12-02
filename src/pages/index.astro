@@ -10,39 +10,43 @@ import { papers } from '../data/papers';
 const working = papers.filter((p) => p.status === 'working');
 ---
 <Base>
-  <section class="hero">
-    <div class="avatar" aria-hidden="true">{site.initials}</div>
-    <h1>{site.name}</h1>
-    <p class="tagline">{site.tagline}</p>
-    <p class="meta">{site.role} · {site.affiliation}<br />{site.previously}</p>
-    <p class="intro">{site.intro}</p>
-    <div class="cta">
-      <a class="btn primary" href="/research">See my research</a>
-      <a class="btn ghost" href="#contact">Get in touch ›</a>
-    </div>
-    <div class="windows">
-      <Terminal />
-      <Simplex />
-    </div>
-  </section>
+  <div slot="band" class="hero-band grid-bg">
+    <section class="hero wrap">
+      <div>
+        <span class="badge"><i></i>{site.role}</span>
+        <h1>{site.name}</h1>
+        <p class="tagline">{site.tagline}</p>
+        <p class="meta">{site.affiliation}<br />{site.previously}</p>
+        <p class="intro">{site.intro}</p>
+        <div class="cta">
+          <a class="btn primary" href="/research">Research <span class="arrow">→</span></a>
+          <a class="btn" href="#contact">Contact</a>
+        </div>
+      </div>
+      <div class="panels">
+        <Terminal />
+        <Simplex />
+      </div>
+    </section>
+  </div>
 
   <section class="section" id="interests">
     <div class="section-head">
-      <div class="kicker">~/interests</div>
-      <h2>What I work on.</h2>
+      <span class="label">01 <b>/ interests</b></span>
+      <h2>What I work on</h2>
       <p>Economic theory, with the tools of a computer scientist.</p>
     </div>
     <div class="bento">
       {interests.map((t) => (
-        <div class="tile"><Icon name={t.icon} /><h3>{t.title}</h3><p>{t.text}</p></div>
+        <div class="tile"><div class="icon-box"><Icon name={t.icon} /></div><h3>{t.title}</h3><p>{t.text}</p></div>
       ))}
     </div>
   </section>
 
   <section class="section" id="path">
     <div class="section-head">
-      <div class="kicker">~/path</div>
-      <h2>Economics first.<br />Computer science now.</h2>
+      <span class="label">02 <b>/ path</b></span>
+      <h2>Economics first, computer science now</h2>
     </div>
     <ol class="timeline">
       {path.map((p) => (<li><div class="when">{p.when}</div><div class="what">{p.what}</div><p class="where">{p.where}</p></li>))}
@@ -51,23 +55,23 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="papers">
     <div class="section-head">
-      <div class="kicker">~/papers</div>
-      <h2>Working papers.</h2>
+      <span class="label">03 <b>/ papers</b></span>
+      <h2>Working papers</h2>
     </div>
     {working.map((p) => <PaperCard paper={p} />)}
   </section>
 
   <section class="section" id="contact">
     <div class="section-head">
-      <div class="kicker">~/contact</div>
-      <h2>Say hello.</h2>
+      <span class="label">04 <b>/ contact</b></span>
+      <h2>Get in touch</h2>
       <p>Questions about my work, or ideas for collaboration.</p>
     </div>
     <div class="contact-grid">
       <ContactForm />
       <address class="address-card">
         <Icon name="pin" />
-        <div class="label">Postal address</div>
+        <div class="label">postal address</div>
         {site.address.map((l) => <div>{l}</div>)}
       </address>
     </div>
