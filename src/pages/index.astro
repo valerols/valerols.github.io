@@ -39,6 +39,20 @@ const working = papers.filter((p) => p.status === 'working');
     </div>
   </section>
 
+  <section class="section" id="papers">
+    <div class="section-head">
+      <h2>Working papers</h2>
+    </div>
+    {working.map((p) => <PaperCard paper={p} />)}
+  </section>
+
+  <section class="section" id="papers">
+    <div class="section-head">
+      <h2>Work in progress</h2>
+    </div>
+    {working.map((p) => <PaperCard paper={p} />)}
+  </section>
+
   <section class="section" id="path">
     <div class="section-head">
       <h2>Academic evolution</h2>
@@ -46,13 +60,6 @@ const working = papers.filter((p) => p.status === 'working');
     <ol class="timeline">
       {path.map((p) => (<li class={p.kind}><div class="when">{p.when}<span class="kind">{p.kind}</span></div><div class="what">{p.what}</div><p class="where">{p.where}</p>{p.detail && <p class="detail">{p.detail}</p>}</li>))}
     </ol>
-  </section>
-
-  <section class="section" id="papers">
-    <div class="section-head">
-      <h2>Working papers</h2>
-    </div>
-    {working.map((p) => <PaperCard paper={p} />)}
   </section>
 
   <section class="section" id="contact">
