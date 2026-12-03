@@ -5,7 +5,7 @@ export const site = {
   role: 'MSc student in Computer Science',
   affiliation: 'Technical University of Cluj-Napoca',
   previously: 'MPhil in Economics, University of Oslo',
-  tagline: 'Aspiring economist. Computer science enthusiast.',
+  tagline: 'Aspiring scientist.',
   intro:
     'I am an MSc student in Computer Science at the Technical University of Cluj-Napoca. I hold an MPhil in Economics from the University of Oslo, where I was a research assistant on two ERC-funded projects. My research is in economic theory, mainly cooperative game theory, normative economics and mechanism design.',
   links: [
