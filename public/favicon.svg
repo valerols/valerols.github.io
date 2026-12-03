@@ -1,1 +1,72 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#4338ca"/><path d="M16 6.5 6.5 24.5h19L16 6.5Z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M16 14.5 12.6 20.8h6.8L16 14.5Z" fill="#d97706"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 400" fill="none">
+  <title>Jerusalem cross and Dacian draco shield</title>
+  <defs>
+    <g id="small-cross" fill="currentColor">
+      <path d="M-3-7h6v4h4v6H3v4h-6V3h-4v-6h4z"/>
+    </g>
+    <g id="leaf" fill="currentColor" stroke="currentColor" stroke-width=".7">
+      <path d="M0 0c-9-9-9-18-1-20 5 7 5 14 1 20Z"/>
+      <path d="m0 0-1-16" fill="none"/>
+    </g>
+    <g id="scale" fill="none" stroke="currentColor" stroke-width="1.15">
+      <path d="M0 0q8 11 16 0M2 3q6 8 12 0"/>
+    </g>
+  </defs>
+  <!-- Shield silhouette; no field fill, so the page remains visible through it. -->
+  <g color="#d9ad54" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+    <path stroke-width="3.2" d="M120 10C151 25 188 37 229 40c3 65-1 134-12 198-12 67-48 122-97 156-49-34-85-89-97-156C12 174 8 105 11 40 52 37 89 25 120 10Z"/>
+    <path stroke-width="1.2" d="M120 19c29 14 62 25 100 28 2 62-2 128-12 188-11 62-45 113-88 148-43-35-77-86-88-148-10-60-14-126-12-188 38-3 71-14 100-28Z"/>
+    <path stroke-width=".8" d="M120 28c27 13 56 23 91 26 2 58-2 119-11 175-10 58-41 105-80 137-39-32-70-79-80-137-9-56-13-117-11-175 35-3 64-13 91-26Z"/>
+    <!-- Jerusalem cross in the chief, with four floral-ended crosses -->
+    <g fill="currentColor" stroke="none" transform="translate(5 18) scale(.9)">
+      <path d="M119 31h18v13h13v18h-13v13h-18V62h-13V44h13z"/>
+      <use href="#small-cross" transform="translate(83 48) scale(.8)"/>
+      <use href="#small-cross" transform="translate(173 48) scale(.8)"/>
+      <use href="#small-cross" transform="translate(83 83) scale(.8)"/>
+      <use href="#small-cross" transform="translate(173 83) scale(.8)"/>
+    </g>
+    <!-- Engraved botanical borders down both flanks -->
+    <path stroke-width="1.4" d="M24 102c3 103 20 176 69 245M216 102c-3 103-20 176-69 245"/>
+    <g fill="none" stroke-width=".7" opacity=".55">
+      <path d="M120 206v174M55 245l65 50 65-50M68 288l52 44 52-44M83 329l37 40 37-40"/>
+    </g>
+    <g>
+      <use href="#leaf" transform="translate(25 116) rotate(-35) scale(.72)"/><use href="#leaf" transform="translate(28 140) rotate(35) scale(.72)"/>
+      <use href="#leaf" transform="translate(32 166) rotate(-35) scale(.72)"/><use href="#leaf" transform="translate(37 193) rotate(35) scale(.72)"/>
+      <use href="#leaf" transform="translate(43 220) rotate(-35) scale(.72)"/><use href="#leaf" transform="translate(51 248) rotate(35) scale(.72)"/>
+      <use href="#leaf" transform="translate(60 276) rotate(-35) scale(.72)"/><use href="#leaf" transform="translate(70 305) rotate(35) scale(.72)"/>
+      <use href="#leaf" transform="translate(81 332) rotate(-35) scale(.72)"/>
+      <use href="#leaf" transform="translate(215 116) rotate(35) scale(-.72 .72)"/><use href="#leaf" transform="translate(212 140) rotate(-35) scale(-.72 .72)"/>
+      <use href="#leaf" transform="translate(208 166) rotate(35) scale(-.72 .72)"/><use href="#leaf" transform="translate(203 193) rotate(-35) scale(-.72 .72)"/>
+      <use href="#leaf" transform="translate(197 220) rotate(35) scale(-.72 .72)"/><use href="#leaf" transform="translate(189 248) rotate(-35) scale(-.72 .72)"/>
+      <use href="#leaf" transform="translate(180 276) rotate(35) scale(-.72 .72)"/><use href="#leaf" transform="translate(170 305) rotate(-35) scale(-.72 .72)"/>
+      <use href="#leaf" transform="translate(159 332) rotate(35) scale(-.72 .72)"/>
+    </g>
+    <!-- A Dacian draco: wolf head, open jaw and a short scaled serpent neck -->
+    <g stroke-width="1.8" transform="translate(0 16)">
+      <!-- swept mane, drawn as layered feathered locks -->
+      <path d="M118 128c-14-13-28-20-44-21 11 9 18 17 22 26-15-9-29-12-45-10 14 7 23 14 29 23-15-4-28-2-41 4 15 3 27 8 35 16-11 1-20 5-29 12 16-2 29 0 42 7"/>
+      <path d="M113 134c-13-8-24-11-36-10m31 20c-13-5-25-5-38-1m37 10c-12-1-21 2-31 7" stroke-width="1"/>
+
+      <!-- smooth wolf profile facing left; the lower jaw is separated to read clearly -->
+      <path fill="#171511" d="M104 119c9-13 22-20 39-21 12-1 23 3 31 10l13-8-5 13 17-2-10 10 22 4-19 6 12 8-25 1-12 10-17-3-12 7-12-8-16-2 8-8-15-4 15-5-14-7 16-1Z"/>
+      <path d="M104 119c9-13 22-20 39-21 12-1 23 3 31 10l13-8-5 13 17-2-10 10 22 4-19 6 12 8-25 1-12 10-17-3-12 7-12-8-16-2 8-8-15-4 15-5-14-7 16-1Z" stroke-width="2.1"/>
+      <!-- ear and brow -->
+      <path d="m143 101 5-13 9 12m-20 10c8-6 17-7 25-2" stroke-width="1.5"/>
+      <!-- eye, alert and almond-shaped -->
+      <path d="M145 109q5-5 10 0-5 5-10 0Z" fill="currentColor" stroke-width=".7"/>
+      <circle cx="150" cy="109" r="1.35" fill="#171511" stroke="none"/>
+      <!-- muzzle bridge, nose, nostril and whisker marks -->
+      <path d="M119 116c10-7 20-9 29-8m-31 11 10 2m-13 4 9 2m-6 4 11 1" stroke-width="1.1"/>
+      <path d="m193 111 5 1-4 4-4-2Z" fill="currentColor" stroke-width=".8"/>
+      <circle cx="195" cy="113" r=".8" fill="#171511" stroke="none"/>
+      <!-- open mouth: curved jaw, visible teeth and forked tongue -->
+      <path d="M129 132c10 6 21 8 32 7l12-5m-33-3 4 7m7-5 3 7m7-7 3 5m-31 2c10 9 22 12 34 8l15-7" stroke-width="1.5"/>
+      <path d="M138 145c-7 5-15 7-24 7m5-1-7-5m7 5-7 5" stroke-width="1.2"/>
+      <!-- compact scaled neck, tapering into the shield field -->
+      <path d="M149 147c-2 11 0 23 6 34 5 8 12 14 20 18" stroke-width="3.1"/>
+      <path d="M147 153q5 3 8-1m-7 8q6 3 10-1m-8 8q6 3 11-1m-7 8q6 3 11-1m-6 8q6 2 11-2" stroke-width="1"/>
+      <path d="M175 199c21 19 16 40-7 54-23 14-28 32-12 48 15 16 17 34 1 50-10 10-22 19-37 29" stroke-width="2.8"/>
+    </g>
+  </g>
+</svg>
