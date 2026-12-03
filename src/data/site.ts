@@ -38,7 +38,7 @@ export const interests = [
   { icon: 'gear', title: 'Political economy and institutions', text: 'Commitment, capture, rules and discretion, and agreements that enforce themselves.' },
   { icon: 'bank', title: 'Macroeconomics and finance', text: 'Property rights, money, credit and crises, and the institutions that govern them.' },
   { icon: 'building', title: 'Public economics', text: 'Redistribution and optimal taxation when people differ in ability, needs or preferences.' },
-  { icon: 'curve', title: 'Probability, asymptotics and econometric theory', text: 'Limit theorems for large scale economics, Monte Carlo simulation, identification and inference for quantities pinned down by optimisation.' },
+  { icon: 'curve', title: 'Probability, asymptotics and econometric theory', text: 'Limit theorems for scaling, Monte Carlo simulation, identification and inference for quantities pinned down by optimisation.' },
   { icon: 'chip', title: 'Computational economics', text: 'Exact computation, numerical analysis, efficient algorythms, and simulation.' },
   { icon: 'book', title: 'Ancient text', text: 'Historical events and economic institutions seen through a modern economic theory lens, relevant today.' },
 ];
