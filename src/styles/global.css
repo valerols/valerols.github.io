@@ -59,11 +59,11 @@ h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.02em; }
 .brand .mark { width: 30px; height: 34px; flex: none; display: block; }
 .brand .mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
 @media (max-width: 520px) { .brand .full { display: none; } }
-nav { display: flex; align-items: center; gap: 2px; font-family: var(--mono); font-size: 13px; }
+nav { display: flex; flex: 1; align-items: center; justify-content: flex-start; gap: 2px; font-family: var(--mono); font-size: 13px; }
 nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; }
 nav a:hover { color: var(--ink); text-decoration: none; background: var(--accent-soft); }
 nav a[aria-current='page'] { color: var(--accent); }
-.theme-toggle { border: 1px solid var(--line); background: var(--surface); color: var(--muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: grid; place-items: center; margin-left: 6px; }
+.theme-toggle { border: 1px solid var(--line); background: var(--surface); color: var(--muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: grid; place-items: center; margin-left: auto; }
 .theme-toggle:hover { color: var(--ink); }
 .theme-toggle svg { width: 16px; height: 16px; }
 
@@ -73,8 +73,7 @@ main.wrap { padding-bottom: 96px; }
 .hero-band { border-bottom: 1px solid var(--line); }
 .hero { display: grid; gap: 48px; padding-top: 72px; padding-bottom: 72px; align-items: center; }
 @media (min-width: 900px) { .hero { grid-template-columns: 1.05fr 1fr; } }
-.hero .welcome { max-width: 46ch; margin: 0; font: inherit; font-size: 17.5px; text-align: justify; }
-.hero h1 { font-size: clamp(24px, 4vw, 46px); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; margin-top: 20px; white-space: nowrap; }
+.hero .welcome { max-width: 46ch; margin: 0; font: inherit; font-size: 17.5px; font-weight: 400; letter-spacing: normal; line-height: inherit; text-align: justify; }
 .hero .meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 18px 0 0; line-height: 1.7; }
 .hero .intro { max-width: 46ch; margin: 18px 0 0; font-size: 17.5px; text-align: justify; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
@@ -209,14 +208,13 @@ body { background: transparent; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) { --cinematic-vignette: rgba(0, 0, 0, 0.30); --cinematic-grain-opacity: 0.035; }
 }
-.tile, .paper, .form-card, .address-card, .btn:not(.primary), .theme-toggle, .hero .cta .btn {
+.tile, .paper, .form-card, .address-card, .btn:not(.primary), .theme-toggle {
   background: var(--glass);
   border-color: var(--glass-line);
   backdrop-filter: blur(2px) saturate(130%);
   -webkit-backdrop-filter: blur(2px) saturate(130%);
   box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
 }
-.hero .cta .btn.primary { color: var(--accent); }
 .field input, .field textarea { background: color-mix(in srgb, var(--bg) 55%, transparent); }
 
 /* Research interests as stacked rows 

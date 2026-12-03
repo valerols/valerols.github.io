@@ -8,7 +8,7 @@ export const site = {
   previously: 'MPhil in Economics, University of Oslo',
   tagline: 'Aspiring scientist.',
   intro:
-    'Currently an MSc student in Computer Science at the Technical University of Cluj-Napoca, I also hold a research-oriented MPhil in Economics, as well as an MBA and a BSc. I have worked as a research assistant at Plymouth State University in the United States, and later on two ERC-funded projects at the University of Oslo. My current work spans cooperative game theory, normative economics, mechanism design and beyond.',
+    'Currently an MSc student in Computer Science at the Technical University of Cluj-Napoca, I also hold a research-oriented MPhil in Economics, as well as an MBA and a BSc. I have worked as a research assistant at Plymouth State University in the United States, and later on two ERC-funded projects at the University of Oslo. My recent work spans cooperative game theory, normative economics, mechanism design and beyond.',
   links: [
     { label: 'ORCID', href: 'https://orcid.org/0009-0006-7855-0397' },
     { label: 'GitHub', href: 'https://github.com/valerols' },
