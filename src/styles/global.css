@@ -177,7 +177,6 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 .hero-figure .figure-body { padding: 0; }
 .hero-figure figcaption { text-align: center; }
 
-.section-head p.agenda { max-width: 72ch; color: var(--ink); font-size: 17px; line-height: 1.65; }
 #interests .section-head { max-width: none; }
 
 /* Starry sky (dark theme): a fixed canvas behind everything. In the dark theme the hero's dot grid gives way to it,
