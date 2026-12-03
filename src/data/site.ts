@@ -9,7 +9,7 @@ export const site = {
   previously: 'MPhil in Economics, University of Oslo',
   tagline: 'Aspiring scientist.',
   intro:
-    'I am an MSc student in Computer Science at the Technical University of Cluj-Napoca. I also hold a research-oriented MPhil in Economics, as well as an MBA and a BSc. I have worked as a research assistant at Plymouth State University in the United States, and later on two ERC-funded projects at the University of Oslo. My current work spans cooperative game theory, normative economics, mechanism design and beyond.',
+    'I am an MSc student in Computer Science at the Technical University of Cluj-Napoca. I hold an MPhil in Economics from the University of Oslo, where I was a research assistant on two ERC-funded projects. My work spans cooperative game theory, normative economics or mechanism design and beyond.',
   links: [
     { label: 'ORCID', href: 'https://orcid.org/0009-0006-7855-0397' },
     { label: 'GitHub', href: 'https://github.com/valerols' },
@@ -27,6 +27,10 @@ export const site = {
   // Cloudflare Turnstile site key (public by design). Empty: no challenge widget.
   turnstileSiteKey: '',
 };
+
+// Research agenda shown above the interests, at the most general level: fields and methods only.
+export const agenda =
+  'My research is evolving, yet is grounded in traditional economic theory. For instance, I study how coalitions divide what they generate together, how fairness can be evaluated, and which institutions can sustain good outcomes under frictions, private information or limited commitment.';
 
 // Research interests at the most general level: no concrete application, mechanism or result from unposted work.
 export const interests = [
