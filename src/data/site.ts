@@ -7,7 +7,7 @@ export const site = {
   previously: 'MPhil in Economics, University of Oslo',
   tagline: 'Aspiring scientist.',
   intro:
-    'I am an MSc student in Computer Science at the Technical University of Cluj-Napoca. I hold an MPhil in Economics from the University of Oslo, where I was a research assistant on two ERC-funded projects. My research is in economic theory, mainly cooperative game theory, normative economics and mechanism design.',
+    'I am an MSc student in Computer Science at the Technical University of Cluj-Napoca. I hold an MPhil in Economics from the University of Oslo, where I was a research assistant on two ERC-funded projects. My quest into theoretical economics research continues, spanning cooperative game theory, normative economics or mechanism design and beyond.',
   links: [
     { label: 'ORCID', href: 'https://orcid.org/0009-0006-7855-0397' },
     { label: 'GitHub', href: 'https://github.com/valerols' },
