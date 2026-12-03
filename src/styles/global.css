@@ -1,6 +1,7 @@
-@import '@fontsource-variable/space-grotesk';
-@import '@fontsource-variable/geist';
-@import '@fontsource-variable/geist-mono';
+@import '@fontsource/cormorant-garamond/600.css'; /* connects to --display (semi-bold headings) */
+@import '@fontsource/cormorant-garamond/700.css'; /* connects to --display (bold headings) */
+@import '@fontsource-variable/alegreya';          /* connects to --sans (body text) */
+@import '@fontsource-variable/geist-mono';        /* connects to --mono (code & technical text) */
 
 :root {
   --bg: #f7f7f4;
@@ -20,11 +21,12 @@
   --term-ink: #e3e5ec;
   --ok: #15803d;
   --bad: #c2410c;
-  --display: 'Space Grotesk Variable', system-ui, sans-serif;
-  --sans: 'Geist Variable', system-ui, sans-serif;
+  --display: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'Alegreya Variable', Georgia, serif;
   --mono: 'Geist Mono Variable', ui-monospace, monospace;
   color-scheme: light;
 }
+
 :root[data-theme='dark'] {
   --bg: #0b0d12; --surface: #12151c; --surface-2: #171b23; --ink: #e8e9ee; --muted: #9298a8; --line: #232835; --dot: #1d2230;
   --accent: #8b93ff; --accent-ink: #0b0d12; --accent-soft: rgba(139, 147, 255, 0.1); --mark: #f59e0b; --core: rgba(139, 147, 255, 0.16);
@@ -71,12 +73,10 @@ main.wrap { padding-bottom: 96px; }
 .hero-band { border-bottom: 1px solid var(--line); }
 .hero { display: grid; gap: 48px; padding-top: 72px; padding-bottom: 72px; align-items: center; }
 @media (min-width: 900px) { .hero { grid-template-columns: 1.05fr 1fr; } }
-.badge { display: inline-flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12.5px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 10px; }
-.badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--mark); display: block; box-shadow: 0 0 0 3px color-mix(in srgb, var(--mark) 25%, transparent); }
-.hero h1 { font-size: clamp(42px, 6.4vw, 68px); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; margin-top: 20px; }
-.hero .tagline { font-family: var(--display); font-size: clamp(20px, 2.6vw, 26px); font-weight: 500; color: var(--accent); margin: 14px 0 0; letter-spacing: -0.01em; }
+.hero .welcome { max-width: 46ch; margin: 0; font: inherit; font-size: 17.5px; text-align: justify; }
+.hero h1 { font-size: clamp(24px, 4vw, 46px); font-weight: 600; line-height: 1.02; letter-spacing: -0.035em; margin-top: 20px; white-space: nowrap; }
 .hero .meta { font-family: var(--mono); font-size: 13px; color: var(--muted); margin: 18px 0 0; line-height: 1.7; }
-.hero .intro { max-width: 46ch; margin: 18px 0 0; font-size: 17.5px; }
+.hero .intro { max-width: 46ch; margin: 18px 0 0; font-size: 17.5px; text-align: justify; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-size: 15px; font-weight: 500; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: border-color 0.2s, transform 0.15s; }
 .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
@@ -204,15 +204,19 @@ body { background: transparent; }
 
 
 /* Glass: every box is partly see-through and lightly frosted, with a thin highlight edge. */
-:root { --glass: rgba(255, 255, 255, 0.34); --glass-edge: rgba(255, 255, 255, 0.85); --glass-line: rgba(20, 20, 40, 0.10); }
-:root[data-theme='dark'] { --glass: rgba(22, 26, 36, 0.26); --glass-edge: rgba(255, 255, 255, 0.07); --glass-line: rgba(255, 255, 255, 0.09); }
-.tile, .paper, .form-card, .address-card, .badge, .btn:not(.primary), .theme-toggle {
+:root { --glass: rgba(255, 255, 255, 0.34); --glass-edge: rgba(255, 255, 255, 0.85); --glass-line: rgba(20, 20, 40, 0.10); --cinematic-vignette: rgba(24, 20, 15, 0.10); --cinematic-grain-opacity: 0.025; }
+:root[data-theme='dark'] { --glass: rgba(22, 26, 36, 0.26); --glass-edge: rgba(255, 255, 255, 0.07); --glass-line: rgba(255, 255, 255, 0.09); --cinematic-vignette: rgba(0, 0, 0, 0.30); --cinematic-grain-opacity: 0.035; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) { --cinematic-vignette: rgba(0, 0, 0, 0.30); --cinematic-grain-opacity: 0.035; }
+}
+.tile, .paper, .form-card, .address-card, .btn:not(.primary), .theme-toggle, .hero .cta .btn {
   background: var(--glass);
   border-color: var(--glass-line);
   backdrop-filter: blur(2px) saturate(130%);
   -webkit-backdrop-filter: blur(2px) saturate(130%);
   box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
 }
+.hero .cta .btn.primary { color: var(--accent); }
 .field input, .field textarea { background: color-mix(in srgb, var(--bg) 55%, transparent); }
 
 /* Research interests as stacked rows 
@@ -229,3 +233,22 @@ body { background: transparent; }
 #interests .tile p { grid-column: 2; margin-top: 4px; }
 #interests .tile:hover { transform: translateX(3px); }
 */
+
+/* Subtle film texture and edge vignette, adapted from the cinematic reference page. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 18;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 56%, var(--cinematic-vignette) 100%);
+}
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 19;
+  pointer-events: none;
+  opacity: var(--cinematic-grain-opacity);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
