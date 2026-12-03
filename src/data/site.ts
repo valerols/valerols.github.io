@@ -35,7 +35,7 @@ export const interests = [
   { icon: 'core', title: 'Cooperative games and coalitions', text: 'Stability, exit and the division of jointly created value.' },
   { icon: 'scale', title: 'Normative economics and social choice', text: 'Fairness, needs, rights and responsibility in the evaluation of allocations and institutions.' },
   { icon: 'eye', title: 'Mechanism design and information', text: 'Implementation when information is private, verification is costly or outcomes are hard to describe.' },
-  { icon: 'gear', title: 'Political economy and institutions', text: 'Commitment, capture, rules and discretion, and agreements that enforce themselves.' },
+  { icon: 'gear', title: 'Political economy and institutions', text: 'Commitment, capture, rules and discretion, and self-enforcing agreements.' },
   { icon: 'bank', title: 'Macroeconomics and finance', text: 'Property rights, money, credit and crises, and the institutions that govern them.' },
   { icon: 'building', title: 'Public economics', text: 'Redistribution and optimal taxation when people differ in ability, needs or preferences.' },
   { icon: 'curve', title: 'Probability, asymptotics and econometric theory', text: 'Limit theorems for scaling, Monte Carlo simulation, identification and inference for quantities pinned down by optimisation.' },
