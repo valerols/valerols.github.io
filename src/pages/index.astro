@@ -23,7 +23,7 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="interests">
     <div class="section-head">
-      <h2>Research interests</h2>
+      <h2>Interests</h2>
     </div>
     <div class="bento">
       {interests.map((t) => (
@@ -41,7 +41,7 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="path">
     <div class="section-head">
-      <h2>Academic background</h2>
+      <h2>Academics</h2>
     </div>
     <ol class="timeline">
       {path.map((p) => (<li class={p.kind}><div class="when">{p.when}<span class="kind">{p.kind}</span></div><div class="what">{p.what}</div><p class="where">{p.where}</p>{p.detail && <p class="detail">{p.detail}</p>}</li>))}
