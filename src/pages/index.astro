@@ -21,6 +21,13 @@ const working = papers.filter((p) => p.status === 'working');
     </section>
   </div>
 
+  <section class="section" id="papers">
+    <div class="section-head">
+      <h2>Working papers</h2>
+    </div>
+    {working.map((p) => <PaperCard paper={p} />)}
+  </section>
+
   <section class="section" id="interests">
     <div class="section-head">
       <h2>Interests</h2>
@@ -30,13 +37,6 @@ const working = papers.filter((p) => p.status === 'working');
         <div class="tile"><div class="icon-box"><Icon name={t.icon} /></div><h3>{t.title}</h3><p>{t.text}</p></div>
       ))}
     </div>
-  </section>
-
-  <section class="section" id="papers">
-    <div class="section-head">
-      <h2>Working papers</h2>
-    </div>
-    {working.map((p) => <PaperCard paper={p} />)}
   </section>
 
   <section class="section" id="path">
