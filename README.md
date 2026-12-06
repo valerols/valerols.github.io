@@ -8,7 +8,7 @@ Pages through the workflow in `.github/workflows/deploy.yml` on every push to `m
 
 ## Editing by hand
 
-Most changes need only one file, `src/data/site.ts`: name, tagline, introduction, links, research interests, the
+Most changes need only one file, `src/data/site.ts`: name, introduction, links, research interests, the
 education timeline and the postal address. Papers are in `src/data/papers.ts`. Colours and fonts are in
 `src/styles/global.css`.
 
@@ -16,6 +16,13 @@ education timeline and the postal address. Papers are in `src/data/papers.ts`. C
   rebuilds and is live in about a minute.
 - On a computer: `git clone https://github.com/valerols/valerols.github.io`, `npm install`, `npm run dev` (preview
   at http://localhost:4321), edit, then commit and push.
+
+## Images
+
+`public/coat-of-arms.svg` is the header logo. `public/favicon-32.png` (browser tab) and `public/apple-touch-icon.png`
+(phone home screen) are small copies of the dragon image, made with
+`ffmpeg -i dragon.png -vf scale=32:32:flags=lanczos favicon-32.png` (and `scale=180:180` for the second). The
+full-size originals are kept outside the repository.
 
 ## Contact form
 
@@ -46,6 +53,6 @@ Setup:
 - [ ] Contact form: deploy the Cloudflare Worker in `worker/` (Turnstile widget, Resend key, KV namespace, three
       secrets), then set `formEndpoint` and `turnstileSiteKey` in `src/data/site.ts`. Until then the form shows
       "The contact form opens soon." and sends nothing.
-- [ ] Portrait photo, in place of the initials.
+- [ ] Portrait photo.
 - [ ] 1A: abstract, PDF link and replication package DOI once the working paper is posted.
 - [ ] Optional: own domain.
