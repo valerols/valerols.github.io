@@ -37,7 +37,7 @@ export const interests = [
   { icon: 'building', title: 'Public economics', text: 'Redistribution and optimal taxation when people differ in ability, needs or preferences.' },
   { icon: 'curve', title: 'Probability, asymptotics and econometric theory', text: 'Limit theorems for scaling, Monte Carlo simulation, identification and inference for quantities pinned down by optimisation.' },
   { icon: 'chip', title: 'Computational economics', text: 'Exact computation, numerical analysis, efficient algorithms, and simulation.' },
-  { icon: 'book', title: 'Ancient texts', text: 'Historical events and economic institutions seen through a modern economic theory lens, relevant today.' },
+  { icon: 'book', title: 'History', text: 'Historical events and economic institutions seen through a modern economic theory lens, relevant today.' },
 ];
 
 // The academic path, newest first: degrees with the year awarded, the exchange by its semester, research positions with
