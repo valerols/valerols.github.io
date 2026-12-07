@@ -65,7 +65,10 @@ const groups = [
       <ContactForm />
       <address class="address-card">
         <Icon name="pin" />
-        <div class="label">postal address</div>
+        <div class="label">current affiliation</div>
+        <div>{site.role}</div>
+        <div>{site.affiliation}</div>
+        <div class="label label-gap">postal address</div>
         {site.address.map((l) => <div>{l}</div>)}
       </address>
     </div>
