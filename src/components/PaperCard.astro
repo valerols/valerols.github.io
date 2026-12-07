@@ -2,7 +2,7 @@
 import type { Paper } from '../data/papers';
 interface Props { paper: Paper; }
 const { paper } = Astro.props;
-const label = { working: 'working paper', progress: 'work in progress', published: 'published' }[paper.status];
+const label = { working: 'working paper', published: 'published' }[paper.status];
 ---
 <article class="paper">
   <div class="status">{label}</div>

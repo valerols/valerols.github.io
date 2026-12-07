@@ -10,7 +10,6 @@ import { papers } from '../data/papers';
 const groups = [
   { key: 'published', title: 'Publications' },
   { key: 'working', title: 'Working papers' },
-  { key: 'progress', title: 'Work in progress' },
 ].map((g) => ({ ...g, list: papers.filter((p) => p.status === g.key) })).filter((g) => g.list.length > 0);
 ---
 <Base>

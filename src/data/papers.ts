@@ -1,7 +1,7 @@
 // One entry per paper. Status decides the section; links appear only when given.
 export type Paper = {
   title: string;
-  status: 'working' | 'progress' | 'published';
+  status: 'working' | 'published';
   note?: string;
   abstract?: string;
   links?: { label: string; href: string }[];
