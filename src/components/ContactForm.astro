@@ -21,9 +21,19 @@ const enabled = site.formEndpoint !== '';
   </div>
   <div class="form-status" id="cf-status" role="status" aria-live="polite"></div>
 </form>
-{site.turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
 <script>
   const form = document.getElementById('contact-form') as HTMLFormElement;
+  // Cloudflare's human check loads only when the form is first opened (see the contact toggle on the page).
+  let turnstileLoaded = false;
+  const loadTurnstile = () => {
+    if (turnstileLoaded || !form.dataset.turnstile) return;
+    turnstileLoaded = true;
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+    s.async = true;
+    document.head.appendChild(s);
+  };
+  document.addEventListener('contact:open', loadTurnstile);
   const status = document.getElementById('cf-status')!;
   const msg = form.querySelector<HTMLTextAreaElement>('#cf-message')!;
   const count = document.getElementById('cf-count')!;

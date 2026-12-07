@@ -13,4 +13,7 @@ export const papers: Paper[] = [
     status: 'working',
     note: 'Draft available on request.',
   },
+  // TEST ENTRIES: remove both before adding real papers.
+  { title: 'TEST paper one (remove)', status: 'working', abstract: 'This is a placeholder abstract used only to test how abstracts unfold on the site. This is a placeholder abstract used only to test how abstracts unfold on the site. This is a placeholder abstract used only to test how abstracts unfold on the site. This is a placeholder abstract used only to test how abstracts unfold on the site.' },
+  { title: 'TEST paper two (remove)', status: 'working', abstract: 'This is a placeholder abstract used only to test how abstracts unfold on the site. This is a placeholder abstract used only to test how abstracts unfold on the site. This is a placeholder abstract used only to test how abstracts unfold on the site. This is a placeholder abstract used only to test how abstracts unfold on the site.' },
 ];

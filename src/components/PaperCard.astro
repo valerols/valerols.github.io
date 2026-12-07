@@ -1,15 +1,43 @@
 ---
+// One paper. If it has an abstract, the abstract unfolds under the title: on a computer when the pointer rests on
+// the card for a moment (and folds when it leaves), anywhere by the "Abstract" button, which keeps it open.
 import type { Paper } from '../data/papers';
 interface Props { paper: Paper; }
 const { paper } = Astro.props;
 const label = { working: 'working paper', published: 'published' }[paper.status];
+const abstractId = `abstract-${paper.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 ---
-<article class="paper">
+<article class={`paper${paper.abstract ? ' has-abstract' : ''}`}>
   <div class="status">{label}</div>
   <h3>{paper.title}</h3>
   {paper.note && <p class="note">{paper.note}</p>}
-  {paper.abstract && (<details><summary>Abstract</summary><p>{paper.abstract}</p></details>)}
+  {paper.abstract && (
+    <>
+      <button class="abstract-toggle" type="button" aria-expanded="false" aria-controls={abstractId}>
+        Abstract <span class="chev" aria-hidden="true">▾</span>
+      </button>
+      <div class="unfold abstract" id={abstractId}><div class="unfold-inner"><p>{paper.abstract}</p></div></div>
+    </>
+  )}
   {paper.links && paper.links.length > 0 && (
     <div class="cta">{paper.links.map((l) => <a class="btn" href={l.href}>{l.label} <span class="arrow">→</span></a>)}</div>
   )}
 </article>
+
+<script>
+  // Hover intent: open after the pointer rests 180 ms, close 120 ms after it leaves, so passing over a list of papers
+  // does not make it jump. A click on the button pins the abstract open until clicked again.
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll<HTMLElement>('.paper.has-abstract').forEach((card) => {
+    if (card.dataset.ready) return;
+    card.dataset.ready = '1';
+    const btn = card.querySelector<HTMLButtonElement>('.abstract-toggle')!;
+    let pinned = false, openT = 0, closeT = 0;
+    const set = (open: boolean) => { card.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', () => { pinned = !card.classList.contains('open') || !pinned; set(pinned); });
+    if (canHover) {
+      card.addEventListener('mouseenter', () => { clearTimeout(closeT); openT = window.setTimeout(() => set(true), 180); });
+      card.addEventListener('mouseleave', () => { clearTimeout(openT); if (!pinned) closeT = window.setTimeout(() => set(false), 120); });
+    }
+  });
+</script>

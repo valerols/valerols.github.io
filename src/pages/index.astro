@@ -62,7 +62,12 @@ const groups = [
       <h2>{sectionLabel('contact')}</h2>
     </div>
     <div class="contact-grid">
-      <ContactForm />
+      <div class="contact-main">
+        <button class="btn primary contact-toggle" type="button" aria-expanded="false" aria-controls="contact-panel">
+          Write me a message <span class="chev" aria-hidden="true">▾</span>
+        </button>
+        <div class="unfold" id="contact-panel"><div class="unfold-inner"><ContactForm /></div></div>
+      </div>
       <address class="address-card">
         <Icon name="pin" />
         <div class="label">current affiliation</div>
@@ -74,3 +79,20 @@ const groups = [
     </div>
   </section>
 </Base>
+
+<script>
+  // The contact form starts folded; the button unfolds it and focuses the first field.
+  const toggle = document.querySelector<HTMLButtonElement>('.contact-toggle');
+  const panel = document.getElementById('contact-panel');
+  if (toggle && panel) {
+    toggle.addEventListener('click', () => {
+      const open = !panel.classList.contains('open');
+      panel.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) {
+        document.dispatchEvent(new Event('contact:open'));
+        window.setTimeout(() => panel.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true }), 350);
+      }
+    });
+  }
+</script>
