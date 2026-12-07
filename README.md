@@ -50,9 +50,8 @@ Setup:
 
 ## To do
 
-- [ ] Contact form: deploy the Cloudflare Worker in `worker/` (Turnstile widget, Resend key, KV namespace, three
-      secrets), then set `formEndpoint` and `turnstileSiteKey` in `src/data/site.ts`. Until then the form shows
-      "The contact form opens soon." and sends nothing.
+- [x] Contact form: live since 7 December 2026 (Worker `valerols-contact` at https://valerols-contact.valerols.workers.dev,
+      KV namespace `valerols-contact-RATE`, Turnstile widget `valerols contact form`, delivery through Resend).
 - [ ] Portrait photo.
 - [ ] 1A: abstract, PDF link and replication package DOI once the working paper is posted.
 - [ ] Optional: own domain.
