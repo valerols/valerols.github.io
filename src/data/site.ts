@@ -22,9 +22,9 @@ export const site = {
     '400027 Cluj-Napoca, Romania',
   ],
   // Contact form backend. Empty: the form is shown but disabled. See README.md.
-  formEndpoint: '',
+  formEndpoint: 'https://valerols-contact.valerols.workers.dev',
   // Cloudflare Turnstile site key (public by design). Empty: no challenge widget.
-  turnstileSiteKey: '',
+  turnstileSiteKey: '0x4AAAAAAGkVwWcOX0IbhJdF',
 };
 
 // Research interests at the most general level: no concrete application, mechanism or result from unposted work.
