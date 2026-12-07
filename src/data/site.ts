@@ -31,7 +31,7 @@ export const site = {
 export const sections = [
   { id: 'papers', label: 'Working papers' },
   { id: 'interests', label: 'Interests' },
-  { id: 'path', label: 'Academic development' },
+  { id: 'path', label: 'Education and Research Experience' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 export const sectionLabel = (id: (typeof sections)[number]['id']) => sections.find((x) => x.id === id)!.label;
