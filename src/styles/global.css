@@ -51,7 +51,21 @@ h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.02em; }
 nav { display: flex; flex: 1; align-items: center; justify-content: flex-start; gap: 2px; font-family: var(--mono); font-size: 13px; }
 nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; }
 nav a:hover { color: var(--ink); text-decoration: none; background: var(--accent-soft); }
-nav a[aria-current='page'] { color: var(--accent); }
+nav a[aria-current] { color: var(--accent); }
+.nav-links { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+.nav-links::-webkit-scrollbar { display: none; }
+:root { --header-h: 56px; }
+section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+/* Phones: the section links get their own row under the name, sliding sideways when they do not fit. */
+@media (max-width: 719px) {
+  :root { --header-h: 96px; }
+  .site-header .wrap { flex-wrap: wrap; height: auto; padding-top: 8px; padding-bottom: 6px; row-gap: 4px; }
+  .site-header nav { display: contents; }
+  .site-header .brand { order: 1; }
+  .site-header .theme-toggle { order: 2; margin-left: auto; }
+  .site-header .nav-links { order: 3; flex: 1 0 100%; margin: 0 -10px; padding: 0 4px; }
+}
+.paper-group { font-size: 18px; font-weight: 600; margin: 22px 0 10px; }
 .theme-toggle { border: 1px solid var(--line); background: var(--surface); color: var(--muted); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; display: grid; place-items: center; margin-left: auto; }
 .theme-toggle:hover { color: var(--ink); }
 .theme-toggle svg { width: 16px; height: 16px; }

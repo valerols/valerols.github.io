@@ -4,9 +4,14 @@ import Simplex from '../components/Simplex.astro';
 import PaperCard from '../components/PaperCard.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
-import { site, interests, path } from '../data/site';
+import { site, interests, path, sectionLabel } from '../data/site';
 import { papers } from '../data/papers';
-const working = papers.filter((p) => p.status === 'working');
+// All papers live in one section; sub-headings appear only when more than one kind is present.
+const groups = [
+  { key: 'published', title: 'Publications' },
+  { key: 'working', title: 'Working papers' },
+  { key: 'progress', title: 'Work in progress' },
+].map((g) => ({ ...g, list: papers.filter((p) => p.status === g.key) })).filter((g) => g.list.length > 0);
 ---
 <Base>
   <div slot="band" class="hero-band grid-bg">
@@ -23,14 +28,19 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="papers">
     <div class="section-head">
-      <h2>Working papers</h2>
+      <h2>{sectionLabel('papers')}</h2>
     </div>
-    {working.map((p) => <PaperCard paper={p} />)}
+    {groups.map((g) => (
+      <>
+        {groups.length > 1 && <h3 class="paper-group">{g.title}</h3>}
+        {g.list.map((p) => <PaperCard paper={p} />)}
+      </>
+    ))}
   </section>
 
   <section class="section" id="interests">
     <div class="section-head">
-      <h2>Interests</h2>
+      <h2>{sectionLabel('interests')}</h2>
     </div>
     <div class="bento">
       {interests.map((t) => (
@@ -41,7 +51,7 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="path">
     <div class="section-head">
-      <h2>Academic development</h2>
+      <h2>{sectionLabel('path')}</h2>
     </div>
     <ol class="timeline">
       {path.map((p) => (<li class={p.kind}><div class="when">{p.when}<span class="kind">{p.kind}</span></div><div class="what">{p.what}</div><p class="where">{p.where}</p>{p.detail && <p class="detail">{p.detail}</p>}</li>))}
@@ -50,7 +60,7 @@ const working = papers.filter((p) => p.status === 'working');
 
   <section class="section" id="contact">
     <div class="section-head">
-      <h2>Contact</h2>
+      <h2>{sectionLabel('contact')}</h2>
     </div>
     <div class="contact-grid">
       <ContactForm />

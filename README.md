@@ -8,8 +8,9 @@ Pages through the workflow in `.github/workflows/deploy.yml` on every push to `m
 
 ## Editing by hand
 
-Most changes need only one file, `src/data/site.ts`: name, introduction, links, research interests, the
-education timeline and the postal address. Papers are in `src/data/papers.ts`. Colours and fonts are in
+Most changes need only one file, `src/data/site.ts`: name, introduction, links, the sections of the page (their
+order and names, which are also the links in the top bar), research interests, the education timeline and the postal
+address. Papers are in `src/data/papers.ts`. Colours and fonts are in
 `src/styles/global.css`.
 
 - In the browser: open the file on github.com, click the pencil icon, edit, and click "Commit changes". The site

@@ -27,6 +27,15 @@ export const site = {
   turnstileSiteKey: '0x4AAAAAAGkVwWcOX0IbhJdF',
 };
 
+// The sections of the one-page site, in order. Each `label` is both the section's heading and its link in the top bar.
+export const sections = [
+  { id: 'papers', label: 'Working papers' },
+  { id: 'interests', label: 'Interests' },
+  { id: 'path', label: 'Academic development' },
+  { id: 'contact', label: 'Contact' },
+] as const;
+export const sectionLabel = (id: (typeof sections)[number]['id']) => sections.find((x) => x.id === id)!.label;
+
 // Research interests at the most general level: no concrete application, mechanism or result from unposted work.
 export const interests = [
   { icon: 'core', title: 'Cooperative games and coalitions', text: 'Stability, exit and the division of jointly created value.' },
