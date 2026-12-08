@@ -4,6 +4,7 @@ import Simplex from '../components/Simplex.astro';
 import PaperCard from '../components/PaperCard.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
+import FortGame from '../components/FortGame.astro';
 import { site, interests, path, sectionLabel } from '../data/site';
 import { papers } from '../data/papers';
 import { existsSync } from 'node:fs';
@@ -85,6 +86,13 @@ const groups = [
         {site.address.map((l) => <div>{l}</div>)}
       </address>
     </div>
+  </section>
+
+  <section class="section" id="leisure">
+    <div class="section-head">
+      <h2>{sectionLabel('leisure')}</h2>
+    </div>
+    <FortGame />
   </section>
 </Base>
 

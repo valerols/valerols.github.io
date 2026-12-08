@@ -1,0 +1,65 @@
+---
+// The game in a glass frame: it loads only when the visitor clicks (52 MB), fills the frame at 16:9 within the
+// screen height, goes full screen with an exit button, and unfolds its description (src/content/fort-readme.md)
+// from a button in the frame. Phones get a short note instead of the game.
+import { game } from '../data/site';
+import { Content as About } from '../content/fort-readme.md';
+const src = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${game.src}`;
+---
+<p class="game-line">{game.line}</p>
+<div class="game-card">
+  <div class="game-stage" id="game-stage">
+    <button class="game-start" type="button" id="game-start">
+      <span class="game-start-title">Click to play</span>
+      <span class="game-start-note">Loads {game.size}. Needs a keyboard and mouse.</span>
+    </button>
+    <iframe id="game-frame" title={game.title} data-src={src} allow="autoplay; fullscreen" hidden></iframe>
+    <button class="btn game-exit" type="button" id="game-exit">Exit full screen</button>
+  </div>
+  <p class="game-phone">The game needs a keyboard and mouse. Open this page on a computer to play it.</p>
+  <div class="game-bar">
+    <span class="game-hint" id="game-hint">Click inside the game once to give it the keyboard and sound. Esc leaves full screen.</span>
+    <div class="game-actions">
+      <button class="btn" type="button" id="game-full">Full screen</button>
+      <button class="btn" type="button" id="game-about-toggle" aria-expanded="false" aria-controls="game-about">About the game</button>
+    </div>
+  </div>
+  <div class="unfold" id="game-about"><div class="unfold-inner"><div class="game-about prose"><About /></div></div></div>
+</div>
+
+<script>
+  const stage = document.getElementById('game-stage')!;
+  const frame = document.getElementById('game-frame') as HTMLIFrameElement;
+  const start = document.getElementById('game-start')!;
+  const full = document.getElementById('game-full') as HTMLButtonElement;
+  const exit = document.getElementById('game-exit')!;
+  const aboutBtn = document.getElementById('game-about-toggle')!;
+  const about = document.getElementById('game-about')!;
+
+  const load = () => {
+    if (frame.src) return;
+    frame.src = frame.dataset.src!;
+    frame.hidden = false;
+    start.remove();
+    frame.addEventListener('load', () => frame.focus(), { once: true });
+  };
+  start.addEventListener('click', load);
+
+  const fsElement = () => document.fullscreenElement ?? (document as any).webkitFullscreenElement;
+  full.addEventListener('click', () => {
+    load();
+    const req = stage.requestFullscreen ?? (stage as any).webkitRequestFullscreen;
+    req?.call(stage);
+    window.setTimeout(() => frame.focus(), 300);
+  });
+  exit.addEventListener('click', () => (document.exitFullscreen ?? (document as any).webkitExitFullscreen)?.call(document));
+  const onChange = () => stage.classList.toggle('is-full', fsElement() === stage);
+  document.addEventListener('fullscreenchange', onChange);
+  document.addEventListener('webkitfullscreenchange', onChange);
+
+  aboutBtn.addEventListener('click', () => {
+    const open = !about.classList.contains('open');
+    about.classList.toggle('open', open);
+    aboutBtn.setAttribute('aria-expanded', String(open));
+  });
+</script>

@@ -33,7 +33,17 @@ export const sections = [
   { id: 'interests', label: 'Interests' },
   { id: 'path', label: 'Education and Research Experience' },
   { id: 'contact', label: 'Contact' },
+  { id: 'leisure', label: 'Leisure' },
 ] as const;
+
+// The game in the Leisure section. The build lives in public/fort/ (see docs/fort-web-notes.md); its page text is
+// src/content/fort-readme.md.
+export const game = {
+  line: 'A short break: Defend the Fort on the Danube.',
+  title: 'The Fort in the Strait',
+  src: 'fort/play.html',
+  size: 'about 52 MB',
+};
 export const sectionLabel = (id: (typeof sections)[number]['id']) => sections.find((x) => x.id === id)!.label;
 
 // Research interests at the most general level: no concrete application, mechanism or result from unposted work.

@@ -35,6 +35,17 @@ background lets the glass circle show through around you, as the current one doe
 at the top of the page, beside your position and affiliation. Without one, the initials from `src/data/site.ts` are shown. About 300 by 300 pixels is
 plenty.
 
+## The game (Leisure section)
+
+The Unity web build is in `public/fort/`, copied unchanged (never recompress or rename the `.unityweb` files, and no
+Git LFS). The site embeds `public/fort/play.html`, a copy of Unity's `index.html` that fills its frame and has no
+Unity footer; `index.html` itself stays as Unity built it. The section, the full-screen button and the description
+are in `src/components/FortGame.astro`; the description text is `src/content/fort-readme.md`; the line above it and
+the title are `game` in `src/data/site.ts`. Technical notes: `docs/fort-web-notes.md`.
+
+After a rebuild in Unity, replace `public/fort/Build/` and `public/fort/index.html`, then copy the two changes into
+`play.html` again (the style block in its head, and the removed 1280x720 lines), or ask Claude to do it.
+
 ## Contact form
 
 The form posts to `formEndpoint` in `src/data/site.ts`; while it is empty the form is shown but disabled.
