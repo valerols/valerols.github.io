@@ -13,6 +13,7 @@ const abstractId = `abstract-${paper.title.toLowerCase().replace(/[^a-z0-9]+/g, 
   {paper.note && <p class="note">{paper.note}</p>}
   {paper.abstract && (
     <>
+      <div class="abstract-label">Abstract</div>
       <div class="unfold abstract" id={abstractId}><div class="unfold-inner"><p>{paper.abstract}</p></div></div>
     </>
   )}
