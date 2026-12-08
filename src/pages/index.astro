@@ -32,7 +32,7 @@ const groups = [
     {groups.map((g) => (
       <>
         {groups.length > 1 && <h3 class="paper-group">{g.title}</h3>}
-        {g.list.map((p) => <PaperCard paper={p} />)}
+        <div class="paper-list">{g.list.map((p) => <PaperCard paper={p} />)}</div>
       </>
     ))}
   </section>

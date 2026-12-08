@@ -121,19 +121,21 @@ main.wrap { padding-bottom: 96px; }
 .timeline .where { color: var(--muted); font-size: 15px; margin: 0; }
 
 .paper { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px 24px; border-left: 3px solid var(--accent); }
-.paper + .paper { margin-top: 12px; }
+.paper-list { display: flex; flex-direction: column; gap: 12px; }
+.paper.has-abstract { cursor: pointer; }
+.paper.has-abstract:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .paper .status { font-family: var(--mono); font-size: 12px; color: var(--accent); }
 .paper h3 { font-size: 20px; font-weight: 600; line-height: 1.25; margin: 6px 0 6px; }
 .paper .note { color: var(--muted); margin: 0; font-size: 15px; }
+.paper h3:last-child, .paper .note:last-child { margin-bottom: 0; }
 /* Folding panels (abstracts, contact form): height animates from 0 to its content. Closed panels are inert. */
 .unfold { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 0.35s ease, opacity 0.25s ease, visibility 0s linear 0.35s; }
 .unfold > .unfold-inner { overflow: hidden; min-height: 0; }
 .paper.open .unfold, .unfold.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.35s ease, opacity 0.25s ease 0.05s, visibility 0s; }
 @media (prefers-reduced-motion: reduce) { .unfold, .paper.open .unfold, .unfold.open { transition: none; } }
 .chev { display: inline-block; transition: transform 0.25s ease; }
-.paper.open .chev, [aria-expanded='true'] > .chev { transform: rotate(180deg); }
-.abstract-toggle { margin-top: 10px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: 15px; color: var(--accent); }
-.paper .abstract p { margin: 10px 0 0; font-size: 15.5px; line-height: 1.65; text-align: justify; }
+.paper.open .chev, [aria-expanded='true'] .chev { transform: rotate(180deg); }
+.paper .abstract p { margin: 0; padding-top: 10px; font-size: 15.5px; line-height: 1.65; text-align: justify; }
 .contact-toggle { cursor: pointer; font: inherit; font-size: 15px; }
 .contact-main .unfold-inner > .form-card { margin-top: 14px; }
 .paper .cta { margin-top: 14px; }

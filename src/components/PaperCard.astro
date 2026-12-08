@@ -1,21 +1,18 @@
 ---
 // One paper. If it has an abstract, the abstract unfolds under the title: on a computer when the pointer rests on
-// the card for a moment (and folds when it leaves), anywhere by the "Abstract" button, which keeps it open.
+// the card for a moment (and folds when it leaves); by tapping or clicking the card, or Enter on it, which keeps it open.
 import type { Paper } from '../data/papers';
 interface Props { paper: Paper; }
 const { paper } = Astro.props;
 const label = { working: 'working paper', published: 'published' }[paper.status];
 const abstractId = `abstract-${paper.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 ---
-<article class={`paper${paper.abstract ? ' has-abstract' : ''}`}>
+<article class={`paper${paper.abstract ? ' has-abstract' : ''}`} {...(paper.abstract ? { tabindex: 0, 'aria-expanded': 'false', 'aria-controls': abstractId } : {})}>
   <div class="status">{label}</div>
   <h3>{paper.title}</h3>
   {paper.note && <p class="note">{paper.note}</p>}
   {paper.abstract && (
     <>
-      <button class="abstract-toggle" type="button" aria-expanded="false" aria-controls={abstractId}>
-        Abstract <span class="chev" aria-hidden="true">▾</span>
-      </button>
       <div class="unfold abstract" id={abstractId}><div class="unfold-inner"><p>{paper.abstract}</p></div></div>
     </>
   )}
@@ -26,15 +23,16 @@ const abstractId = `abstract-${paper.title.toLowerCase().replace(/[^a-z0-9]+/g, 
 
 <script>
   // Hover intent: open after the pointer rests 180 ms, close 120 ms after it leaves, so passing over a list of papers
-  // does not make it jump. A click on the button pins the abstract open until clicked again.
+  // does not make it jump. A tap, click or Enter pins the abstract open until repeated. Links inside stay links.
   const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
   document.querySelectorAll<HTMLElement>('.paper.has-abstract').forEach((card) => {
     if (card.dataset.ready) return;
     card.dataset.ready = '1';
-    const btn = card.querySelector<HTMLButtonElement>('.abstract-toggle')!;
     let pinned = false, openT = 0, closeT = 0;
-    const set = (open: boolean) => { card.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', () => { pinned = !card.classList.contains('open') || !pinned; set(pinned); });
+    const set = (open: boolean) => { card.classList.toggle('open', open); card.setAttribute('aria-expanded', String(open)); };
+    const toggle = () => { pinned = !card.classList.contains('open') || !pinned; set(pinned); };
+    card.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('a')) toggle(); });
+    card.addEventListener('keydown', (e) => { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
     if (canHover) {
       card.addEventListener('mouseenter', () => { clearTimeout(closeT); openT = window.setTimeout(() => set(true), 180); });
       card.addEventListener('mouseleave', () => { clearTimeout(openT); if (!pinned) closeT = window.setTimeout(() => set(false), 120); });
