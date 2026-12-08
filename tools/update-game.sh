@@ -2,11 +2,11 @@
 # Publish a new Unity web build of the game to the website.
 #
 # Copies the four files of ~/Documents/fort_web_build/Build/ into public/fort/Build/ (byte for byte, never Unity's
-# index.html, which would bring back the template title), shows what changed, asks, then commits and pushes to main.
+# index.html, which would bring back the template title), shows what changed, then commits and pushes to main.
 # GitHub then rebuilds the site; the update is live a minute or two later.
 #
 # Usage, from anywhere:
-#   bash ~/Documents/valerols.github.io/tools/update-game.sh                 # asks before publishing
+#   bash ~/Documents/valerols.github.io/tools/update-game.sh                 # publishes at once
 #   bash ~/Documents/valerols.github.io/tools/update-game.sh "Game: better water"   # with your own commit message
 #   DRY_RUN=1 bash ~/Documents/valerols.github.io/tools/update-game.sh       # copy and show, no commit or push
 #
@@ -56,12 +56,6 @@ if [ "${DRY_RUN:-0}" = "1" ]; then
 fi
 
 # 4. Publish.
-echo
-read -r -p "Publish this build to valerols.github.io? [y/N] " answer
-case "$answer" in
-  y|Y|yes|YES) ;;
-  *) git restore public/fort/Build; echo "Cancelled; the site copy is back as it was."; exit 0 ;;
-esac
 git add public/fort/Build
 git commit --quiet -m "$MESSAGE"
 git push --quiet

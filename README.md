@@ -48,7 +48,7 @@ After a rebuild in Unity (which writes `~/Documents/fort_web_build/`), publish i
     bash tools/update-game.sh "Game: what changed"
 
 It copies only the four files of `Build/` (never Unity's `index.html`, which would bring back the template title),
-checks them, shows what changed and asks before it commits and pushes. `DRY_RUN=1` copies and shows without
+checks them, shows what changed, then commits and pushes at once. `DRY_RUN=1` copies and shows without
 publishing. `play.html` needs no change as long as the build file names stay the same.
 
 ## Contact form
