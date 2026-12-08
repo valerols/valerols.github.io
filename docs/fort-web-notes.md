@@ -8,8 +8,8 @@ These notes are for whoever adds the game to the Astro site on GitHub Pages.
 |---|---|
 | `~/Documents/fort_web_build/` | The finished Unity Web build. Copy this folder into the site. |
 | `~/Documents/fort_web_handoff/README.md` | Page content in English: about the game, controls, ammo, the physics behind it, credits. Plain Markdown, no styling. |
-| `~/Documents/proiect_unity_web/` | The Unity project the build comes from (English UI). Only needed to rebuild. |
-| `~/Documents/proiect_unity/` | The owner's local version (Romanian UI). Don't touch it for the website. |
+| `~/Documents/proiect_unity_web/` | The Unity project the build comes from. A copy of the local one, overwritten by `tools/publish-game.sh`: never edit it by hand. |
+| `~/Documents/proiect_unity/` | The local version, where every change is made and tested first. Same code; Unity shows Romanian on the computer and English on the web. |
 
 ## The build
 
@@ -54,6 +54,8 @@ These notes are for whoever adds the game to the Astro site on GitHub Pages.
 - **Credits.** Keep the Credits section of the README on the site. CC0 doesn't require it, but it's the fair thing to do.
 
 ## Rebuilding later
+
+`tools/publish-game.sh` does all of this in one command, starting from the local project (see the README). By hand:
 
 The temporary build script was moved out of the project, to `~/Documents/proiect_unity_arhiva_dev/Editor_web/BuildWeb.cs`.
 

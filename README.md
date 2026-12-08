@@ -43,11 +43,15 @@ Unity footer; `index.html` itself stays as Unity built it. The section, the full
 are in `src/components/FortGame.astro`; the description text is `src/content/fort-readme.md`; the line above it and
 the title are `game` in `src/data/site.ts`. Technical notes: `docs/fort-web-notes.md`.
 
-After a rebuild in Unity (which writes `~/Documents/fort_web_build/`), publish it with
+To change the game, edit and test the local Unity project (`~/Documents/proiect_unity`), close Unity, then run on the Mac
 
-    bash tools/update-game.sh "Game: what changed"
+    bash ~/Documents/valerols.github.io/tools/publish-game.sh "Game: gunpowder gauge"
 
-It copies only the four files of `Build/` (never Unity's `index.html`, which would bring back the template title),
+It copies the local project into the web project, builds the web version and publishes it, stopping at the first
+problem. `BUILD_ONLY=1` builds without publishing. Never edit the web project (`~/Documents/proiect_unity_web`) by
+hand: each run overwrites it. The on-screen texts are in `Assets/Scripts/Texts.cs`, in both languages.
+
+The last step, `tools/update-game.sh`, also works alone, for a build already in `~/Documents/fort_web_build/`. It copies only the four files of `Build/` (never Unity's `index.html`, which would bring back the template title),
 checks them, shows what changed, then commits and pushes at once. `DRY_RUN=1` copies and shows without
 publishing. `play.html` needs no change as long as the build file names stay the same.
 
