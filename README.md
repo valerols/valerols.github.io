@@ -43,8 +43,13 @@ Unity footer; `index.html` itself stays as Unity built it. The section, the full
 are in `src/components/FortGame.astro`; the description text is `src/content/fort-readme.md`; the line above it and
 the title are `game` in `src/data/site.ts`. Technical notes: `docs/fort-web-notes.md`.
 
-After a rebuild in Unity, replace `public/fort/Build/` and `public/fort/index.html`, then copy the two changes into
-`play.html` again (the style block in its head, and the removed 1280x720 lines), or ask Claude to do it.
+After a rebuild in Unity (which writes `~/Documents/fort_web_build/`), publish it with
+
+    bash tools/update-game.sh "Game: what changed"
+
+It copies only the four files of `Build/` (never Unity's `index.html`, which would bring back the template title),
+checks them, shows what changed and asks before it commits and pushes. `DRY_RUN=1` copies and shows without
+publishing. `play.html` needs no change as long as the build file names stay the same.
 
 ## Contact form
 
