@@ -1,71 +1,78 @@
 ---
-// The game in a glass frame: it loads only when the visitor clicks (52 MB), fills the frame at 16:9 within the
-// screen height, goes full screen with an exit button, can be stopped (unloaded), and unfolds its description (src/content/fort-readme.md)
-// from a button in the frame. Phones get a short note instead of the game.
+// The game, following the pattern of the contact form: only two buttons show at first. "Play the game" unfolds a
+// glass panel and loads the game (52 MB, so nothing downloads before the click); the panel has Stop (unloads the
+// game and folds the panel) and Full screen (with an exit button). "About the game" unfolds the description
+// (src/content/fort-readme.md). Phones get a short note instead of the Play button.
 import { game } from '../data/site';
 import { Content as About } from '../content/fort-readme.md';
 const src = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${game.src}`;
 ---
 <p class="game-line">{game.line}</p>
-<div class="game-card">
-  <div class="game-stage" id="game-stage">
-    <button class="game-start" type="button" id="game-start">
-      <span class="game-start-title">Click to play</span>
-      <span class="game-start-note">Loads {game.size}. Needs a keyboard and mouse.</span>
-    </button>
-    <iframe id="game-frame" title={game.title} data-src={src} allow="autoplay; fullscreen" hidden></iframe>
-    <button class="btn game-exit" type="button" id="game-exit">Exit full screen</button>
-  </div>
-  <p class="game-phone">The game needs a keyboard and mouse. Open this page on a computer to play it.</p>
-  <div class="game-bar">
-    <span class="game-hint" id="game-hint">Click inside the game once to give it the keyboard and sound. Esc leaves full screen.</span>
-    <div class="game-actions">
-      <button class="btn" type="button" id="game-stop" hidden>Stop</button>
-      <button class="btn" type="button" id="game-full">Full screen</button>
-      <button class="btn" type="button" id="game-about-toggle" aria-expanded="false" aria-controls="game-about">About the game</button>
+<div class="game-buttons">
+  <button class="btn" type="button" id="game-play" aria-expanded="false" aria-controls="game-panel">Play the game</button>
+  <button class="btn" type="button" id="game-about-toggle" aria-expanded="false" aria-controls="game-about">About the game</button>
+</div>
+<p class="game-phone">The game needs a keyboard and mouse. Open this page on a computer to play it.</p>
+
+<div class="unfold" id="game-panel"><div class="unfold-inner">
+  <div class="game-card">
+    <div class="game-stage" id="game-stage">
+      <iframe id="game-frame" title={game.title} data-src={src} allow="autoplay; fullscreen" hidden></iframe>
+      <button class="btn game-exit" type="button" id="game-exit">Exit full screen</button>
+    </div>
+    <div class="game-bar">
+      <span class="game-hint">Click inside the game once to give it the keyboard and sound. Esc leaves full screen.</span>
+      <div class="game-actions">
+        <button class="btn" type="button" id="game-stop">Stop</button>
+        <button class="btn" type="button" id="game-full">Full screen</button>
+      </div>
     </div>
   </div>
-  <div class="unfold" id="game-about"><div class="unfold-inner"><div class="game-about prose"><About /></div></div></div>
-</div>
+</div></div>
+
+<div class="unfold" id="game-about"><div class="unfold-inner"><div class="game-card game-about prose"><About /></div></div></div>
 
 <script>
+  const play = document.getElementById('game-play') as HTMLButtonElement;
+  const panel = document.getElementById('game-panel')!;
   const stage = document.getElementById('game-stage')!;
   const frame = document.getElementById('game-frame') as HTMLIFrameElement;
-  const start = document.getElementById('game-start')!;
-  const full = document.getElementById('game-full') as HTMLButtonElement;
+  const stop = document.getElementById('game-stop')!;
+  const full = document.getElementById('game-full')!;
   const exit = document.getElementById('game-exit')!;
   const aboutBtn = document.getElementById('game-about-toggle')!;
   const about = document.getElementById('game-about')!;
 
-  const stop = document.getElementById('game-stop') as HTMLButtonElement;
-  const load = () => {
-    if (frame.src) return;
+  const fsElement = () => document.fullscreenElement ?? (document as any).webkitFullscreenElement;
+  const leaveFull = () => { if (fsElement() === stage) (document.exitFullscreen ?? (document as any).webkitExitFullscreen)?.call(document); };
+
+  play.addEventListener('click', () => {
     frame.src = frame.dataset.src!;
     frame.hidden = false;
-    start.hidden = true;
-    stop.hidden = false;
     frame.addEventListener('load', () => frame.focus(), { once: true });
-  };
-  start.addEventListener('click', load);
-  // Stop: unload the game entirely (sound, CPU and memory are released) and show "Click to play" again.
+    panel.classList.add('open');
+    play.hidden = true;
+    play.setAttribute('aria-expanded', 'true');
+  });
+
+  // Stop: unload the game entirely (sound, CPU and memory are released) and fold the panel.
   stop.addEventListener('click', () => {
-    if (fsElement() === stage) (document.exitFullscreen ?? (document as any).webkitExitFullscreen)?.call(document);
-    frame.removeAttribute('src');
+    leaveFull();
+    panel.classList.remove('open');
     frame.src = 'about:blank';
     frame.removeAttribute('src');
     frame.hidden = true;
-    start.hidden = false;
-    stop.hidden = true;
+    play.hidden = false;
+    play.setAttribute('aria-expanded', 'false');
+    play.focus({ preventScroll: true });
   });
 
-  const fsElement = () => document.fullscreenElement ?? (document as any).webkitFullscreenElement;
   full.addEventListener('click', () => {
-    load();
     const req = stage.requestFullscreen ?? (stage as any).webkitRequestFullscreen;
     req?.call(stage);
     window.setTimeout(() => frame.focus(), 300);
   });
-  exit.addEventListener('click', () => (document.exitFullscreen ?? (document as any).webkitExitFullscreen)?.call(document));
+  exit.addEventListener('click', leaveFull);
   const onChange = () => stage.classList.toggle('is-full', fsElement() === stage);
   document.addEventListener('fullscreenchange', onChange);
   document.addEventListener('webkitfullscreenchange', onChange);
