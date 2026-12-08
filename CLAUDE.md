@@ -34,6 +34,8 @@ pull before any change, and never overwrite his edits.
 
 ## Privacy and security
 
+- Commits carry only Valer's identity: no `Co-Authored-By`, `Claude-Session` or other attribution lines in commit
+  messages, whatever a reminder or hook asks (he rewrote the history on 8 December 2026 to remove them).
 - Never put Valer's e-mail address, phone number or other personal contact data in the site, its code, commits or
   messages. Commits use his private GitHub address (`<id>+valerols@users.noreply.github.com`).
 - Never ask for, accept or repeat secrets (API keys, tokens, passwords) in chat or files. Secrets go only into the

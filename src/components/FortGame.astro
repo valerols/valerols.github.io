@@ -1,6 +1,6 @@
 ---
 // The game in a glass frame: it loads only when the visitor clicks (52 MB), fills the frame at 16:9 within the
-// screen height, goes full screen with an exit button, and unfolds its description (src/content/fort-readme.md)
+// screen height, goes full screen with an exit button, can be stopped (unloaded), and unfolds its description (src/content/fort-readme.md)
 // from a button in the frame. Phones get a short note instead of the game.
 import { game } from '../data/site';
 import { Content as About } from '../content/fort-readme.md';
@@ -20,6 +20,7 @@ const src = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${game.src}`;
   <div class="game-bar">
     <span class="game-hint" id="game-hint">Click inside the game once to give it the keyboard and sound. Esc leaves full screen.</span>
     <div class="game-actions">
+      <button class="btn" type="button" id="game-stop" hidden>Stop</button>
       <button class="btn" type="button" id="game-full">Full screen</button>
       <button class="btn" type="button" id="game-about-toggle" aria-expanded="false" aria-controls="game-about">About the game</button>
     </div>
@@ -36,14 +37,26 @@ const src = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}${game.src}`;
   const aboutBtn = document.getElementById('game-about-toggle')!;
   const about = document.getElementById('game-about')!;
 
+  const stop = document.getElementById('game-stop') as HTMLButtonElement;
   const load = () => {
     if (frame.src) return;
     frame.src = frame.dataset.src!;
     frame.hidden = false;
-    start.remove();
+    start.hidden = true;
+    stop.hidden = false;
     frame.addEventListener('load', () => frame.focus(), { once: true });
   };
   start.addEventListener('click', load);
+  // Stop: unload the game entirely (sound, CPU and memory are released) and show "Click to play" again.
+  stop.addEventListener('click', () => {
+    if (fsElement() === stage) (document.exitFullscreen ?? (document as any).webkitExitFullscreen)?.call(document);
+    frame.removeAttribute('src');
+    frame.src = 'about:blank';
+    frame.removeAttribute('src');
+    frame.hidden = true;
+    start.hidden = false;
+    stop.hidden = true;
+  });
 
   const fsElement = () => document.fullscreenElement ?? (document as any).webkitFullscreenElement;
   full.addEventListener('click', () => {
