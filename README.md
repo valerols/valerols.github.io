@@ -30,7 +30,8 @@ removed, the velvet rebuilt and a gold Jerusalem lattice cross set in its place.
 
 ## Portrait
 
-Put a square photo named `portrait.jpg` (or `.jpeg`, `.png`, `.webp`) in `public/`. It appears, cropped to a circle,
+Put a square photo named `portrait.png` (or `.jpg`, `.jpeg`, `.webp`) in `public/`. A PNG with a transparent
+background lets the glass circle show through around you, as the current one does. It appears, cropped to a circle,
 at the top of the page, beside your position and affiliation. Without one, the initials from `src/data/site.ts` are shown. About 300 by 300 pixels is
 plenty.
 
@@ -62,6 +63,6 @@ Setup:
 
 - [x] Contact form: live since 7 December 2026 (Worker `valerols-contact` at https://valerols-contact.valerols.workers.dev,
       KV namespace `valerols-contact-RATE`, Turnstile widget `valerols contact form`, delivery through Resend).
-- [ ] Portrait photo: add `public/portrait.jpg` (see Portrait).
+- [x] Portrait photo: `public/portrait.png` (see Portrait).
 - [ ] 1A: abstract, PDF link and replication package DOI once the working paper is posted.
 - [ ] Optional: own domain.

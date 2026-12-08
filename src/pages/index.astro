@@ -9,7 +9,7 @@ import { papers } from '../data/papers';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 // The portrait: the first of these files found in public/, otherwise the initials.
-const portrait = ['portrait.jpg', 'portrait.jpeg', 'portrait.png', 'portrait.webp'].find((f) => existsSync(join(process.cwd(), 'public', f)));
+const portrait = ['portrait.png', 'portrait.jpg', 'portrait.jpeg', 'portrait.webp'].find((f) => existsSync(join(process.cwd(), 'public', f)));
 // All papers live in one section; sub-headings appear only when more than one kind is present.
 const groups = [
   { key: 'published', title: 'Publications' },
