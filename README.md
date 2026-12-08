@@ -25,8 +25,9 @@ address. Papers are in `src/data/papers.ts`. Colours and fonts are in
 icon `public/favicon-32.png` and the home-screen icon `public/apple-touch-icon.png` (`tools/render-icons.mjs`). Replace
 that one file and all three change.
 
-It was made by `tools/make-shield.py` from the original dragon shield (kept outside the repository): the dragon is
-removed, the velvet rebuilt and a gold Jerusalem lattice cross set in its place.
+It is drawn entirely by `tools/make-shield.py` (a Byzantine-style shield with two horns, violet silk woven with
+roundels, a gold rim with pearls and cabochons, and a gold Jerusalem lattice cross): edit the script and run
+`python3 tools/make-shield.py`.
 
 ## Portrait
 

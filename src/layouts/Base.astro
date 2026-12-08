@@ -36,7 +36,7 @@ const nav = [{ id: 'top', label: 'Home' }, ...sections];
     <Starfield />
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${site.name}, home`}><span class="avatar" aria-hidden="true">{portrait ? <img src={`/${portrait}`} alt="" width="64" height="64" /> : site.initials}</span><span class="full">{site.name}</span><Mark /></a>
+        <a class="brand" href="/" aria-label={`${site.name}, home`}><span class="avatar" aria-hidden="true">{portrait ? <img src={`/${portrait}`} alt="" width="76" height="76" /> : site.initials}</span><span class="full">{site.name}</span><Mark /></a>
         <nav aria-label="Main">
           <div class="nav-links">
             {nav.map((n) => <a href={`/#${n.id}`} data-section={n.id}>{n.label}</a>)}
