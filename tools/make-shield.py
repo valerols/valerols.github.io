@@ -1,30 +1,36 @@
-"""Draw the site's emblem, src/assets/shield.png: a Byzantine-style shield with two horns at the top, a field of
-violet silk woven with roundels, a broad gold rim set with pearls and cabochon gems, and a gold Jerusalem lattice
-cross. Everything is drawn by this script (no input image).
+"""Make the site's emblem, src/assets/shield.png, from the original dragon shield: the dragon is removed, the
+purple velvet is rebuilt beneath it, and a gold Jerusalem lattice cross is set in its place.
 
-src/assets/shield.png is the single source for every shield on the site: the top bar shows it, and each build makes
-the browser-tab and home-screen icons from it (tools/render-icons.mjs).
-Run from the repository root:  python3 tools/make-shield.py [output.png]
+src/assets/shield.png is the single source for every shield on the site: the top bar shows it directly, and each
+build (npm run build) makes the browser-tab and home-screen icons from it (tools/render-icons.mjs). To change the
+emblem, replace or regenerate that one file.
+
+Input: the original image (dragon.png, 1536 x 1536, kept outside the repository).
+Run from the repository root:  python3 tools/make-shield.py path/to/dragon.png [path/to/mask-preview.png]
 """
 
 import sys
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
+from PIL import Image, ImageFilter, ImageDraw
 
-N = 1536
-rng = np.random.default_rng(1453)
-yy, xx = np.mgrid[0:N, 0:N].astype(np.float32)
+src = Image.open(sys.argv[1]).convert("RGBA")
+W, H = src.size
+rgba = np.asarray(src).astype(np.float32)
+rgb, alpha = rgba[..., :3], rgba[..., 3]
 
 
 def _box(a, k, axis):
+    """Mean over a window of k pixels along one axis (edges clamped), via cumulative sums."""
     pad = [(0, 0)] * a.ndim
     pad[axis] = (k // 2 + 1, k // 2)
     c = np.cumsum(np.pad(a, pad, mode="edge"), axis=axis)
-    return (np.take(c, range(k, c.shape[axis]), axis=axis) - np.take(c, range(0, c.shape[axis] - k), axis=axis)) / k
+    hi = np.take(c, range(k, c.shape[axis]), axis=axis)
+    lo = np.take(c, range(0, c.shape[axis] - k), axis=axis)
+    return (hi - lo) / k
 
 
 def blur(a, r):
-    """Approximate Gaussian blur (three box passes per axis)."""
+    """Approximate Gaussian blur of radius r (three box passes per axis); works on 2-D or RGB float arrays."""
     a = a.astype(np.float32)
     k = max(1, int(round(r * 1.15)) * 2 + 1)
     for axis in (0, 1):
@@ -33,162 +39,116 @@ def blur(a, r):
     return a
 
 
-def bez(p0, p1, p2, p3, n=80):
-    t = np.linspace(0, 1, n)[:, None]
-    p0, p1, p2, p3 = map(np.array, (p0, p1, p2, p3))
-    return (1 - t) ** 3 * p0 + 3 * (1 - t) ** 2 * t * p1 + 3 * (1 - t) * t**2 * p2 + t**3 * p3
+# 1. The field: everything inside the inner gold line. The line is found row by row as the inner edge of the gold
+#    border band on each side (the band holds the laurels and the braid); the crown and all borders lie outside.
+R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+gold = (R > 120) & (G > 90) & (R - B > 40)
+MARGIN = 10
 
 
-# --- outline: two horns at the top corners, a dip between them, sides curving to a point -------------------------
-right = np.vstack([
-    bez((768, 250), (980, 250), (1180, 215), (1300, 130)),        # top edge, rising to the right horn
-    bez((1300, 130), (1262, 330), (1310, 760), (1190, 1020)),     # right side
-    bez((1190, 1020), (1100, 1215), (905, 1355), (768, 1455)),    # down to the point
-])
-outline = np.vstack([right, np.column_stack([N - right[::-1, 0], right[::-1, 1]])])
-img = Image.new("L", (N, N), 0)
-ImageDraw.Draw(img).polygon([tuple(p) for p in outline], fill=255)
-M = np.asarray(img.filter(ImageFilter.GaussianBlur(1))).astype(np.float32) / 255
+def band_edge(xs, from_left):
+    """Inner edge of the border band: walk in from the edge while the gold pixels stay close together."""
+    xs = xs if from_left else xs[::-1]
+    edge = xs[0]
+    for x in xs[1:]:
+        if abs(x - edge) > 40:
+            break
+        edge = x
+    return edge
 
 
-def erode(mask, px):
-    """Shrink a mask by roughly px pixels."""
-    return (blur(mask, px * 0.36) > 0.985).astype(np.float32)
+left = np.full(H, -1.0); right = np.full(H, -1.0)
+for y in range(H):
+    xs = np.where(gold[y])[0]
+    if len(xs) >= 2 and xs[0] < 700 and xs[-1] > 836:
+        left[y], right[y] = band_edge(xs, True), band_edge(xs, False)
+rows = np.where(left >= 0)[0]
+TOP = 0
+for y in rows:                     # the top inner line: the last gold row of the top border, below the crown
+    if y > 240 and gold[y, 400:1130].mean() > 0.6:
+        TOP = y
+inside_rows = rows[rows > TOP + 2]
+# smooth the edges (a running median over 15 rows) so that stray gold does not dent the outline
+def runmed(v, k=15):
+    return np.array([np.median(v[max(0, i - k // 2): i + k // 2 + 1]) for i in range(len(v))])
+L = runmed(left[inside_rows]); Rr = runmed(right[inside_rows])
+mask = np.zeros((H, W), bool)
+xx_row = np.arange(W)
+for y, l, r in zip(inside_rows, L, Rr):
+    if r - l > 2 * MARGIN + 4:
+        mask[y] = (xx_row > l + MARGIN) & (xx_row < r - MARGIN)
+mask[: TOP + MARGIN] = False
+soft = np.clip(blur(mask.astype(np.float32), 2.5) * 1.3, 0, 1)
 
+# 2. New velvet for the whole field: the colour of the field's own edge, carried inwards smoothly, with a fine felt
+#    grain matched to a clean patch of the original.
+known = (~mask) & (alpha > 200) & ~gold & (rgb.max(axis=2) - rgb.min(axis=2) > 28)
+near = blur(mask.astype(np.float32), 25) > 0.01
+w = (known & near).astype(np.float32)
+fill = np.zeros_like(rgb)
+for r in (8, 20, 45, 90, 180, 300):
+    num = blur(rgb * w[..., None], r)
+    den = blur(w, r)[..., None]
+    est = num / np.maximum(den, 1e-6)
+    take = (fill.sum(axis=2) == 0) & (den[..., 0] > 0.02)
+    fill[take] = est[take]
+fill[fill.sum(axis=2) == 0] = rgb[known & near].mean(axis=0)
+fill = blur(fill, 40) * 0.5 + blur(fill, 8) * 0.5
+patch = rgb[TOP + 20: TOP + 70, 380:640]                       # clean velvet just under the top line
+hp = patch - blur(patch, 2)
+rng0 = np.random.default_rng(7)
+grain = blur(rng0.normal(0, 1, (H, W)).astype(np.float32), 0.5)   # one grain for all channels: no colour speckle
+lum_sd = (hp @ np.array([0.2126, 0.7152, 0.0722])).std()
+mottle = blur(rng0.normal(0, 1, (H, W)).astype(np.float32), 9)      # soft, larger-scale shading of the nap
+mottle = mottle / mottle.std()
+felt_l = grain / grain.std() * lum_sd * 0.45 + mottle * lum_sd * 0.55
+fill = fill * (patch.mean(axis=(0, 1)) / np.maximum(fill[mask].mean(axis=0), 1))   # match the clean velvet's tone
+felt = felt_l[..., None] * (fill / np.maximum(fill.mean(axis=2, keepdims=True), 1))
+velvet = fill + felt
+out = rgb * (1 - soft[..., None]) + velvet * soft[..., None]
 
-def soften(mask, r=1.0):
-    return np.clip(blur(mask, r), 0, 1)
-
-
-inner = soften(erode(M, 118))            # the silk field
-band = np.clip(M - inner, 0, 1)          # the gold rim
-
-
-def lit(height, strength, shininess=40):
-    """Diffuse and specular light on a height map, lit from the upper left."""
-    gy, gx = np.gradient(height)
-    nx, ny, nz = -gx * strength, -gy * strength, np.ones_like(gx)
-    n = np.sqrt(nx**2 + ny**2 + nz**2)
-    L = np.array([-0.5, -0.62, 0.6]); L /= np.linalg.norm(L)
-    Hh = L + np.array([0, 0, 1.0]); Hh /= np.linalg.norm(Hh)
-    diff = np.clip((nx * L[0] + ny * L[1] + nz * L[2]) / n, 0, 1)
-    spec = np.clip((nx * Hh[0] + ny * Hh[1] + nz * Hh[2]) / n, 0, 1) ** shininess
-    return diff, spec
-
-
-def gold(mask, bevel, strength=10.0):
-    """Gold over the mask: bevelled edges, warm gradient, grain and a little patina."""
-    diff, spec = lit(blur(mask, bevel), strength)
-    t = np.clip((xx + yy) / (2 * N), 0, 1)[..., None]
-    base = (1 - t) * np.array([240, 208, 130]) + t * np.array([158, 112, 46])
-    patina = blur(rng.normal(0, 1, (N, N)), 18)[..., None]
-    grain = blur(rng.normal(0, 1, (N, N)), 0.7)[..., None]
-    col = base * (0.5 + 0.68 * diff[..., None]) * (1 + 0.5 * patina) + grain * 6
-    return col + spec[..., None] * np.array([255, 244, 205]) * 0.6
-
-
-out = np.zeros((N, N, 3), np.float32)
-
-# --- field: violet silk with a woven pattern of roundels ----------------------------------------------------------
-glow = np.exp(-(((xx - 700) / 620) ** 2 + ((yy - 560) / 680) ** 2))
-silk = np.array([58, 22, 104]) * (0.62 + 0.75 * glow[..., None])
-S = 236                                                           # spacing of the roundels
-u = (xx - 768 + S / 2) % S - S / 2
-v = (yy - 720 + S / 2) % S - S / 2
-rad = np.sqrt(u**2 + v**2)
-ring = np.exp(-(((rad - 92) / 5.5) ** 2)) + 0.7 * np.exp(-(((rad - 74) / 2.5) ** 2))
-dots = np.exp(-(((rad - 83) / 4) ** 2)) * (np.cos(np.arctan2(v, u) * 16) > 0.55)
-u2, v2 = (xx - 768) % S - S / 2, (yy - 720) % S - S / 2          # small quatrefoils between the roundels
-quat = np.exp(-((np.sqrt(u2**2 + v2**2) - 20) / 5) ** 2)
-motif = np.clip(ring + dots * 0.8 + quat * 0.8, 0, 1)
-twill = 0.5 + 0.5 * np.sin((xx + yy) * 1.25)                      # the diagonal of the weave
-thread = blur(rng.normal(0, 1, (N, N)), 0.6)
-silk = silk * (1 + 0.10 * (twill[..., None] - 0.5) + 0.07 * thread[..., None])
-silk = silk + motif[..., None] * np.array([150, 112, 70]) * 0.5 * (0.6 + 0.4 * twill[..., None])   # gold-thread motif
-sunk = 0.45 + 0.55 * np.clip(blur(inner, 26) * 1.15, 0, 1)        # the field sits below the rim
-out = silk * sunk[..., None]
-
-# --- rim: a broad gold band with two engraved lines ---------------------------------------------------------------
-rim = gold(M, 16, 14.0)
-for inset, width in ((14, 3.0), (104, 3.0)):
-    line = np.clip(soften(erode(M, inset)) - soften(erode(M, inset + width)), 0, 1)
-    rim = rim * (1 - 0.5 * line[..., None])
-out = out * (1 - band[..., None]) + rim * band[..., None]
-lip = np.clip(soften(erode(M, 112), 2) - inner, 0, 1)             # the rim's inner lip catches the light
-out = out + lip[..., None] * np.array([70, 55, 25])
-
-
-def contour(mask, step):
-    """Points along a mask's edge, evenly spaced (the shape is star-shaped around its centre)."""
-    edge = (mask > 0.5) & ~((np.roll(mask, 1, 0) > 0.5) & (np.roll(mask, -1, 0) > 0.5) & (np.roll(mask, 1, 1) > 0.5) & (np.roll(mask, -1, 1) > 0.5))
-    ys, xs = np.nonzero(edge)
-    order = np.argsort(np.arctan2(ys - 760, xs - 768))
-    pts = np.column_stack([xs[order], ys[order]]).astype(np.float32)
-    keep, acc = [pts[0]], 0.0
-    for a, b in zip(pts, pts[1:]):
-        acc += float(np.hypot(*(b - a)))
-        if acc >= step:
-            keep.append(b); acc = 0.0
-    return np.array(keep)
-
-
-def sphere(cx, cy, r, colour, shine=0.9, flat=1.0):
-    """A pearl or cabochon: a shaded dome with a highlight and a soft shadow beneath."""
-    x0, x1, y0, y1 = int(cx - r - 8), int(cx + r + 9), int(cy - r - 8), int(cy + r + 12)
-    X, Y = xx[y0:y1, x0:x1] - cx, yy[y0:y1, x0:x1] - cy
-    d = np.sqrt(X**2 + (Y / flat) ** 2) / r
-    a = np.clip((1 - d) * r / 1.5, 0, 1)
-    z = np.sqrt(np.clip(1 - d**2, 0, 1))
-    diff = np.clip(-0.5 * X / r - 0.62 * Y / r / flat + 0.6 * z, 0, 1)
-    hl = np.exp(-(((X + 0.34 * r) / (0.26 * r)) ** 2 + ((Y + 0.38 * r * flat) / (0.2 * r * flat)) ** 2))
-    col = np.array(colour)[None, None] * (0.32 + 0.85 * diff[..., None]) + hl[..., None] * 255 * shine
-    sh = np.exp(-(((X - 2) / (r * 1.05)) ** 2 + ((Y - 5) / (r * 1.05 * flat)) ** 2) * 1.6) * 0.5
-    reg = out[y0:y1, x0:x1]
-    reg[:] = reg * (1 - sh[..., None] * (1 - a[..., None]))
-    reg[:] = reg * (1 - a[..., None]) + col * a[..., None]
-
-
-# --- pearls along the rim, and cabochons in gold settings ---------------------------------------------------------
-mid = erode(M, 59)
-gem_pts = contour(mid, 1)
-GEMS = [(184, 24, 44), (22, 120, 78), (30, 62, 168)]             # garnet, emerald, sapphire
-ang = np.degrees(np.arctan2(gem_pts[:, 1] - 760, gem_pts[:, 0] - 768))
-targets = [-90, -52, -128, -8, -172, 38, 142, 72, 108, 90]        # top centre, the horns, the sides, the point
-gems = [gem_pts[np.argmin(np.abs(((ang - t + 180) % 360) - 180))] for t in targets]
-for cx, cy in contour(mid, 33):
-    if min(np.hypot(cx - g[0], cy - g[1]) for g in gems) > 50:
-        sphere(cx, cy, 12.5, (236, 228, 214), shine=0.75)
-for i, (cx, cy) in enumerate(gems):
-    big = 30 if i in (0, 9) else 25
-    dsk = np.clip((big + 11 - np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)) / 1.5, 0, 1)   # the gold setting
-    setting = gold(dsk, 4, 16.0)
-    out = out * (1 - dsk[..., None]) + setting * dsk[..., None]
-    sphere(cx, cy, big, GEMS[i % 3], shine=0.85)
-
-# --- the Jerusalem lattice cross in raised gold, with a garnet at its centre --------------------------------------
-RECTS = [(240, 64, 272, 448), (64, 240, 448, 272), (208, 64, 304, 96), (208, 416, 304, 448), (64, 208, 96, 304),
-         (416, 208, 448, 304), (160, 112, 192, 400), (320, 112, 352, 400), (112, 160, 400, 192), (112, 320, 400, 352)]
-size, cx0, cy0 = 590, 768, 760
-sc = size / 384
-cimg = Image.new("L", (N, N), 0)
-dr = ImageDraw.Draw(cimg)
+# 3. The Jerusalem lattice cross (the drawing Valer supplied, on a 512 grid with bars 32 wide).
+RECTS = [
+    (240, 64, 272, 448), (64, 240, 448, 272),          # central cross
+    (208, 64, 304, 96), (208, 416, 304, 448),          # T ends, top and bottom
+    (64, 208, 96, 304), (416, 208, 448, 304),          # T ends, left and right
+    (160, 112, 192, 400), (320, 112, 352, 400),        # inner verticals
+    (112, 160, 400, 192), (112, 320, 400, 352),        # inner horizontals
+]
+size, cx, cy = 640, 768, 735                            # drawn size and centre on the 1536 image
+scale = size / 384
+cm = Image.new("L", (W, H), 0)
+d = ImageDraw.Draw(cm)
 for x0, y0, x1, y1 in RECTS:
-    dr.rounded_rectangle([cx0 + (x0 - 256) * sc, cy0 + (y0 - 256) * sc, cx0 + (x1 - 256) * sc, cy0 + (y1 - 256) * sc], radius=5, fill=255)
-cross = np.asarray(cimg.filter(ImageFilter.GaussianBlur(1))).astype(np.float32) / 255
-shadow = np.roll(np.roll(blur(cross, 8), 10, 0), 6, 1)
-out = out * (1 - 0.6 * shadow[..., None] * (1 - cross[..., None]))
-cgold = gold(cross, 7, 12.0)
-groove = np.clip(blur(cross, 5) - 0.86, 0, 1) * 6                 # a fine engraved line down each bar
-cgold = cgold * (1 - 0.18 * np.clip(groove, 0, 1)[..., None])
-out = out * (1 - cross[..., None]) + cgold * cross[..., None]
-dsk = np.clip((34 - np.sqrt((xx - cx0) ** 2 + (yy - cy0) ** 2)) / 1.5, 0, 1)
-out = out * (1 - dsk[..., None]) + gold(dsk, 4, 16.0) * dsk[..., None]
-sphere(cx0, cy0, 24, GEMS[0], shine=0.85)
+    d.rectangle([cx + (x0 - 256) * scale, cy + (y0 - 256) * scale,
+                 cx + (x1 - 256) * scale - 1, cy + (y1 - 256) * scale - 1], fill=255)
+cross = np.asarray(cm.filter(ImageFilter.GaussianBlur(0.8))).astype(np.float32) / 255
 
-# --- a thin dark edge, then save ----------------------------------------------------------------------------------
-edge = np.clip(M - soften(erode(M, 3)), 0, 1)
-out = out * (1 - 0.45 * edge[..., None])
-rgba = np.dstack([np.clip(out, 0, 255), M * 255]).astype(np.uint8)
-target = sys.argv[1] if len(sys.argv) > 1 else "src/assets/shield.png"
-Image.fromarray(rgba, "RGBA").resize((1024, 1024), Image.LANCZOS).save(target, optimize=True)
-print("saved", target)
+# 4. Gold: a raised surface lit from the upper left, with a soft highlight, fine grain and an engraved edge.
+height = blur(cross, 7)
+gy, gx = np.gradient(height)
+nx, ny, nz = -gx * 9, -gy * 9, np.ones_like(gx)
+n = np.sqrt(nx**2 + ny**2 + nz**2)
+light = np.array([-0.55, -0.6, 0.58]); light /= np.linalg.norm(light)
+diffuse = np.clip((nx * light[0] + ny * light[1] + nz * light[2]) / n, 0, 1)
+half = light + np.array([0, 0, 1.0]); half /= np.linalg.norm(half)
+spec = np.clip((nx * half[0] + ny * half[1] + nz * half[2]) / n, 0, 1) ** 40
+yy, xx = np.mgrid[0:H, 0:W]
+t = np.clip(((xx - (cx - size / 2)) + (yy - (cy - size / 2))) / (2 * size), 0, 1)[..., None]
+base = (1 - t) * np.array([236, 205, 128]) + t * np.array([150, 108, 44])
+rng = np.random.default_rng(1536)
+grain = blur(rng.normal(0, 1, (H, W)).astype(np.float32), 0.7)[..., None] * 7
+gold = base * (0.55 + 0.6 * diffuse[..., None]) + spec[..., None] * np.array([255, 240, 200]) * 0.55 + grain
+edge = np.clip(blur(cross, 1.2) - blur(cross, 0.4), 0, 1) + np.clip(cross - blur(cross, 1.5), 0, 1) * 0.6
+gold = gold * (1 - edge[..., None] * 0.55)
+
+# 5. A soft shadow of the cross on the velvet, then the gold on top.
+shadow = np.roll(np.roll(blur(cross, 6), 7, axis=0), 4, axis=1)
+out = out * (1 - shadow[..., None] * 0.55)
+out = out * (1 - cross[..., None]) + gold * cross[..., None]
+
+res = np.dstack([np.clip(out, 0, 255), alpha]).astype(np.uint8)
+Image.fromarray(res, "RGBA").resize((1024, 1024), Image.LANCZOS).save("src/assets/shield.png", optimize=True)
+if len(sys.argv) > 2:
+    Image.fromarray((mask * 255).astype(np.uint8)).save(sys.argv[2])
+print("dragon pixels replaced:", int(mask.sum()))
