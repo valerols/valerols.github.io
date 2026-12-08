@@ -3,11 +3,7 @@ import '../styles/global.css';
 import { site, sections } from '../data/site';
 import Mark from '../components/Mark.astro';
 import Starfield from '../components/Starfield.astro';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 
-// The portrait in the top bar: the first of these files found in public/, otherwise the initials.
-const portrait = ['portrait.jpg', 'portrait.jpeg', 'portrait.png', 'portrait.webp'].find((f) => existsSync(join(process.cwd(), 'public', f)));
 
 interface Props { title?: string; description?: string; }
 const { title, description = `${site.name}, ${site.role}, ${site.affiliation}.` } = Astro.props;
@@ -36,7 +32,7 @@ const nav = [{ id: 'top', label: 'Home' }, ...sections];
     <Starfield />
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${site.name}, home`}><span class="avatar" aria-hidden="true">{portrait ? <img src={`/${portrait}`} alt="" width="76" height="76" /> : site.initials}</span><span class="full">{site.name}</span><Mark /></a>
+        <a class="brand" href="/" aria-label={`${site.name}, home`}><span class="full">{site.name}</span><Mark /></a>
         <nav aria-label="Main">
           <div class="nav-links">
             {nav.map((n) => <a href={`/#${n.id}`} data-section={n.id}>{n.label}</a>)}

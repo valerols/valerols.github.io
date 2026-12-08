@@ -6,6 +6,10 @@ import ContactForm from '../components/ContactForm.astro';
 import Icon from '../components/Icon.astro';
 import { site, interests, path, sectionLabel } from '../data/site';
 import { papers } from '../data/papers';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+// The portrait: the first of these files found in public/, otherwise the initials.
+const portrait = ['portrait.jpg', 'portrait.jpeg', 'portrait.png', 'portrait.webp'].find((f) => existsSync(join(process.cwd(), 'public', f)));
 // All papers live in one section; sub-headings appear only when more than one kind is present.
 const groups = [
   { key: 'published', title: 'Publications' },
@@ -16,6 +20,13 @@ const groups = [
   <div slot="band" class="hero-band grid-bg">
     <section class="hero wrap">
       <div>
+        <div class="profile">
+          <span class="avatar" aria-hidden="true">{portrait ? <img src={`/${portrait}`} alt="" width="132" height="132" /> : site.initials}</span>
+          <div>
+            <div class="profile-role">{site.role}</div>
+            <div class="profile-aff">{site.affiliation}</div>
+          </div>
+        </div>
         <h1 class="welcome">Welcome,</h1>
         <p class="intro">{site.intro}</p>
       </div>
@@ -70,10 +81,7 @@ const groups = [
       </div>
       <address class="address-card">
         <Icon name="pin" />
-        <div class="label">current affiliation</div>
-        <div>{site.role}</div>
-        <div>{site.affiliation}</div>
-        <div class="label label-gap">postal address</div>
+        <div class="label">postal address</div>
         {site.address.map((l) => <div>{l}</div>)}
       </address>
     </div>

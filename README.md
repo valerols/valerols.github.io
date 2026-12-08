@@ -31,7 +31,7 @@ removed, the velvet rebuilt and a gold Jerusalem lattice cross set in its place.
 ## Portrait
 
 Put a square photo named `portrait.jpg` (or `.jpeg`, `.png`, `.webp`) in `public/`. It appears, cropped to a circle,
-at the start of the top bar. Without one, the initials from `src/data/site.ts` are shown. About 300 by 300 pixels is
+at the top of the page, beside your position and affiliation. Without one, the initials from `src/data/site.ts` are shown. About 300 by 300 pixels is
 plenty.
 
 ## Contact form
