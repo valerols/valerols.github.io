@@ -16,6 +16,8 @@ pull before any change, and never overwrite his edits.
 - **Both themes.** Every change must look right in the dark theme (default) and the light theme.
 - **Desktop and phone.** Every change must work at phone width (no sideways scrolling, nothing hidden off-screen).
 - **Motion** stays subtle and is switched off for `prefers-reduced-motion`.
+- **One emblem.** `src/assets/shield.png` is the only source of the shield: the top bar uses it and each build
+  makes the tab and home-screen icons from it. Never add a second copy or a hand-made icon.
 - **One source for repeated things.** Section names and order live in `sections` in `src/data/site.ts` (they feed
   both the headings and the top bar); personal details, interests and the timeline live in `src/data/site.ts`;
   papers in `src/data/papers.ts`. Never type the same text in two places.

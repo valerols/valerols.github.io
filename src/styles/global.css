@@ -49,13 +49,8 @@ h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.02em; }
   background: var(--glass); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
   font-family: var(--display); font-size: 18px; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; }
 .brand .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.brand .mark { width: 40px; height: 40px; flex: none; display: block; perspective: 300px; }
-.brand .mark svg { width: 100%; height: 100%; display: block; overflow: visible;
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)); transition: transform 0.25s ease-out; }
-.mark .shield-sheen { transform: skewX(-18deg) translateX(0); }
-.mark.sweep .shield-sheen { animation: shield-sweep 1.4s ease-in-out; }
-@keyframes shield-sweep { from { transform: skewX(-18deg) translateX(0); } to { transform: skewX(-18deg) translateX(900px); } }
-@media (prefers-reduced-motion: reduce) { .brand .mark svg { transform: none; transition: none; } .mark.sweep .shield-sheen { animation: none; } }
+.brand .mark { width: 40px; height: 40px; flex: none; display: block; }
+.brand .mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
 @media (max-width: 520px) { .brand .full { display: none; } }
 nav { display: flex; flex: 1; align-items: center; justify-content: flex-start; gap: 2px; font-family: var(--mono); font-size: 13px; }
 nav a { color: var(--muted); padding: 6px 10px; border-radius: 8px; }

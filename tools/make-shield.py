@@ -1,197 +1,154 @@
-"""Generate src/assets/shield.svg, the site's emblem: a Byzantine-violet velvet shield with a chased-gold rim, a ring
-of pearls, a jewelled crown, laurels and a gold Jerusalem cross.
+"""Make the site's emblem, src/assets/shield.png, from the original dragon shield: the dragon is removed, the
+purple velvet is rebuilt beneath it, and a gold Jerusalem lattice cross is set in its place.
 
-The same file is the browser-tab icon (rendered to public/favicon-32.png and public/apple-touch-icon.png) and the
-shield beside the name in the top bar (inlined by src/components/Mark.astro, which adds the moving light).
-Run from the repository root:  python3 tools/make-shield.py
+src/assets/shield.png is the single source for every shield on the site: the top bar shows it directly, and each
+build (npm run build) makes the browser-tab and home-screen icons from it (tools/render-icons.mjs). To change the
+emblem, replace or regenerate that one file.
+
+Input: the original image (dragon.png, 1536 x 1536, kept outside the repository).
+Run from the repository root:  python3 tools/make-shield.py path/to/dragon.png [path/to/mask-preview.png]
 """
 
-import math
+import sys
+import numpy as np
+from PIL import Image, ImageFilter, ImageDraw
 
-# The middle line of the border, where the pearls sit (cubic Bezier segments, viewBox 0 0 512 512).
-PEARL_PATH = [
-    ((256, 80), (308, 80), (364, 77), (414, 73)),
-    ((414, 73), (416, 200), (414, 294), (388, 358)),
-    ((388, 358), (362, 424), (310, 456), (256, 478)),
-    ((256, 478), (202, 456), (150, 424), (124, 358)),
-    ((124, 358), (98, 294), (96, 200), (98, 73)),
-    ((98, 73), (148, 77), (204, 80), (256, 80)),
+src = Image.open(sys.argv[1]).convert("RGBA")
+W, H = src.size
+rgba = np.asarray(src).astype(np.float32)
+rgb, alpha = rgba[..., :3], rgba[..., 3]
+
+
+def _box(a, k, axis):
+    """Mean over a window of k pixels along one axis (edges clamped), via cumulative sums."""
+    pad = [(0, 0)] * a.ndim
+    pad[axis] = (k // 2 + 1, k // 2)
+    c = np.cumsum(np.pad(a, pad, mode="edge"), axis=axis)
+    hi = np.take(c, range(k, c.shape[axis]), axis=axis)
+    lo = np.take(c, range(0, c.shape[axis] - k), axis=axis)
+    return (hi - lo) / k
+
+
+def blur(a, r):
+    """Approximate Gaussian blur of radius r (three box passes per axis); works on 2-D or RGB float arrays."""
+    a = a.astype(np.float32)
+    k = max(1, int(round(r * 1.15)) * 2 + 1)
+    for axis in (0, 1):
+        for _ in range(3):
+            a = _box(a, k, axis)
+    return a
+
+
+# 1. The field: everything inside the inner gold line. The line is found row by row as the inner edge of the gold
+#    border band on each side (the band holds the laurels and the braid); the crown and all borders lie outside.
+R, G, B = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+gold = (R > 120) & (G > 90) & (R - B > 40)
+MARGIN = 10
+
+
+def band_edge(xs, from_left):
+    """Inner edge of the border band: walk in from the edge while the gold pixels stay close together."""
+    xs = xs if from_left else xs[::-1]
+    edge = xs[0]
+    for x in xs[1:]:
+        if abs(x - edge) > 40:
+            break
+        edge = x
+    return edge
+
+
+left = np.full(H, -1.0); right = np.full(H, -1.0)
+for y in range(H):
+    xs = np.where(gold[y])[0]
+    if len(xs) >= 2 and xs[0] < 700 and xs[-1] > 836:
+        left[y], right[y] = band_edge(xs, True), band_edge(xs, False)
+rows = np.where(left >= 0)[0]
+TOP = 0
+for y in rows:                     # the top inner line: the last gold row of the top border, below the crown
+    if y > 240 and gold[y, 400:1130].mean() > 0.6:
+        TOP = y
+inside_rows = rows[rows > TOP + 2]
+# smooth the edges (a running median over 15 rows) so that stray gold does not dent the outline
+def runmed(v, k=15):
+    return np.array([np.median(v[max(0, i - k // 2): i + k // 2 + 1]) for i in range(len(v))])
+L = runmed(left[inside_rows]); Rr = runmed(right[inside_rows])
+mask = np.zeros((H, W), bool)
+xx_row = np.arange(W)
+for y, l, r in zip(inside_rows, L, Rr):
+    if r - l > 2 * MARGIN + 4:
+        mask[y] = (xx_row > l + MARGIN) & (xx_row < r - MARGIN)
+mask[: TOP + MARGIN] = False
+soft = np.clip(blur(mask.astype(np.float32), 2.5) * 1.3, 0, 1)
+
+# 2. New velvet for the whole field: the colour of the field's own edge, carried inwards smoothly, with a fine felt
+#    grain matched to a clean patch of the original.
+known = (~mask) & (alpha > 200) & ~gold & (rgb.max(axis=2) - rgb.min(axis=2) > 28)
+near = blur(mask.astype(np.float32), 25) > 0.01
+w = (known & near).astype(np.float32)
+fill = np.zeros_like(rgb)
+for r in (8, 20, 45, 90, 180, 300):
+    num = blur(rgb * w[..., None], r)
+    den = blur(w, r)[..., None]
+    est = num / np.maximum(den, 1e-6)
+    take = (fill.sum(axis=2) == 0) & (den[..., 0] > 0.02)
+    fill[take] = est[take]
+fill[fill.sum(axis=2) == 0] = rgb[known & near].mean(axis=0)
+fill = blur(fill, 40) * 0.5 + blur(fill, 8) * 0.5
+patch = rgb[TOP + 20: TOP + 70, 380:640]                       # clean velvet just under the top line
+hp = patch - blur(patch, 2)
+rng0 = np.random.default_rng(7)
+grain = blur(rng0.normal(0, 1, (H, W)).astype(np.float32), 0.5)   # one grain for all channels: no colour speckle
+lum_sd = (hp @ np.array([0.2126, 0.7152, 0.0722])).std()
+mottle = blur(rng0.normal(0, 1, (H, W)).astype(np.float32), 9)      # soft, larger-scale shading of the nap
+mottle = mottle / mottle.std()
+felt_l = grain / grain.std() * lum_sd * 0.45 + mottle * lum_sd * 0.55
+fill = fill * (patch.mean(axis=(0, 1)) / np.maximum(fill[mask].mean(axis=0), 1))   # match the clean velvet's tone
+felt = felt_l[..., None] * (fill / np.maximum(fill.mean(axis=2, keepdims=True), 1))
+velvet = fill + felt
+out = rgb * (1 - soft[..., None]) + velvet * soft[..., None]
+
+# 3. The Jerusalem lattice cross (the drawing Valer supplied, on a 512 grid with bars 32 wide).
+RECTS = [
+    (240, 64, 272, 448), (64, 240, 448, 272),          # central cross
+    (208, 64, 304, 96), (208, 416, 304, 448),          # T ends, top and bottom
+    (64, 208, 96, 304), (416, 208, 448, 304),          # T ends, left and right
+    (160, 112, 192, 400), (320, 112, 352, 400),        # inner verticals
+    (112, 160, 400, 192), (112, 320, 400, 352),        # inner horizontals
 ]
+size, cx, cy = 640, 768, 735                            # drawn size and centre on the 1536 image
+scale = size / 384
+cm = Image.new("L", (W, H), 0)
+d = ImageDraw.Draw(cm)
+for x0, y0, x1, y1 in RECTS:
+    d.rectangle([cx + (x0 - 256) * scale, cy + (y0 - 256) * scale,
+                 cx + (x1 - 256) * scale - 1, cy + (y1 - 256) * scale - 1], fill=255)
+cross = np.asarray(cm.filter(ImageFilter.GaussianBlur(0.8))).astype(np.float32) / 255
 
+# 4. Gold: a raised surface lit from the upper left, with a soft highlight, fine grain and an engraved edge.
+height = blur(cross, 7)
+gy, gx = np.gradient(height)
+nx, ny, nz = -gx * 9, -gy * 9, np.ones_like(gx)
+n = np.sqrt(nx**2 + ny**2 + nz**2)
+light = np.array([-0.55, -0.6, 0.58]); light /= np.linalg.norm(light)
+diffuse = np.clip((nx * light[0] + ny * light[1] + nz * light[2]) / n, 0, 1)
+half = light + np.array([0, 0, 1.0]); half /= np.linalg.norm(half)
+spec = np.clip((nx * half[0] + ny * half[1] + nz * half[2]) / n, 0, 1) ** 40
+yy, xx = np.mgrid[0:H, 0:W]
+t = np.clip(((xx - (cx - size / 2)) + (yy - (cy - size / 2))) / (2 * size), 0, 1)[..., None]
+base = (1 - t) * np.array([236, 205, 128]) + t * np.array([150, 108, 44])
+rng = np.random.default_rng(1536)
+grain = blur(rng.normal(0, 1, (H, W)).astype(np.float32), 0.7)[..., None] * 7
+gold = base * (0.55 + 0.6 * diffuse[..., None]) + spec[..., None] * np.array([255, 240, 200]) * 0.55 + grain
+edge = np.clip(blur(cross, 1.2) - blur(cross, 0.4), 0, 1) + np.clip(cross - blur(cross, 1.5), 0, 1) * 0.6
+gold = gold * (1 - edge[..., None] * 0.55)
 
-def bezier(seg, t):
-    (x0, y0), (x1, y1), (x2, y2), (x3, y3) = seg
-    u = 1 - t
-    return (u**3 * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t**3 * x3,
-            u**3 * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t**3 * y3)
+# 5. A soft shadow of the cross on the velvet, then the gold on top.
+shadow = np.roll(np.roll(blur(cross, 6), 7, axis=0), 4, axis=1)
+out = out * (1 - shadow[..., None] * 0.55)
+out = out * (1 - cross[..., None]) + gold * cross[..., None]
 
-
-def evenly_spaced(path, step):
-    pts = [bezier(seg, i / 400) for seg in path for i in range(400)]
-    out, acc = [pts[0]], 0.0
-    for a, b in zip(pts, pts[1:]):
-        acc += math.dist(a, b)
-        if acc >= step:
-            out.append(b)
-            acc = 0.0
-    return out
-
-
-pearls = "\n".join(
-    f'    <use href="#sh-pearl" x="{x:.1f}" y="{y:.1f}"/>'
-    for x, y in evenly_spaced(PEARL_PATH, 13.5)
-    if not (226 < x < 286 and y < 90)  # leave room for the crown
-)
-
-SHIELD = "M256 66 C312 66 372 63 428 58 C430 200 428 300 400 368 C372 438 316 474 256 496 C196 474 140 438 112 368 C84 300 82 200 84 58 C140 63 200 66 256 66Z"
-FIELD = "M256 92 C306 92 360 90 404 86 C404 200 402 290 380 350 C356 410 306 442 256 462 C206 442 156 410 132 350 C110 290 108 200 108 86 C152 90 206 92 256 92Z"
-
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="shield-svg">
-  <title>Coat of arms: a Jerusalem cross on Byzantine violet</title>
-  <!-- Generated by tools/make-shield.py: edit that script, not this file. -->
-  <defs>
-    <radialGradient id="sh-field" cx="50%" cy="36%" r="72%">
-      <stop offset="0" stop-color="#6e36a8"/>
-      <stop offset=".55" stop-color="#4a1f78"/>
-      <stop offset="1" stop-color="#26103f"/>
-    </radialGradient>
-    <linearGradient id="sh-gold" x1="0" y1="0" x2=".7" y2="1">
-      <stop offset="0" stop-color="#f6e2a2"/>
-      <stop offset=".3" stop-color="#d8ae58"/>
-      <stop offset=".62" stop-color="#a87a30"/>
-      <stop offset=".8" stop-color="#d1a552"/>
-      <stop offset="1" stop-color="#7a531b"/>
-    </linearGradient>
-    <radialGradient id="sh-pearl-g" cx="35%" cy="30%" r="70%">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset=".35" stop-color="#f1ebe0"/>
-      <stop offset=".8" stop-color="#bdb2a3"/>
-      <stop offset="1" stop-color="#7d7264"/>
-    </radialGradient>
-    <radialGradient id="sh-garnet" cx="35%" cy="30%" r="70%">
-      <stop offset="0" stop-color="#ffb3b3"/><stop offset=".3" stop-color="#c0162c"/><stop offset="1" stop-color="#4a0510"/>
-    </radialGradient>
-    <radialGradient id="sh-sapphire" cx="35%" cy="30%" r="70%">
-      <stop offset="0" stop-color="#bcd2ff"/><stop offset=".3" stop-color="#1f45b0"/><stop offset="1" stop-color="#0a1640"/>
-    </radialGradient>
-    <linearGradient id="sh-sheen" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#fff" stop-opacity=".55"/>
-      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-
-    <!-- Velvet: a fine woven bump map lit from the upper left. -->
-    <filter id="sh-velvet" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="1.1 .9" numOctaves="2" seed="11" result="weave"/>
-      <feDiffuseLighting in="weave" surfaceScale="1.4" diffuseConstant="1" lighting-color="#fff" result="light">
-        <feDistantLight azimuth="225" elevation="55"/>
-      </feDiffuseLighting>
-      <feComposite in="light" in2="SourceGraphic" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="lit"/>
-      <feComposite in="lit" in2="SourceGraphic" operator="in"/>
-    </filter>
-
-    <!-- Chased gold: the shape's own edges are bevelled, then lit with a point light (moved by the page on hover). -->
-    <filter id="sh-metal" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="bump"/>
-      <feSpecularLighting in="bump" surfaceScale="4" specularConstant="1.1" specularExponent="22" lighting-color="#fff6dc" result="spec">
-        <fePointLight class="sh-light" x="150" y="60" z="220"/>
-      </feSpecularLighting>
-      <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
-      <feDiffuseLighting in="bump" surfaceScale="3" diffuseConstant="1.05" lighting-color="#fff" result="diff">
-        <feDistantLight azimuth="225" elevation="50"/>
-      </feDiffuseLighting>
-      <feComposite in="SourceGraphic" in2="diff" operator="arithmetic" k1="1" k2="0" k3="0" k4="0" result="shaded"/>
-      <feComposite in="shaded" in2="specIn" operator="arithmetic" k1="0" k2="1" k3=".9" k4="0" result="gilt"/>
-      <feComposite in="gilt" in2="SourceAlpha" operator="in" result="metal"/>
-      <feDropShadow in="metal" dx="0" dy="2.2" stdDeviation="1.8" flood-color="#0b0414" flood-opacity=".75"/>
-    </filter>
-
-    <!-- Inner shadow along the rim, so the field sits below the gold. -->
-    <filter id="sh-inset" x="-5%" y="-5%" width="110%" height="110%">
-      <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
-      <feComposite in="SourceAlpha" in2="b" operator="out" result="ring"/>
-      <feFlood flood-color="#0d0518" flood-opacity=".85"/>
-      <feComposite in2="ring" operator="in" result="shadow"/>
-      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="shadow"/></feMerge>
-    </filter>
-
-    <clipPath id="sh-clip"><path d="{SHIELD}"/></clipPath>
-    <g id="sh-pearl"><circle r="4.1" fill="url(#sh-pearl-g)" stroke="#4d4336" stroke-width=".5"/></g>
-    <g id="sh-leaf"><path d="M0 0 C-8-8-8-17 0-22 C8-17 8-8 0 0Z"/></g>
-    <g id="sh-crosslet"><path d="M-5-17h10v12h12v10H5v12H-5V5h-12V-5h12z"/></g>
-  </defs>
-
-  <g class="shield-body">
-    <!-- the shield's shadow on the page -->
-    <path d="{SHIELD}" fill="#000" opacity=".35" transform="translate(0 6)" style="filter:blur(6px)"/>
-    <!-- velvet field with an inner shadow -->
-    <g filter="url(#sh-inset)"><path d="{SHIELD}" fill="url(#sh-field)" filter="url(#sh-velvet)"/></g>
-
-    <!-- everything gold shares one metal filter -->
-    <g fill="url(#sh-gold)" filter="url(#sh-metal)">
-      <!-- rim: a broad band between the outline and the border -->
-      <path fill-rule="evenodd" d="{SHIELD} M256 86 C307 86 362 83 410 79 C411 200 409 291 383 354 C358 418 308 450 256 470 C204 450 154 418 129 354 C103 291 101 200 102 79 C150 83 205 86 256 86Z"/>
-      <!-- inner fillet -->
-      <path fill-rule="evenodd" d="{FIELD} M256 96 C305 96 357 94 400 90 C400 200 398 288 376 347 C353 405 305 436 256 456 C207 436 159 405 136 347 C114 288 112 200 112 90 C155 94 207 96 256 96Z"/>
-      <!-- crown -->
-      <g transform="translate(256 70)">
-        <path d="M-26 10 L-29-9 L-15 1 L0-15 L15 1 L29-9 L26 10Z"/>
-        <rect x="-27" y="8" width="54" height="7" rx="2"/>
-      </g>
-      <!-- laurels -->
-      <g transform="translate(126 128)">
-        <path d="M2-4 C6 60 12 120 26 186" fill="none" stroke="url(#sh-gold)" stroke-width="2"/>
-        <use href="#sh-leaf" transform="rotate(-30)"/><use href="#sh-leaf" transform="translate(2 22) rotate(30)"/>
-        <use href="#sh-leaf" transform="translate(2 44) rotate(-30)"/><use href="#sh-leaf" transform="translate(4 66) rotate(30)"/>
-        <use href="#sh-leaf" transform="translate(6 88) rotate(-30)"/><use href="#sh-leaf" transform="translate(9 110) rotate(30)"/>
-        <use href="#sh-leaf" transform="translate(12 132) rotate(-30)"/><use href="#sh-leaf" transform="translate(16 154) rotate(30)"/>
-        <use href="#sh-leaf" transform="translate(21 176) rotate(-30)"/>
-      </g>
-      <g transform="translate(386 128) scale(-1 1)">
-        <path d="M2-4 C6 60 12 120 26 186" fill="none" stroke="url(#sh-gold)" stroke-width="2"/>
-        <use href="#sh-leaf" transform="rotate(-30)"/><use href="#sh-leaf" transform="translate(2 22) rotate(30)"/>
-        <use href="#sh-leaf" transform="translate(2 44) rotate(-30)"/><use href="#sh-leaf" transform="translate(4 66) rotate(30)"/>
-        <use href="#sh-leaf" transform="translate(6 88) rotate(-30)"/><use href="#sh-leaf" transform="translate(9 110) rotate(30)"/>
-        <use href="#sh-leaf" transform="translate(12 132) rotate(-30)"/><use href="#sh-leaf" transform="translate(16 154) rotate(30)"/>
-        <use href="#sh-leaf" transform="translate(21 176) rotate(-30)"/>
-      </g>
-      <!-- Jerusalem cross: a cross potent with a crosslet in each quarter -->
-      <g transform="translate(0 18)">
-        <path d="M241 140 h30 v74 h74 v30 h-74 v74 h-30 v-74 h-74 v-30 h74z"/>
-        <path d="M221 128 h70 v18 h-70z M221 312 h70 v18 h-70z M155 194 h18 v70 h-18z M339 194 h18 v70 h-18z"/>
-        <use href="#sh-crosslet" transform="translate(196 180)"/>
-        <use href="#sh-crosslet" transform="translate(316 180)"/>
-        <use href="#sh-crosslet" transform="translate(196 290)"/>
-        <use href="#sh-crosslet" transform="translate(316 290)"/>
-      </g>
-    </g>
-
-    <!-- engraved line along the cross arms -->
-    <g transform="translate(0 18)" fill="none" stroke="#5e3f12" stroke-width="1" opacity=".55">
-      <path d="M256 146 V312 M180 229 H332"/>
-    </g>
-
-    <!-- pearls in the border, and the crown's cabochons -->
-    <g class="pearls">
-{pearls}
-    </g>
-    <g transform="translate(256 70)">
-      <ellipse cx="0" cy="-1" rx="5.5" ry="6.5" fill="url(#sh-garnet)" stroke="#5e3f12" stroke-width="1"/>
-      <circle cx="-15" cy="4" r="3.6" fill="url(#sh-sapphire)" stroke="#5e3f12" stroke-width=".8"/>
-      <circle cx="15" cy="4" r="3.6" fill="url(#sh-sapphire)" stroke="#5e3f12" stroke-width=".8"/>
-      <circle cx="-29" cy="-11" r="3.2" fill="url(#sh-pearl-g)"/><circle cx="0" cy="-18" r="3.4" fill="url(#sh-pearl-g)"/><circle cx="29" cy="-11" r="3.2" fill="url(#sh-pearl-g)"/>
-    </g>
-    <!-- garnet at the cross's centre -->
-    <circle cx="256" cy="247" r="7" fill="url(#sh-garnet)" stroke="#5e3f12" stroke-width="1.2"/>
-  </g>
-
-  <!-- a sheen that sweeps across the shield (animated by the page; static icons leave it off-screen) -->
-  <g clip-path="url(#sh-clip)" style="mix-blend-mode:screen">
-    <rect class="shield-sheen" x="-260" y="0" width="160" height="512" fill="url(#sh-sheen)" transform="skewX(-18)"/>
-  </g>
-</svg>
-'''
-
-with open("src/assets/shield.svg", "w") as f:
-    f.write(svg)
-print("pearls:", svg.count('href="#sh-pearl"'))
+res = np.dstack([np.clip(out, 0, 255), alpha]).astype(np.uint8)
+Image.fromarray(res, "RGBA").resize((1024, 1024), Image.LANCZOS).save("src/assets/shield.png", optimize=True)
+if len(sys.argv) > 2:
+    Image.fromarray((mask * 255).astype(np.uint8)).save(sys.argv[2])
+print("dragon pixels replaced:", int(mask.sum()))
