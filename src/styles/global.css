@@ -13,8 +13,8 @@
   --accent-ink: #ffffff;
   --accent-soft: rgba(91, 42, 140, 0.08);
   --mark: #d97706;
-  --schematic: #2a0f4a; /* the schematic's own, darker violet: outline and fill */
-  --core: rgba(63, 26, 102, 0.55);
+  --schematic: #4338ca; /* the schematic keeps its original indigo */
+  --core: rgba(67, 56, 202, 0.12);
   --shadow: 0 1px 2px rgba(20, 20, 30, 0.04), 0 8px 24px -16px rgba(20, 20, 30, 0.18);
   --ok: #15803d;
   --bad: #c2410c;
@@ -26,7 +26,7 @@
 
 :root[data-theme='dark'] {
   --bg: #0b0d12; --surface: #12151c; --ink: #e8e9ee; --muted: #9298a8; --line: #232835;
-  --accent: #b79cf0; --accent-ink: #0b0d12; --accent-soft: rgba(183, 156, 240, 0.1); --mark: #f59e0b; --schematic: #8a68d4; --core: rgba(63, 26, 102, 0.85);
+  --accent: #b79cf0; --accent-ink: #0b0d12; --accent-soft: rgba(183, 156, 240, 0.1); --mark: #f59e0b; --schematic: #8b93ff; --core: rgba(139, 147, 255, 0.16);
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -16px rgba(0, 0, 0, 0.7); --ok: #4ade80; --bad: #fb923c; color-scheme: dark;
 }
 
