@@ -77,9 +77,8 @@ main.wrap { padding-bottom: 96px; }
 .hero .welcome { max-width: 46ch; margin: 0; font: inherit; font-size: 17.5px; font-weight: 400; letter-spacing: normal; line-height: inherit; text-align: justify; }
 .hero .intro { max-width: 46ch; margin: 18px 0 0; font-size: 17.5px; text-align: justify; }
 .cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-size: 15px; font-weight: 500; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: border-color 0.2s, transform 0.15s; }
+.btn { font: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 10px; font-size: 15px; font-weight: 500; border: 1px solid var(--line); background: var(--surface); color: var(--ink); transition: border-color 0.2s, transform 0.15s; }
 .btn:hover { text-decoration: none; border-color: var(--accent); transform: translateY(-1px); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .btn .arrow { font-family: var(--mono); }
 .panels { display: grid; gap: 16px; }
 
@@ -133,11 +132,8 @@ main.wrap { padding-bottom: 96px; }
 .unfold > .unfold-inner { overflow: hidden; min-height: 0; }
 .paper.open .unfold, .unfold.open { grid-template-rows: 1fr; opacity: 1; visibility: visible; transition: grid-template-rows 0.35s ease, opacity 0.25s ease 0.05s, visibility 0s; }
 @media (prefers-reduced-motion: reduce) { .unfold, .paper.open .unfold, .unfold.open { transition: none; } }
-.chev { display: inline-block; transition: transform 0.25s ease; }
-.paper.open .chev, [aria-expanded='true'] .chev { transform: rotate(180deg); }
 .paper .abstract-label { margin-top: 10px; font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .paper .abstract p { margin: 0; padding-top: 6px; font-size: 15.5px; line-height: 1.65; text-align: justify; }
-.contact-toggle { cursor: pointer; font: inherit; font-size: 15px; }
 .contact-main .unfold-inner > .form-card { margin-top: 14px; }
 .paper .cta { margin-top: 14px; }
 .page-title { padding-top: 64px; }
@@ -204,7 +200,7 @@ html { background: var(--bg); }
 /* Glass: every box is partly see-through and lightly frosted, with a thin highlight edge. */
 :root { --glass: rgba(255, 255, 255, 0.34); --glass-edge: rgba(255, 255, 255, 0.85); --glass-line: rgba(20, 20, 40, 0.10); --cinematic-vignette: rgba(24, 20, 15, 0.10); --cinematic-grain-opacity: 0.025; }
 :root[data-theme='dark'] { --glass: rgba(22, 26, 36, 0.26); --glass-edge: rgba(255, 255, 255, 0.07); --glass-line: rgba(255, 255, 255, 0.09); --cinematic-vignette: rgba(0, 0, 0, 0.30); --cinematic-grain-opacity: 0.035; }
-.tile, .paper, .form-card, .address-card, .btn:not(.primary), .theme-toggle {
+.tile, .paper, .form-card, .address-card, .btn, .theme-toggle {
   background: var(--glass);
   border-color: var(--glass-line);
   backdrop-filter: blur(2px) saturate(130%);

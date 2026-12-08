@@ -17,7 +17,7 @@ const enabled = site.formEndpoint !== '';
     <small>{enabled
       ? 'Your message is delivered to me by e-mail and used only to reply to you. Nothing is stored on this site.'
       : 'The contact form opens soon.'}</small>
-    <button class="btn primary" type="submit" disabled={!enabled}>Send message</button>
+    <button class="btn" type="submit" disabled={!enabled}>Send message</button>
   </div>
   <div class="form-status" id="cf-status" role="status" aria-live="polite"></div>
 </form>
