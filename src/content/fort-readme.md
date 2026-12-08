@@ -20,9 +20,10 @@ Click inside the game once before playing, so it gets the keyboard and the sound
 
 On screen:
 
-- **The aiming ring.** The dot in the middle turns solid white when the cannon is on target and loaded ("READY TO FIRE"). It fades while the cannon is still turning or reloading, and turns reddish when the target is too close, too far, or outside the embrasure where the cannon can't reach.
+- **The aiming ring.** The dot in the middle turns bright white when the cannon is on target and loaded ("READY TO FIRE"). It fades while the cannon is still turning or reloading, and turns reddish when the target is too close, too far, or outside the embrasure where the cannon can't reach.
 - **The small ring** shows where the ball would land right now.
 - **The compass** is a wind rose from a 1748 map. It turns as you look around, so N always points north. The red needle shows where the wind blows, which is where your shot will drift.
+- **The powder gauge**, on the left, shows how much gunpowder you are using, from 70 to 150 m/s. It rises and falls as you press E and Q.
 
 ## Ammo
 
@@ -73,7 +74,7 @@ When the fort is beaten down, its walls do not just disappear. Each piece of wal
 
 ## Credits
 
-Everything below is free to use (CC0 or public domain). Credit isn't required, but here it is anyway.
+Everything below is free to use (CC0, public domain or, for the lettering, an open font license).
 
 3D models (Poly Haven, CC0):
 
@@ -104,4 +105,8 @@ Compass (Wikimedia Commons, public domain):
 
 - The wind rose from Emanuel Bowen's 1748 plate "Mariner's Compass": [image page](https://commons.wikimedia.org/wiki/File:Compass_rose_detail_from_1748_Bowen_Mariner%E2%80%99s_Compass_and_Armillary_Sphere_-_Geographicus_-_CircleofWinds-bowen-1747_%28cropped%29.jpg)
 
-Everything else was made for the game: the landscape and forest, the water, the smoke and fire, and the background sounds of waves, wind, rain and thunder.
+Lettering (SIL Open Font License):
+
+- [IM FELL DW Pica](https://iginomarini.com/fell/), by Igino Marini, after the 17th-century Fell types, with numerals from [Libre Caslon Text](https://github.com/impallari/Libre-Caslon-Text)
+
+Everything else was made for the game: the powder gauge, the landscape and forest, the water, the smoke and fire, and the background sounds of waves, wind, rain and thunder.
