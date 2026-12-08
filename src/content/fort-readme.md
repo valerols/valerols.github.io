@@ -61,7 +61,9 @@ tan θ = (v² − √(v⁴ − g · (g · x² + 2 · y · v²))) / (g · x)
 
 Since real balls do feel drag, this alone already makes them fall short sometimes. On top of that the ships add their own error, larger in fog when they can barely see the fort.
 
-**The sea.** The surface is three sine waves of different length and direction added together, which gives a believable, never quite repeating swell. Stronger wind makes higher waves, and the ships float and rock on the water right under their hull.
+**The sea.** Real sea waves are not plain sine waves. As a wave passes, each bit of water moves around a small circle, so the water bunches up at the crests and spreads out in the troughs. The game uses this model (Gerstner, or trochoidal, waves): for each wave the water rises by A · sin θ and moves back and forth by S · A · cos θ, with θ = k · x − ω · t, where A is the wave height, k sets the wavelength, ω the speed and S how sharp the crests get. Three such waves of different length and direction are added together. Crests come out sharp, troughs wide and flat, and in a storm the waves grow and the crests sharpen. The ships float and rock on exactly the surface you see.
+
+**Light and foam on the water.** Looking toward the sun, thin crests glow green-blue, because sunlight passes through them. Every moving ship leaves foam: a churned trail behind the stern and two arms spreading from the bow in a V. For any ship, whatever its speed, those arms open at about 19.5° to each side, which is known as the Kelvin wake angle. In strong wind, foam breaks on the crests and gets drawn out into long streaks along the wind.
 
 **The weather.** The weather is a single value between calm (0) and storm (1). It drifts slowly and at random, and fog, rain, sunlight, waves and wind all follow it. Fair weather is more likely to turn bad and storms are more likely to clear, so the weather keeps changing back and forth the way it does at sea.
 
