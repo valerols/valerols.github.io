@@ -41,15 +41,15 @@ h1, h2, h3 { font-family: var(--display); margin: 0; letter-spacing: -0.02em; }
 @media (min-width: 720px) { .wrap { padding: 0 32px; } }
 
 /* Header */
-.site-header { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 20; background: var(--glass-bar); backdrop-filter: blur(10px) saturate(140%); -webkit-backdrop-filter: blur(10px) saturate(140%); border-bottom: 1px solid var(--glass-line); box-shadow: inset 0 -1px 0 var(--glass-edge); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: var(--header-h); gap: 12px; }
 .brand { color: var(--ink); font-family: var(--display); font-weight: 600; font-size: 16px; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
 .brand:hover { text-decoration: none; }
-.brand .avatar { width: 48px; height: 48px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+.brand .avatar { width: 64px; height: 64px; flex: none; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
   background: var(--glass); border: 1px solid var(--glass-line); box-shadow: inset 0 1px 0 var(--glass-edge), var(--shadow);
-  font-family: var(--display); font-size: 18px; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; }
+  font-family: var(--display); font-size: 22px; font-weight: 600; color: var(--accent); letter-spacing: 0.02em; }
 .brand .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.brand .mark { width: 40px; height: 40px; flex: none; display: block; }
+.brand .mark { width: 48px; height: 48px; flex: none; display: block; }
 .brand .mark img { width: 100%; height: 100%; display: block; object-fit: contain; }
 @media (max-width: 520px) { .brand .full { display: none; } }
 nav { display: flex; flex: 1; align-items: center; justify-content: flex-start; gap: 2px; font-family: var(--mono); font-size: 13px; }
@@ -58,14 +58,16 @@ nav a:hover { color: var(--ink); text-decoration: none; background: var(--accent
 nav a[aria-current] { color: var(--accent); }
 .nav-links { display: flex; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
 .nav-links::-webkit-scrollbar { display: none; }
-:root { --header-h: 72px; }
+:root { --header-h: 88px; }
 section[id] { scroll-margin-top: calc(var(--header-h) + 16px); }
 /* Phones: the section links get their own row under the name, sliding sideways when they do not fit. */
 @media (max-width: 719px) {
-  :root { --header-h: 108px; }
+  :root { --header-h: 118px; }
   .site-header .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 6px; row-gap: 6px; }
   .site-header nav { display: contents; }
   .site-header .brand { order: 1; }
+  .site-header .brand .avatar { width: 52px; height: 52px; font-size: 19px; }
+  .site-header .brand .mark { width: 42px; height: 42px; }
   .site-header .theme-toggle { order: 2; margin-left: auto; }
   .site-header .nav-links { order: 3; flex: 1 0 100%; margin: 0 -10px; padding: 0 4px; }
 }
@@ -202,8 +204,8 @@ html { background: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .simplex .split-halo { animation: none; opacity: 0.22; } }
 
 /* Glass: every box is partly see-through and lightly frosted, with a thin highlight edge. */
-:root { --glass: rgba(255, 255, 255, 0.34); --glass-edge: rgba(255, 255, 255, 0.85); --glass-line: rgba(20, 20, 40, 0.10); --cinematic-vignette: rgba(24, 20, 15, 0.10); --cinematic-grain-opacity: 0.025; }
-:root[data-theme='dark'] { --glass: rgba(22, 26, 36, 0.26); --glass-edge: rgba(255, 255, 255, 0.07); --glass-line: rgba(255, 255, 255, 0.09); --cinematic-vignette: rgba(0, 0, 0, 0.30); --cinematic-grain-opacity: 0.035; }
+:root { --glass-bar: rgba(247, 247, 244, 0.55); --glass: rgba(255, 255, 255, 0.34); --glass-edge: rgba(255, 255, 255, 0.85); --glass-line: rgba(20, 20, 40, 0.10); --cinematic-vignette: rgba(24, 20, 15, 0.10); --cinematic-grain-opacity: 0.025; }
+:root[data-theme='dark'] { --glass-bar: rgba(11, 13, 18, 0.5); --glass: rgba(22, 26, 36, 0.26); --glass-edge: rgba(255, 255, 255, 0.07); --glass-line: rgba(255, 255, 255, 0.09); --cinematic-vignette: rgba(0, 0, 0, 0.30); --cinematic-grain-opacity: 0.035; }
 .tile, .paper, .form-card, .address-card, .btn, .theme-toggle {
   background: var(--glass);
   border-color: var(--glass-line);
