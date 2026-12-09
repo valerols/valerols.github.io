@@ -68,6 +68,13 @@ const published = papers.filter((p) => p.status === 'published');
     </ol>
   </section>
 
+  <section class="section" id="leisure">
+    <div class="section-head">
+      <h2>{sectionLabel('leisure')}</h2>
+    </div>
+    <FortGame />
+  </section>
+
   <section class="section" id="contact">
     <div class="section-head">
       <h2>{sectionLabel('contact')}</h2>
@@ -85,13 +92,6 @@ const published = papers.filter((p) => p.status === 'published');
         {site.address.map((l) => <div>{l}</div>)}
       </address>
     </div>
-  </section>
-
-  <section class="section" id="leisure">
-    <div class="section-head">
-      <h2>{sectionLabel('leisure')}</h2>
-    </div>
-    <FortGame />
   </section>
 </Base>
 

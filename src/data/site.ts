@@ -33,8 +33,8 @@ export const sections = [
   { id: 'publications', label: 'Publications' },
   { id: 'interests', label: 'Interests' },
   { id: 'path', label: 'Education and Research Experience' },
-  { id: 'contact', label: 'Contact' },
   { id: 'leisure', label: 'Leisure' },
+  { id: 'contact', label: 'Contact' },
 ] as const;
 
 // The game in the Leisure section. The build lives in public/fort/ (see docs/fort-web-notes.md); its page text is
