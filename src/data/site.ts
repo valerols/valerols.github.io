@@ -82,7 +82,7 @@ export const path = [
     detail: ['Scholarship for Advanced Methods and Research', 'Master thesis: ‘Financial distress, labor supply and optimal income taxation’'],
   },
   {
-    when: 'spring 2018', kind: 'exchange', what: 'Erasmus exchange semester',
+    when: 'spring 2018', kind: 'exchange', what: 'Erasmus Exchange Scholarship',
     where: 'Universitat Pompeu Fabra. Barcelona, Spain',
   },
   {
