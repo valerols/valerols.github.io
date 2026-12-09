@@ -2,3 +2,7 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# Notes kept only on the laptop, not published
+README.md
+docs/
