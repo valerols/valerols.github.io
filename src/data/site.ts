@@ -98,5 +98,6 @@ export const path = [
   {
     when: '2011', kind: 'degree', what: 'BSc in Economics and International Business',
     where: 'Faculty of Economics and Business Administration, Babeș-Bolyai University. Cluj-Napoca, Romania',
+    detail: 'Summer school at the University of Warsaw',
   },
 ];
