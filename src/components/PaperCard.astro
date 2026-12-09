@@ -7,7 +7,7 @@ const { paper } = Astro.props;
 const label = { working: 'working paper', published: 'published' }[paper.status];
 const abstractId = `abstract-${paper.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 ---
-<article class={`paper${paper.abstract ? ' has-abstract' : ''}`} {...(paper.abstract ? { tabindex: 0, 'aria-expanded': 'false', 'aria-controls': abstractId } : {})}>
+<article class={`paper${paper.abstract ? ' has-abstract foldable' : ''}`} {...(paper.abstract ? { tabindex: 0, 'aria-expanded': 'false', 'aria-controls': abstractId } : {})}>
   <div class="status">{label}</div>
   <h3>{paper.title}</h3>
   {paper.note && <p class="note">{paper.note}</p>}
@@ -23,20 +23,6 @@ const abstractId = `abstract-${paper.title.toLowerCase().replace(/[^a-z0-9]+/g, 
 </article>
 
 <script>
-  // Hover intent: open after the pointer rests 180 ms, close 120 ms after it leaves, so passing over a list of papers
-  // does not make it jump. A tap, click or Enter pins the abstract open until repeated. Links inside stay links.
-  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
-  document.querySelectorAll<HTMLElement>('.paper.has-abstract').forEach((card) => {
-    if (card.dataset.ready) return;
-    card.dataset.ready = '1';
-    let pinned = false, openT = 0, closeT = 0;
-    const set = (open: boolean) => { card.classList.toggle('open', open); card.setAttribute('aria-expanded', String(open)); };
-    const toggle = () => { pinned = !card.classList.contains('open') || !pinned; set(pinned); };
-    card.addEventListener('click', (e) => { if (!(e.target as HTMLElement).closest('a')) toggle(); });
-    card.addEventListener('keydown', (e) => { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(); } });
-    if (canHover) {
-      card.addEventListener('mouseenter', () => { clearTimeout(closeT); openT = window.setTimeout(() => set(true), 180); });
-      card.addEventListener('mouseleave', () => { clearTimeout(openT); if (!pinned) closeT = window.setTimeout(() => set(false), 120); });
-    }
-  });
+  import { initFoldables } from '../scripts/unfold';
+  initFoldables();
 </script>

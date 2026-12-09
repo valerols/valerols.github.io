@@ -30,6 +30,7 @@ export const site = {
 // The sections of the one-page site, in order. Each `label` is both the section's heading and its link in the top bar.
 export const sections = [
   { id: 'papers', label: 'Working papers' },
+  { id: 'publications', label: 'Publications' },
   { id: 'interests', label: 'Interests' },
   { id: 'path', label: 'Education and Research Experience' },
   { id: 'contact', label: 'Contact' },
