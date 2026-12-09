@@ -30,9 +30,11 @@ const nav = [{ id: 'top', label: 'Home' }, ...sections];
   </head>
   <body id="top">
     <Starfield />
+    <div class="masthead">
+      <a class="brand" href="/" aria-label={`${site.name}, home`}><span class="full">{site.name}</span><Mark /></a>
+    </div>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="/" aria-label={`${site.name}, home`}><span class="full">{site.name}</span><Mark /></a>
         <nav aria-label="Main">
           <div class="nav-links">
             {nav.map((n) => <a href={`/#${n.id}`} data-section={n.id}>{n.label}</a>)}
