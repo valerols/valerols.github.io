@@ -79,7 +79,7 @@ export const path = [
   {
     when: '2020', kind: 'degree', what: 'MPhil in Economics (research)',
     where: 'University of Oslo. Oslo, Norway',
-    detail: 'Scholarship for Advanced Methods and Research',
+    detail: ['Scholarship for Advanced Methods and Research', 'Master thesis: ‘Financial distress, labor supply and optimal income taxation’'],
   },
   {
     when: 'spring 2018', kind: 'exchange', what: 'Erasmus exchange semester',
