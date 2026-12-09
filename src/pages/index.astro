@@ -26,6 +26,7 @@ const published = papers.filter((p) => p.status === 'published');
           <div>
             <div class="profile-role">{site.role}</div>
             <div class="profile-aff">{site.affiliation}</div>
+            {cv && <a class="profile-cv" href={cvHref}>CV (PDF)</a>}
           </div>
         </div>
         <h1 class="welcome">Welcome,</h1>
