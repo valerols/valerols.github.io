@@ -61,7 +61,7 @@ export const interests = [
 ];
 
 // The academic path, newest first: degrees with the year awarded, the exchange by its semester, research positions with
-// their years. `kind` labels each entry; `detail` is a small line under it.
+// their years. `kind` labels each entry; `detail` is a small line under it (a list gives one line each), shown when the entry unfolds.
 export const path = [
   {
     when: 'expected 2027', kind: 'degree', what: 'MSc in Computer Science',
@@ -88,7 +88,7 @@ export const path = [
   {
     when: '2013', kind: 'degree', what: 'MBA',
     where: 'Plymouth State University. Plymouth, New Hampshire, United States',
-    detail: 'General Management, International Business, Investment and Finance · Delta Mu Delta honor society, Theta Sigma chapter',
+    detail: ['General Management, International Business, Investment and Finance', 'Delta Mu Delta honor society, Theta Sigma chapter'],
   },
   {
     when: '2011 – 2013', kind: 'research', what: 'Research assistant',
