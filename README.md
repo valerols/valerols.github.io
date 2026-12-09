@@ -84,7 +84,7 @@ Setup:
 - [x] Contact form: live since 7 December 2026 (Worker `valerols-contact` at https://valerols-contact.valerols.workers.dev,
       KV namespace `valerols-contact-RATE`, Turnstile widget `valerols contact form`, delivery through Resend).
 - [x] Portrait photo: `public/portrait.png` (see Portrait).
-- [x] CV: `public/cv.pdf` (LaTeX source kept outside the repository). A "CV (PDF)" link under the name at the top and
+- [x] CV: `public/cv.pdf` (LaTeX source kept outside the repository). A "Curriculum Vitae" link under the name at the top and
       a button under Academic Background appear only while that file exists.
 - [ ] 1A: abstract, PDF link and replication package DOI once the working paper is posted.
 - [ ] Optional: own domain.
