@@ -62,6 +62,7 @@ export const interests = [
 
 // The academic path, newest first: degrees with the year awarded, the exchange by its semester, research positions with
 // their years. `kind` labels each entry; `detail` is a small line under it (a list gives one line each), shown when the entry unfolds.
+// The timeline under Academic Background. A `detail` line may contain links written as <a href="…">…</a>.
 export const path = [
   {
     when: 'expected 2027', kind: 'degree', what: 'MSc in Computer Science',
@@ -74,7 +75,7 @@ export const path = [
   {
     when: '2019 – 2021', kind: 'research', what: 'Research assistant, Department of Economics',
     where: 'University of Oslo. Oslo, Norway',
-    detail: 'Two ERC-funded projects: The Economics and Politics of Conservation (Bård Harstad) and VALURED (Paolo Piacquadio)',
+    detail: 'Two ERC-funded projects: <a href="https://www.sv.uio.no/econ/english/research/projects/esop-completed-projects/conservation">The Economics and Politics of Conservation</a> (Bård Harstad) and <a href="https://www.sv.uio.no/econ/english/research/projects/esop-completed-projects/valured/">VALURED</a> (Paolo Piacquadio)',
   },
   {
     when: '2020', kind: 'degree', what: 'MPhil in Economics (research)',

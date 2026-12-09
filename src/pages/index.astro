@@ -69,7 +69,7 @@ const published = papers.filter((p) => p.status === 'published');
       {cv && <div class="section-actions"><a class="btn" href={cvHref}>CV (PDF)</a></div>}
     </div>
     <ol class="timeline">
-      {path.map((p, i) => (<li class={p.detail ? `${p.kind} foldable` : p.kind} {...(p.detail ? { tabindex: 0, 'aria-expanded': 'false', 'aria-controls': `detail-${i}` } : {})}><div class="when">{p.when}<span class="kind">{p.kind}</span></div><div class="what">{p.what}</div><p class="where">{p.where}</p>{p.detail && (<><div class="detail-label">Details</div><div class="unfold" id={`detail-${i}`}><div class="unfold-inner">{[p.detail].flat().map((d) => <p class="detail">{d}</p>)}</div></div></>)}</li>))}
+      {path.map((p, i) => (<li class={p.detail ? `${p.kind} foldable` : p.kind} {...(p.detail ? { tabindex: 0, 'aria-expanded': 'false', 'aria-controls': `detail-${i}` } : {})}><div class="when">{p.when}<span class="kind">{p.kind}</span></div><div class="what">{p.what}</div><p class="where">{p.where}</p>{p.detail && (<><div class="detail-label">Details</div><div class="unfold" id={`detail-${i}`}><div class="unfold-inner">{[p.detail].flat().map((d) => <p class="detail" set:html={d} />)}</div></div></>)}</li>))}
     </ol>
   </section>
 
