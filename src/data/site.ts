@@ -32,7 +32,7 @@ export const sections = [
   { id: 'papers', label: 'Working papers' },
   { id: 'publications', label: 'Publications' },
   { id: 'interests', label: 'Interests' },
-  { id: 'path', label: 'Education and Research Experience' },
+  { id: 'path', label: 'Academic Background' },
   { id: 'leisure', label: 'Leisure' },
   { id: 'contact', label: 'Contact' },
 ] as const;
