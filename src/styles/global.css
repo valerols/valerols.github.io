@@ -197,6 +197,7 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 /* A falling star: a thin streak, bright at the head, moved by the compositor (Starfield.astro). */
 #sky .meteor { position: absolute; left: 0; top: 0; height: 1.5px; border-radius: 1px; opacity: 0; will-change: transform, opacity;
   background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(214, 222, 255, 0.55) 70%, rgba(255, 255, 255, 0.95)); }
+#sky .meteor.ink { background: linear-gradient(to right, rgba(78, 42, 132, 0), rgba(78, 42, 132, 0.4) 70%, rgba(78, 42, 132, 0.8)); }
 @media (prefers-reduced-motion: reduce) { #sky .layer, #sky .layer.twinkle { animation: none !important; transform: none !important; } #sky .meteor { display: none; } }
 html { background: var(--bg); }
 .grid-bg { background-image: radial-gradient(ellipse 60% 70% at 72% 45%, rgba(78, 42, 132, 0.06), transparent 70%); background-size: 100% 100%; background-repeat: no-repeat; }

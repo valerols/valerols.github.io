@@ -4,8 +4,8 @@
 // speed with a scroll-driven CSS animation, on the compositor and in step with the page, so no script runs while
 // scrolling. Browsers without scroll-driven animations fall back to a small scroll handler. Each depth is split into
 // three groups of stars that glimmer through slow opacity animations, each group on its own rhythm, so the stars do
-// not brighten and dim together. In the dark theme a faint falling star crosses the sky now and then (every 20 to
-// 50 seconds). Both stop for reduced-motion settings.
+// not brighten and dim together. Now and then (every 20 to 50 seconds) a faint falling star crosses the sky: light in
+// the dark theme, a thin ink stroke in the light theme. Both stop for reduced-motion settings.
 ---
 <div id="sky" aria-hidden="true"></div>
 <script>
@@ -94,11 +94,11 @@
   new MutationObserver(build).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   build();
 
-  // Falling stars: one short, faint streak at a time, only in the dark theme and while the page is visible.
+  // Falling stars: one short, faint streak at a time, while the page is visible (ink in the light theme).
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   function meteor() {
     setTimeout(meteor, 20000 + Math.random() * 30000);
-    if (still.matches || document.hidden || !isDark()) return;
+    if (still.matches || document.hidden) return;
     const w = innerWidth, h = innerHeight;
     const len = 90 + Math.random() * 60, dist = 220 + Math.random() * 160;
     const angle = (Math.random() < 0.5 ? 25 + Math.random() * 25 : 130 + Math.random() * 25);
@@ -106,12 +106,12 @@
     const x0 = w * (0.1 + Math.random() * 0.8), y0 = h * (0.05 + Math.random() * 0.4);
     const x1 = x0 + Math.cos(rad) * dist, y1 = y0 + Math.sin(rad) * dist;
     const el = document.createElement('div');
-    el.className = 'meteor';
+    el.className = isDark() ? 'meteor' : 'meteor ink';
     el.style.width = `${len}px`;
     sky.appendChild(el);
     const at = (x: number, y: number) => `translate3d(${x - len}px, ${y}px, 0) rotate(${angle}deg)`;
     const run = el.animate(
-      [{ transform: at(x0, y0), opacity: 0 }, { opacity: 0.75, offset: 0.25 }, { transform: at(x1, y1), opacity: 0 }],
+      [{ transform: at(x0, y0), opacity: 0 }, { opacity: isDark() ? 0.75 : 0.6, offset: 0.25 }, { transform: at(x1, y1), opacity: 0 }],
       { duration: 900 + Math.random() * 400, easing: 'ease-in' },
     );
     run.onfinish = () => el.remove();
