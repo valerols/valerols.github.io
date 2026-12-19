@@ -188,14 +188,16 @@ footer a { color: var(--muted); } footer a:hover { color: var(--ink); }
 #sky .layer { position: absolute; left: 0; top: 0; width: 100%; height: calc(100vh + var(--travel, 0px)); background-repeat: repeat; will-change: transform; }
 @supports (animation-timeline: scroll()) {
   #sky .layer { animation: sky-move linear both; animation-timeline: scroll(root block); }
-  #sky .layer.twinkle { animation: sky-move linear both, twinkle 5s ease-in-out infinite alternate; animation-timeline: scroll(root block), auto; }
-  #sky .layer.twinkle.t1 { animation-duration: auto, 7s; animation-delay: 0s, -2s; }
-  #sky .layer.twinkle.t2 { animation-duration: auto, 4s; animation-delay: 0s, -1s; }
+  #sky .layer.twinkle { animation: sky-move linear both, twinkle var(--tw-dur, 5s) ease-in-out var(--tw-delay, 0s) infinite alternate;
+    animation-timeline: scroll(root block), auto; }
 }
 @keyframes sky-move { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, calc(-1 * var(--travel, 0px)), 0); } }
-#sky.scripted .layer.twinkle { animation: twinkle 5s ease-in-out infinite alternate; }
-@keyframes twinkle { from { opacity: 1; } to { opacity: 0.35; } }
-@media (prefers-reduced-motion: reduce) { #sky .layer, #sky .layer.twinkle { animation: none !important; transform: none !important; } }
+#sky.scripted .layer.twinkle { animation: twinkle var(--tw-dur, 5s) ease-in-out var(--tw-delay, 0s) infinite alternate; }
+@keyframes twinkle { from { opacity: 1; } to { opacity: 0.55; } }
+/* A falling star: a thin streak, bright at the head, moved by the compositor (Starfield.astro). */
+#sky .meteor { position: absolute; left: 0; top: 0; height: 1.5px; border-radius: 1px; opacity: 0; will-change: transform, opacity;
+  background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(214, 222, 255, 0.55) 70%, rgba(255, 255, 255, 0.95)); }
+@media (prefers-reduced-motion: reduce) { #sky .layer, #sky .layer.twinkle { animation: none !important; transform: none !important; } #sky .meteor { display: none; } }
 html { background: var(--bg); }
 .grid-bg { background-image: radial-gradient(ellipse 60% 70% at 72% 45%, rgba(78, 42, 132, 0.06), transparent 70%); background-size: 100% 100%; background-repeat: no-repeat; }
 :root[data-theme='dark'] .grid-bg { background-image: radial-gradient(ellipse 60% 70% at 72% 45%, rgba(169, 145, 232, 0.08), transparent 70%); background-size: 100% 100%; background-repeat: no-repeat; }
